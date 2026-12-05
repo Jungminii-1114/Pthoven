@@ -7,6 +7,12 @@ from .alignment import align_practice_events
 
 from .snapshot import build_practice_snapshot
 
+from .execution import (
+    ExecutionStateReader,
+    ExecutionInterrupted,
+    check_execution_state,
+)
+
 from .storage import (
     PracticeRecord,
     PracticeStore,
@@ -56,12 +62,16 @@ def run_b03(
     request: B03Request,
     context: AttemptContext,
     store: PracticeStore,
+    read_execution_state: ExecutionStateReader | None = None,
 ) -> NodeResult[B03Result]:
     """
     Execute S-07 and S-08 at the B-03 boundary.
 
     Persist the completed record before returning
     a successful B-03 result.
+
+    Live execution requires an execution state reader.
+    A missing reader is supported for offline compatibility.
     """
 
     diagnostics = {
@@ -88,6 +98,36 @@ def run_b03(
             outcome=outcome,
         )
 
+    def guard(stage: str) -> bool:
+
+        if read_execution_state is None:
+            return True
+
+        try:
+
+            check_execution_state(
+                context.session_id,
+                context.command_epoch,
+                read_execution_state,
+            )
+
+        except ExecutionInterrupted as exc:
+
+            diagnostics[stage] = Diagnostic(
+                status="failed",
+                error_code=str(exc),
+                reason="Execution is no longer valid.",
+                retryable=False,
+            )
+
+            return False
+
+        diagnostics[stage] = Diagnostic(
+            status="success",
+        )
+
+        return True
+
     # Validate the complete request at the boundary.
 
     try:
@@ -109,6 +149,13 @@ def run_b03(
         )
 
         return failure("invalid_request")
+
+    # --------------------------------------------------
+    # Guard 1: Before S-07
+    # --------------------------------------------------
+
+    if not guard("before_s07"):
+        return failure("execution_interrupted")
 
     # --------------------------------------------------
     # Step 1: S-07
@@ -146,6 +193,13 @@ def run_b03(
         reason=alignment_result.outcome,
         count=alignment.evaluable_count,
     )
+
+    # --------------------------------------------------
+    # Guard 2: After S-07
+    # --------------------------------------------------
+
+    if not guard("after_s07"):
+        return failure("execution_interrupted")
 
     # --------------------------------------------------
     # Step 2: S-08
@@ -216,6 +270,13 @@ def run_b03(
     )
 
     # --------------------------------------------------
+    # Guard 3: After S-08
+    # --------------------------------------------------
+
+    if not guard("after_s08"):
+        return failure("execution_interrupted")
+
+    # --------------------------------------------------
     # Step 3: Build and persist the immutable record
     # --------------------------------------------------
 
@@ -239,6 +300,13 @@ def run_b03(
 
             newly_stored=False,
         )
+
+        # ----------------------------------------------
+        # Guard 4: Immediately before persistence
+        # ----------------------------------------------
+
+        if not guard("before_persist"):
+            return failure("execution_interrupted")
 
         result.newly_stored = store.save(record)
 
@@ -281,6 +349,13 @@ def run_b03(
         ),
         count=int(result.newly_stored),
     )
+
+    # --------------------------------------------------
+    # Guard 5: Before publishing the result
+    # --------------------------------------------------
+
+    if not guard("before_return"):
+        return failure("execution_interrupted")
 
     return NodeResult[B03Result](
         status="success",

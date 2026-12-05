@@ -52,6 +52,12 @@ DiagnosticStatus = Literal[
 
 T = TypeVar("T")
 
+EvidenceType = Literal[
+    "real_capture",
+    "annotated_capture",
+    "synthetic_contract_fixture",
+    "replay",
+]
 
 # --------------------------------------------------
 # Strict base contract
@@ -229,6 +235,7 @@ class AttemptContext(Contract):
     exercise_ref: Text
     clock_id: Text
     input_source: Text
+    evidence_type: EvidenceType | None = None
 
     start_ms: Milliseconds
     end_ms: Milliseconds
@@ -286,8 +293,15 @@ class QualityDenominators(Contract):
     usable_duration_ms: Milliseconds
     unknown_duration_ms: Milliseconds
 
+    received_frame_count: Counter | None = None
+    dropped_frame_count: Counter | None = None
+
+    duration_scope: Text | None = None
+    count_scope: Text | None = None
+
     @model_validator(mode="after")
     def validate_counts(self):
+
         if (
             self.usable_observation_count
             > self.processed_frame_count
@@ -296,8 +310,26 @@ class QualityDenominators(Contract):
                 "Usable count exceeds processed count."
             )
 
-        return self
+        if self.received_frame_count is not None:
 
+            if (
+                self.processed_frame_count
+                > self.received_frame_count
+            ):
+                raise ValueError(
+                    "PROCESSED_COUNT_EXCEEDS_RECEIVED"
+                )
+
+            if (
+                self.dropped_frame_count is not None
+                and self.dropped_frame_count
+                > self.received_frame_count
+            ):
+                raise ValueError(
+                    "DROPPED_COUNT_EXCEEDS_RECEIVED"
+                )
+
+        return self
 
 class QualityAssessment(Contract):
     quality_id: Text
@@ -306,6 +338,9 @@ class QualityAssessment(Contract):
 
     session_id: Text
     clock_id: Text
+
+    attempt_id: Text | None = None
+    window: TimeInterval | None = None
 
     command_epoch: Counter
     calibration_version: Counter
@@ -326,19 +361,47 @@ class QualityAssessment(Contract):
     def validate_quality(self):
 
         for interval in self.usable_intervals:
+
             if interval.end_ms is None:
                 raise ValueError(
                     "Usable intervals must be bounded."
                 )
 
         for interval in self.unknown_intervals:
+
             if not interval.reasons:
                 raise ValueError(
                     "Unknown intervals require reasons."
                 )
 
-        return self
+        if self.window is not None:
 
+            for interval in (
+                self.usable_intervals
+                + self.unknown_intervals
+            ):
+
+                if interval.start_ms < self.window.start_ms:
+                    raise ValueError(
+                        "QUALITY_INTERVAL_BEFORE_WINDOW"
+                    )
+
+                if self.window.end_ms is not None:
+
+                    if interval.start_ms >= self.window.end_ms:
+                        raise ValueError(
+                            "QUALITY_INTERVAL_AFTER_WINDOW"
+                        )
+
+                    if (
+                        interval.end_ms is not None
+                        and interval.end_ms > self.window.end_ms
+                    ):
+                        raise ValueError(
+                            "QUALITY_INTERVAL_EXCEEDS_WINDOW"
+                        )
+
+        return self
 
 # --------------------------------------------------
 # Target evaluation contracts
@@ -592,6 +655,7 @@ class AlignmentResult(Contract):
     exercise_ref: Text
     clock_id: Text
     input_source: Text
+    evidence_type: EvidenceType | None = None
 
     actual_config: AppliedPracticeConfig
 
@@ -983,6 +1047,7 @@ class PracticeSnapshot(FrozenContract):
     exercise_ref: Text
     clock_id: Text
     input_source: Text
+    evidence_type: EvidenceType | None = None
 
     start_ms: Milliseconds
     end_ms: Milliseconds

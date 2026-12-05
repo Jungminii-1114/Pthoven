@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from .alignment import _validate_quality_context
 
 from .contracts import (
     AlignmentResult,
@@ -23,8 +24,6 @@ from .contracts import (
     SnapshotRequest,
 )
 
-
-METRIC_FORMULA_VERSION = "practice-metrics.v1"
 
 METRIC_FORMULA_VERSION = "practice-metrics.v1"
 
@@ -490,12 +489,15 @@ def _validate_snapshot_context(
     alignment = request.alignment
     quality = request.quality
 
+    _validate_quality_context(quality, context)
+
     for field in (
         "session_id",
         "attempt_id",
         "exercise_ref",
         "clock_id",
         "input_source",
+        "evidence_type",
         "command_epoch",
         "calibration_version",
         "geometry_version",
@@ -631,6 +633,7 @@ def freeze_coach_snapshot(
         clock_id=context.clock_id,
 
         input_source=context.input_source,
+        evidence_type=context.evidence_type,
 
         start_ms=context.start_ms,
         end_ms=context.end_ms,

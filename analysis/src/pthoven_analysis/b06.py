@@ -3,9 +3,15 @@
 
 from __future__ import annotations
 
-from typing import Callable, Literal
+from typing import Callable, Literal, TYPE_CHECKING
 
 from pydantic import model_validator
+
+from .execution import (
+    ExecutionState,
+    ExecutionInterrupted,
+    check_execution_state,
+)
 
 from .contracts import (
     Counter,
@@ -37,6 +43,10 @@ from .intervention import (
     evaluate_intervention,
 )
 
+from .storage import StorageConflictError
+
+if TYPE_CHECKING:
+    from .comparison_storage import ComparisonStore
 
 # --------------------------------------------------
 # B-06 execution contracts
@@ -65,16 +75,8 @@ class B06Context(FrozenContract):
     command_epoch: Counter
 
 
-class B06ExecutionState(FrozenContract):
-
-    session_id: Text
-
-    command_epoch: Counter
-
-    cancelled: bool
-
-    session_ended: bool
-
+class B06ExecutionState(ExecutionState):
+    """Execution state used by the B-06 interface."""
 
 ExecutionStateReader = Callable[
     [],
@@ -270,56 +272,16 @@ class B06Result(FrozenContract):
 # Execution guards
 # --------------------------------------------------
 
-class ExecutionInterrupted(RuntimeError):
-    """Current B-06 execution is no longer valid."""
-
-
 def _check_execution_state(
     context: B06Context,
     read_execution_state: ExecutionStateReader,
 ) -> None:
 
-    try:
-
-        raw_state = read_execution_state()
-
-        state = B06ExecutionState.model_validate(
-            raw_state.model_dump()
-        )
-
-    except Exception as exc:
-
-        raise ExecutionInterrupted(
-            "EXECUTION_STATE_UNAVAILABLE"
-        ) from exc
-
-    if state.session_id != context.session_id:
-
-        raise ExecutionInterrupted(
-            "EXECUTION_SESSION_MISMATCH"
-        )
-
-    if state.cancelled:
-
-        raise ExecutionInterrupted(
-            "EXECUTION_CANCELLED"
-        )
-
-    if state.session_ended:
-
-        raise ExecutionInterrupted(
-            "SESSION_ENDED"
-        )
-
-    if (
-        state.command_epoch
-        != context.command_epoch
-    ):
-
-        raise ExecutionInterrupted(
-            "COMMAND_EPOCH_CHANGED"
-        )
-
+    check_execution_state(
+        context.session_id,
+        context.command_epoch,
+        read_execution_state,
+    )
 
 # --------------------------------------------------
 # Reassessment event generation
@@ -466,6 +428,7 @@ def run_b06(
     context: B06Context,
     store: PracticeStore,
     read_execution_state: ExecutionStateReader,
+    comparison_store: ComparisonStore | None = None,
 ) -> NodeResult[B06Result]:
     """
     Load immutable practice records, execute S-16
@@ -846,28 +809,61 @@ def run_b06(
             count=1,
         )
 
-        # Recheck before making the result available.
+        # --------------------------------------------------
+        # Step 5: Persist the comparison result
+        # --------------------------------------------------
+
+        if comparison_store is not None:
+
+            diagnostics["persist_comparison"] = Diagnostic(
+                status="skipped",
+                reason="NOT_EXECUTED",
+            )
+
+            current_step = "before_persist"
+
+            _check_execution_state(
+                context,
+                read_execution_state,
+            )
+
+            diagnostics[current_step] = Diagnostic(
+                status="success",
+            )
+
+            current_step = "persist_comparison"
+
+            newly_stored = comparison_store.save(
+                result
+            )
+
+            diagnostics[current_step] = Diagnostic(
+                status="success",
+                reason=(
+                    "COMPARISON_STORED"
+                    if newly_stored
+                    else "IDENTICAL_COMPARISON_EXISTS"
+                ),
+                count=int(newly_stored),
+            )
+
+        # --------------------------------------------------
+        # Final execution guard
+        # --------------------------------------------------
 
         current_step = "before_return"
 
         _check_execution_state(
-
             context,
-
             read_execution_state,
         )
 
         return NodeResult[B06Result](
-
             status="success",
-
             data=result,
-
             diagnostics=diagnostics,
-
             outcome=outcome,
         )
-
     except ExecutionInterrupted as exc:
 
         diagnostics[current_step] = Diagnostic(
@@ -883,14 +879,26 @@ def run_b06(
 
         return failure("execution_interrupted")
 
+    except StorageConflictError as exc:
+
+        diagnostics[current_step] = Diagnostic(
+            status="failed",
+            error_code=str(exc),
+            reason="Storage identifier conflict.",
+            retryable=False,
+        )
+
+        return failure("storage_conflict")
+
     except StorageError:
 
         diagnostics[current_step] = Diagnostic(
-
             status="failed",
-
-            error_code="PRACTICE_STORAGE_FAILED",
-
+            error_code=(
+                "COMPARISON_STORAGE_FAILED"
+                if current_step == "persist_comparison"
+                else "PRACTICE_STORAGE_FAILED"
+            ),
             retryable=False,
         )
 

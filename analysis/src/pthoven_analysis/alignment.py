@@ -141,6 +141,59 @@ def _validate_quality_context(
     ):
         raise ValueError("CONFIG_MISMATCH")
 
+    # Validate attempt identity when explicitly provided.
+    if (
+        quality.attempt_id is not None
+        and quality.attempt_id != context.attempt_id
+    ):
+        raise ValueError("QUALITY_ATTEMPT_MISMATCH")
+
+    # Validate session-level observation scope.
+    if quality.scope.kind == "session":
+
+        if (
+            quality.scope.target_id is not None
+            and quality.scope.target_id != context.session_id
+        ):
+            raise ValueError("QUALITY_SCOPE_SESSION_MISMATCH")
+
+    for interval in (
+        quality.usable_intervals
+        + quality.unknown_intervals
+    ):
+
+        if interval.scope.kind == "session":
+
+            if (
+                interval.scope.target_id is not None
+                and interval.scope.target_id
+                != context.session_id
+            ):
+                raise ValueError(
+                    "QUALITY_INTERVAL_SESSION_MISMATCH"
+                )
+
+    # Attempt-scoped quality summaries must describe
+    # the corresponding attempt time range.
+    attempt_scoped = (
+        quality.denominators.duration_scope == "attempt"
+        or quality.denominators.count_scope == "attempt"
+    )
+
+    if attempt_scoped:
+
+        if quality.attempt_id is None:
+            raise ValueError("QUALITY_ATTEMPT_REQUIRED")
+
+        if quality.window is None:
+            raise ValueError("QUALITY_WINDOW_REQUIRED")
+
+        if (
+            quality.window.start_ms != context.start_ms
+            or quality.window.end_ms != context.end_ms
+        ):
+            raise ValueError("QUALITY_WINDOW_MISMATCH")
+
 
 def _overlaps(
     interval: QualityInterval,
@@ -836,7 +889,7 @@ def align_practice_events(
             exercise_ref=context.exercise_ref,
             clock_id=context.clock_id,
             input_source=context.input_source,
-
+            evidence_type=context.evidence_type,
             actual_config=context.actual_config,
 
             calibration_version=context.calibration_version,

@@ -14,10 +14,13 @@ from pydantic import ValidationError, model_validator
 
 from .contracts import (
     AlignmentResult,
+    AttemptContext,
     Contract,
     PracticeSnapshot,
     QualityAssessment,
 )
+
+from .alignment import _validate_quality_context
 
 from .snapshot import compute_supported_metrics
 
@@ -45,6 +48,26 @@ class PracticeRecord(Contract):
         snapshot = self.snapshot
         quality = self.quality
 
+                # Reconstruct the attempt context from the stored snapshot.
+        # Validate quality metadata using the same rules as S-07/S-08.
+
+        context = AttemptContext(
+            session_id=snapshot.session_id,
+            attempt_id=snapshot.attempt_id,
+            exercise_ref=snapshot.exercise_ref,
+            clock_id=snapshot.clock_id,
+            evidence_type=snapshot.evidence_type,
+            input_source=snapshot.input_source,
+            start_ms=snapshot.start_ms,
+            end_ms=snapshot.end_ms,
+        calibration_version=snapshot.calibration_version,
+            geometry_version=snapshot.geometry_version,
+            command_epoch=snapshot.command_epoch,
+            actual_config=alignment.actual_config,
+        )
+
+        _validate_quality_context(quality, context)
+
         if snapshot.alignment_ref != alignment.alignment_id:
             raise ValueError("ALIGNMENT_REFERENCE_MISMATCH")
 
@@ -60,6 +83,7 @@ class PracticeRecord(Contract):
             "exercise_ref",
             "clock_id",
             "input_source",
+            "evidence_type",
             "command_epoch",
             "calibration_version",
             "geometry_version",

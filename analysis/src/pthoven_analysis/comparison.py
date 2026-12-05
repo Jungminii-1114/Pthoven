@@ -76,8 +76,7 @@ class ExerciseScopeMatch(FrozenContract):
     evidence_refs: tuple[Text, ...]
 
 
-ConditionValue = str | int | FiniteFloat
-
+ConditionValue = str | int | FiniteFloat | None
 
 class ConditionDifference(FrozenContract):
 
@@ -139,6 +138,23 @@ def _validate_attempt_pair(
         if after.start_ms < before.end_ms:
             raise ValueError("OVERLAPPING_ATTEMPTS")
 
+def _evidence_type_blocking_reasons(
+    before: PracticeSnapshot,
+    after: PracticeSnapshot,
+) -> tuple[str, ...]:
+
+    reasons = set()
+
+    if before.evidence_type != after.evidence_type:
+        reasons.add("EVIDENCE_TYPE_MISMATCH")
+
+    if (
+        before.evidence_type == "replay"
+        or after.evidence_type == "replay"
+    ):
+        reasons.add("REPLAY_PROVENANCE_UNVERIFIED")
+
+    return tuple(sorted(reasons))
 
 def _snapshot_evidence(
     before: PracticeSnapshot,
@@ -337,6 +353,34 @@ def compare_actual_conditions(
         "INPUT_SOURCE_MISMATCH",
     )
 
+    # Evidence provenance must not be mixed.
+
+    compare(
+        "evidence_type",
+        before.evidence_type,
+        after.evidence_type,
+        "comparison_blocker",
+        "EVIDENCE_TYPE_MISMATCH",
+    )
+
+    blocking_reasons.update(
+        _evidence_type_blocking_reasons(
+            before,
+            after,
+        )
+    )
+
+    if (
+        before.evidence_type is None
+        and after.evidence_type is None
+    ):
+        caveats.add("EVIDENCE_TYPE_UNSPECIFIED")
+
+    if (
+        before.evidence_type == "synthetic_contract_fixture"
+        and after.evidence_type == "synthetic_contract_fixture"
+    ):
+        caveats.add("SYNTHETIC_COMPARISON_ONLY")
     # Actual practice settings.
 
     compare(
@@ -734,6 +778,7 @@ def _validate_alignment_evidence(
         "exercise_ref",
         "clock_id",
         "input_source",
+        "evidence_type",
         "calibration_version",
         "geometry_version",
         "command_epoch",
@@ -872,6 +917,14 @@ def recompute_common_metrics(
 
     if before.input_source != after.input_source:
         raise ValueError("INPUT_SOURCE_MISMATCH")
+
+    evidence_blockers = _evidence_type_blocking_reasons(
+        before,
+        after,
+    )
+
+    if evidence_blockers:
+        raise ValueError(evidence_blockers[0])
 
     before_alignment = _validate_alignment_evidence(
         before,

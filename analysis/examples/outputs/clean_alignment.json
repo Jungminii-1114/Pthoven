@@ -1,0 +1,877 @@
+{
+  "alignment_id": "synthetic_contract_fixture:a-b03-synth-clean:alignment",
+  "session_id": "s-b03-synth-clean",
+  "attempt_id": "a-b03-synth-clean",
+  "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+  "clock_id": "browser-b03-synth-clean",
+  "input_source": "camera_pose",
+  "evidence_type": "synthetic_contract_fixture",
+  "actual_config": {
+    "start_index": 0,
+    "end_index": 9,
+    "bpm": 60.0,
+    "hint_level": 1,
+    "config_version": 1
+  },
+  "calibration_version": 1,
+  "geometry_version": 1,
+  "command_epoch": 1,
+  "alignment_policy_version": "synthetic-fixture-window250.v1",
+  "timing_policy": {
+    "policy_version": "synthetic-fixture-timing.v1",
+    "time_field": "t_ms",
+    "offset_policy": "none",
+    "offset_ms": 0.0
+  },
+  "quality_ref": "quality-a-b03-synth-clean",
+  "pairs": [
+    {
+      "target": {
+        "note_id": "n001",
+        "note_index": 0,
+        "midi_note": 65,
+        "virtual_key": "F4",
+        "source_measure_id": "m0001",
+        "expected_onset_ms": 10000.0,
+        "expected_offset_ms": 11000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-1",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 10000.0,
+        "emitted_ms": 10045.0,
+        "candidate_frame_id": 1,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.4375,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          280.0,
+          75.0
+        ],
+        "virtual_key": "F4",
+        "midi_note": 65,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-1",
+          "obs-s-b03-synth-clean-1",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-1",
+        "geometry-1",
+        "obs-s-b03-synth-clean-1",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-1"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n002",
+        "note_index": 1,
+        "midi_note": 65,
+        "virtual_key": "F4",
+        "source_measure_id": "m0001",
+        "expected_onset_ms": 11000.0,
+        "expected_offset_ms": 12000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-2",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 11000.0,
+        "emitted_ms": 11045.0,
+        "candidate_frame_id": 21,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.4375,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          280.0,
+          75.0
+        ],
+        "virtual_key": "F4",
+        "midi_note": 65,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-2",
+          "obs-s-b03-synth-clean-21",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-2",
+        "geometry-1",
+        "obs-s-b03-synth-clean-21",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-2"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n003",
+        "note_index": 2,
+        "midi_note": 65,
+        "virtual_key": "F4",
+        "source_measure_id": "m0001",
+        "expected_onset_ms": 12000.0,
+        "expected_offset_ms": 13000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-3",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 12000.0,
+        "emitted_ms": 12045.0,
+        "candidate_frame_id": 41,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.4375,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          280.0,
+          75.0
+        ],
+        "virtual_key": "F4",
+        "midi_note": 65,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-3",
+          "obs-s-b03-synth-clean-41",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-3",
+        "geometry-1",
+        "obs-s-b03-synth-clean-41",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-3"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n004",
+        "note_index": 3,
+        "midi_note": 65,
+        "virtual_key": "F4",
+        "source_measure_id": "m0002",
+        "expected_onset_ms": 13000.0,
+        "expected_offset_ms": 15000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-4",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 13000.0,
+        "emitted_ms": 13045.0,
+        "candidate_frame_id": 61,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.4375,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          280.0,
+          75.0
+        ],
+        "virtual_key": "F4",
+        "midi_note": 65,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-4",
+          "obs-s-b03-synth-clean-61",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-4",
+        "geometry-1",
+        "obs-s-b03-synth-clean-61",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-4"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n005",
+        "note_index": 4,
+        "midi_note": 64,
+        "virtual_key": "E4",
+        "source_measure_id": "m0002",
+        "expected_onset_ms": 15000.0,
+        "expected_offset_ms": 16000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-5",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 15000.0,
+        "emitted_ms": 15045.0,
+        "candidate_frame_id": 101,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.3125,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          200.0,
+          75.0
+        ],
+        "virtual_key": "E4",
+        "midi_note": 64,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-5",
+          "obs-s-b03-synth-clean-101",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-5",
+        "geometry-1",
+        "obs-s-b03-synth-clean-101",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-5"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n006",
+        "note_index": 5,
+        "midi_note": 62,
+        "virtual_key": "D4",
+        "source_measure_id": "m0003",
+        "expected_onset_ms": 16000.0,
+        "expected_offset_ms": 17000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-6",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 16000.0,
+        "emitted_ms": 16045.0,
+        "candidate_frame_id": 121,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.1875,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          120.0,
+          75.0
+        ],
+        "virtual_key": "D4",
+        "midi_note": 62,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-6",
+          "obs-s-b03-synth-clean-121",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-6",
+        "geometry-1",
+        "obs-s-b03-synth-clean-121",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-6"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n007",
+        "note_index": 6,
+        "midi_note": 62,
+        "virtual_key": "D4",
+        "source_measure_id": "m0003",
+        "expected_onset_ms": 17000.0,
+        "expected_offset_ms": 18000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-7",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 17000.0,
+        "emitted_ms": 17045.0,
+        "candidate_frame_id": 141,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.1875,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          120.0,
+          75.0
+        ],
+        "virtual_key": "D4",
+        "midi_note": 62,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-7",
+          "obs-s-b03-synth-clean-141",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-7",
+        "geometry-1",
+        "obs-s-b03-synth-clean-141",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-7"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n008",
+        "note_index": 7,
+        "midi_note": 62,
+        "virtual_key": "D4",
+        "source_measure_id": "m0003",
+        "expected_onset_ms": 18000.0,
+        "expected_offset_ms": 19000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-8",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 18000.0,
+        "emitted_ms": 18045.0,
+        "candidate_frame_id": 161,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.1875,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          120.0,
+          75.0
+        ],
+        "virtual_key": "D4",
+        "midi_note": 62,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-8",
+          "obs-s-b03-synth-clean-161",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-8",
+        "geometry-1",
+        "obs-s-b03-synth-clean-161",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-8"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n009",
+        "note_index": 8,
+        "midi_note": 62,
+        "virtual_key": "D4",
+        "source_measure_id": "m0004",
+        "expected_onset_ms": 19000.0,
+        "expected_offset_ms": 21000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-9",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 19000.0,
+        "emitted_ms": 19045.0,
+        "candidate_frame_id": 181,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.1875,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          120.0,
+          75.0
+        ],
+        "virtual_key": "D4",
+        "midi_note": 62,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-9",
+          "obs-s-b03-synth-clean-181",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-9",
+        "geometry-1",
+        "obs-s-b03-synth-clean-181",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-9"
+      ]
+    },
+    {
+      "target": {
+        "note_id": "n010",
+        "note_index": 9,
+        "midi_note": 60,
+        "virtual_key": "C4",
+        "source_measure_id": "m0004",
+        "expected_onset_ms": 21000.0,
+        "expected_offset_ms": 22000.0
+      },
+      "event": {
+        "schema_version": "virtual-input.v1",
+        "event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+        "candidate_id": "tap-s-b03-synth-clean-e1-h1-index-10",
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "clock_id": "browser-b03-synth-clean",
+        "t_ms": 21000.0,
+        "emitted_ms": 21045.0,
+        "candidate_frame_id": 221,
+        "source": "camera_pose",
+        "track_id": "h1",
+        "finger": "index",
+        "kind": "pose_tap_candidate",
+        "contact_verified": false,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "config_version": 1,
+        "command_epoch": 1,
+        "model_ref": "synthetic-hand-model",
+        "policy_version": "b02-policy.v1",
+        "image_xy_normalized": [
+          0.0625,
+          0.4861111111111111
+        ],
+        "key_space_xy": [
+          40.0,
+          75.0
+        ],
+        "virtual_key": "C4",
+        "midi_note": 60,
+        "input_status": "accepted_provisional",
+        "quality_flags": [],
+        "evidence_refs": [
+          "tap-s-b03-synth-clean-e1-h1-index-10",
+          "obs-s-b03-synth-clean-221",
+          "geometry-1"
+        ]
+      },
+      "classification": "matched",
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-10",
+        "geometry-1",
+        "obs-s-b03-synth-clean-221",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-10"
+      ]
+    }
+  ],
+  "matched": 10,
+  "wrong": 0,
+  "extra": 0,
+  "missed": 0,
+  "unknown": 0,
+  "evaluable_count": 10,
+  "excluded_count": 0,
+  "timing_samples": [
+    {
+      "note_id": "n001",
+      "note_index": 0,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 10000.0,
+      "observed_onset_ms": 10000.0,
+      "emitted_ms": 10045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-1",
+        "geometry-1",
+        "obs-s-b03-synth-clean-1",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-1"
+      ]
+    },
+    {
+      "note_id": "n002",
+      "note_index": 1,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 11000.0,
+      "observed_onset_ms": 11000.0,
+      "emitted_ms": 11045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-2",
+        "geometry-1",
+        "obs-s-b03-synth-clean-21",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-2"
+      ]
+    },
+    {
+      "note_id": "n003",
+      "note_index": 2,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 12000.0,
+      "observed_onset_ms": 12000.0,
+      "emitted_ms": 12045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-3",
+        "geometry-1",
+        "obs-s-b03-synth-clean-41",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-3"
+      ]
+    },
+    {
+      "note_id": "n004",
+      "note_index": 3,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 13000.0,
+      "observed_onset_ms": 13000.0,
+      "emitted_ms": 13045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-4",
+        "geometry-1",
+        "obs-s-b03-synth-clean-61",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-4"
+      ]
+    },
+    {
+      "note_id": "n005",
+      "note_index": 4,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 15000.0,
+      "observed_onset_ms": 15000.0,
+      "emitted_ms": 15045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-5",
+        "geometry-1",
+        "obs-s-b03-synth-clean-101",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-5"
+      ]
+    },
+    {
+      "note_id": "n006",
+      "note_index": 5,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 16000.0,
+      "observed_onset_ms": 16000.0,
+      "emitted_ms": 16045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-6",
+        "geometry-1",
+        "obs-s-b03-synth-clean-121",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-6"
+      ]
+    },
+    {
+      "note_id": "n007",
+      "note_index": 6,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 17000.0,
+      "observed_onset_ms": 17000.0,
+      "emitted_ms": 17045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-7",
+        "geometry-1",
+        "obs-s-b03-synth-clean-141",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-7"
+      ]
+    },
+    {
+      "note_id": "n008",
+      "note_index": 7,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 18000.0,
+      "observed_onset_ms": 18000.0,
+      "emitted_ms": 18045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-8",
+        "geometry-1",
+        "obs-s-b03-synth-clean-161",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-8"
+      ]
+    },
+    {
+      "note_id": "n009",
+      "note_index": 8,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 19000.0,
+      "observed_onset_ms": 19000.0,
+      "emitted_ms": 19045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-9",
+        "geometry-1",
+        "obs-s-b03-synth-clean-181",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-9"
+      ]
+    },
+    {
+      "note_id": "n010",
+      "note_index": 9,
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+      "clock_id": "browser-b03-synth-clean",
+      "input_source": "camera_pose",
+      "expected_onset_ms": 21000.0,
+      "observed_onset_ms": 21000.0,
+      "emitted_ms": 21045.0,
+      "signed_error_ms": 0.0,
+      "absolute_error_ms": 0.0,
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-10",
+        "geometry-1",
+        "obs-s-b03-synth-clean-221",
+        "quality-a-b03-synth-clean",
+        "tap-s-b03-synth-clean-e1-h1-index-10"
+      ]
+    }
+  ],
+  "timing_available": true,
+  "timing_unavailable_reason": null,
+  "deferred_events": [],
+  "contact_verified": false,
+  "evidence_refs": [
+    "coverage-a-b03-synth-clean",
+    "evt-s-b03-synth-clean-e1-h1-index-1",
+    "evt-s-b03-synth-clean-e1-h1-index-10",
+    "evt-s-b03-synth-clean-e1-h1-index-2",
+    "evt-s-b03-synth-clean-e1-h1-index-3",
+    "evt-s-b03-synth-clean-e1-h1-index-4",
+    "evt-s-b03-synth-clean-e1-h1-index-5",
+    "evt-s-b03-synth-clean-e1-h1-index-6",
+    "evt-s-b03-synth-clean-e1-h1-index-7",
+    "evt-s-b03-synth-clean-e1-h1-index-8",
+    "evt-s-b03-synth-clean-e1-h1-index-9",
+    "geometry-1",
+    "obs-s-b03-synth-clean-1",
+    "obs-s-b03-synth-clean-101",
+    "obs-s-b03-synth-clean-121",
+    "obs-s-b03-synth-clean-141",
+    "obs-s-b03-synth-clean-161",
+    "obs-s-b03-synth-clean-181",
+    "obs-s-b03-synth-clean-21",
+    "obs-s-b03-synth-clean-221",
+    "obs-s-b03-synth-clean-41",
+    "obs-s-b03-synth-clean-61",
+    "quality-a-b03-synth-clean",
+    "tap-s-b03-synth-clean-e1-h1-index-1",
+    "tap-s-b03-synth-clean-e1-h1-index-10",
+    "tap-s-b03-synth-clean-e1-h1-index-2",
+    "tap-s-b03-synth-clean-e1-h1-index-3",
+    "tap-s-b03-synth-clean-e1-h1-index-4",
+    "tap-s-b03-synth-clean-e1-h1-index-5",
+    "tap-s-b03-synth-clean-e1-h1-index-6",
+    "tap-s-b03-synth-clean-e1-h1-index-7",
+    "tap-s-b03-synth-clean-e1-h1-index-8",
+    "tap-s-b03-synth-clean-e1-h1-index-9"
+  ]
+}
