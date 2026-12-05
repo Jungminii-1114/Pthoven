@@ -8,7 +8,9 @@ conda activate pthoven
 python -m pip install -e "./analysis[dev]"
 python -m pytest analysis/tests -v
 ```
-Python 3.10.22, Pydantic 2.14.4, pytest 9.2.0 환경에서 최초 내부 테스트 261개 및 보완 후 전체 768개 통과를 확인하였다. 호출자가 세션/시도/시계/버전과 ID를 발급한다. 공통 반환은 status, data, diagnostics, outcome. success와 업무 성공은 별개다.
+기존 검증 환경은 Python 3.10.22, Pydantic 2.14.4, pytest 9.2.0이다. 최초 B-03·B-06 내부 테스트는 261개, B-07 1차 개발 이후 전체 내부 테스트는 768개 통과로 기록되어 있다. 호출자가 세션·시도·시계 식별자와 버전 정보를 부여한다.
+
+공통 반환에서 `status`는 노드 실행 상태, `outcome`은 업무 결과, `diagnostics`는 실행 진단, `data`는 업무 산출물이다. 노드가 `status=success`로 반환한 경우에도 근거 부족으로 업무 결과가 보류될 수 있다.
 
 ## 2. B-02 → B-03 (정민)
 `run_b03(request: B03Request, context: AttemptContext, store: PracticeStore, read_execution_state=None) -> NodeResult[B03Result]`
@@ -74,7 +76,7 @@ PracticeSnapshot 주요 필드: snapshot_id, state_version, session_id, attempt_
 | applied_at_ms, applied_clock_id | 실제 적용 시간과 시계 |
 | review_declaration_ref, evidence_refs | 사전 기준 원본 및 적용 근거 |
 
-`PredeclaredReview`: review_id, intervention_id, baseline_snapshot_ref, declared_state_version, declaration_ref, criteria(tuple). 개별 ReviewCriterion: criterion_id, metric_name, operator, threshold, required. 운영 기준은 코칭 계획에서 사전 선언하여 신뢰 저장소에 고정한다. 누락되면 review=None, 확인되지 않은 적용은 해당 lifecycle 그대로 전달한다.
+`PredeclaredReview`: review_id, intervention_id, baseline_snapshot_ref, declared_state_version, declaration_ref, criteria(tuple). 개별 ReviewCriterion: criterion_id, metric_name, operator, threshold, required. 재평가 기준은 코칭 계획에서 사전 선언하고, 당시 기준을 대조할 수 있도록 원본을 변경 없이 보존한다. 기준이 없으면 `review=None`을 전달한다. 적용 여부가 확인되지 않으면 해당 `lifecycle` 상태를 유지한다.
 
 ## 5. B-06 실행 및 반환
 ```python
@@ -94,6 +96,8 @@ B06Request: comparison_id, review_event_id, before_snapshot_ref, after_snapshot_
 
 ComparabilityReport: comparison_scope, comparable_axes, condition_differences, excluded_axes, caveats, evidence_refs 및 내부 공통 지표와 정책. InterventionComparison: metric_deltas, criterion_results, comparison_scope, limitations, next_review_signal, evidence_refs 및 summary_code, observed_trend, application_confirmed. B06Result: comparison_id, comparability_report, intervention_comparison(선택), reassessment_event.
 
+`comparable_axes`는 비교 가능한 지표를, `excluded_axes`는 비교에서 제외한 지표를 나타낸다.
+
 비교 불가이면 B06Result.intervention_comparison=None, outcome=insufficient_comparison, 사건 유형 intervention_review_deferred. summary_code가 항상 존재한다고 가정하지 않는다. 오류이면 data=None. B-04는 보류 사건도 처리하되 자동 설정 변경을 하지 않는다. ComparisonStore 제공 시 비교 ID 영속 조회 가능. 사건 발행 API는 미제공.
 
 ## 6. 보완된 공통 인터페이스
@@ -101,6 +105,7 @@ ComparabilityReport: comparison_scope, comparable_axes, condition_differences, e
 - `AttemptContext`, `AlignmentResult`, `PracticeSnapshot`: 선택적 `evidence_type` (real_capture / annotated_capture / synthetic_contract_fixture / replay). 미지정은 실측으로 해석하지 않는다.
 - `QualityAssessment`: 선택적 attempt_id, window. `QualityDenominators`: 선택적 received_frame_count, dropped_frame_count, duration_scope, count_scope.
 - `execution.ExecutionState`: session_id, command_epoch, cancelled, session_ended. `read_execution_state()`는 실제 현재 상태를 반환한다. B-03은 오프라인 호환상 선택, B-06 및 B-07은 필수.
+- `command_epoch`는 이전 명령을 차단하기 위한 제어 세대다. 하네스는 장치 재연결, 사용자 수동 변경, 즉시 품질 보류 등에서 값을 갱신한다. 실행 상태 검사에서 세대 변경을 감지하면 실행을 중단한다.
 - `ComparisonStore(path)` 조회: get_result(comparison_id, *, session_id), get_comparability_report(comparison_id, *, session_id), get_intervention_comparison(comparison_id, *, session_id), get_reassessment_event(event_id, *, session_id), list_results(session_id). B-06 호출 예시의 comparison_store는 사전에 생성한 공유 인스턴스이다.
 
 ## 7. B-03 / B-06 → B-07
@@ -113,11 +118,11 @@ from pthoven_analysis.report_contracts import (
 )
 from pthoven_analysis.report_storage import ReportStore
 
-# snapshot: 신뢰 저장소의 PracticeSnapshot
+# snapshot: PracticeStore에서 조회한 PracticeSnapshot
 # report_id: 호출자가 발급한 고유 ID
 # context_epoch: 현재 하네스의 제어 세대
 # allowed_attempt_ids: 하네스에서 승인한 시도 목록
-# practice_store, read_execution_state: 운영 공유 저장소와 상태 조회 함수
+# practice_store, read_execution_state: 모듈 간 공유 저장소와 하네스 상태 조회 함수
 attempt_ids = (snapshot.attempt_id,)
 request = ReportRequest(
     report_id=report_id,
@@ -167,9 +172,9 @@ verify_and_deliver_report(request, context, practice_store, comparison_store=Non
 
 첫 번째 request는 ReportCompositionRequest, context는 ReportContext(session_id, command_epoch). 두 번째 request는 ReportVerificationRequest(draft, evidence_bundle, policy), context는 DeliveryContext(session_id, command_epoch, allowed_attempt_ids, rendering_target="structured_report"). 각각 NodeResult[ReportDraft], NodeResult[VerifiedReport]를 반환한다. 운영 호출은 상위 run_b07을 사용한다.
 
-### B-07 반환과 화면 소비
+### B-07 반환과 사용자 화면 출력
 
-B07Result: report, composition_outcome, verification_outcome, newly_stored. 결과 코드는 [B-07 PRD](./B-07_PRD.md) 참조. `status=success`라도 `withheld_report`이면 수행 판단 보류이다.
+B07Result: report, composition_outcome, verification_outcome, newly_stored. 결과 코드는 [B-07 PRD](./B-07_PRD.md) 참조. `status=success`에서 `outcome=withheld_report`는 보고서 공개 판단이 보류됐음을 뜻한다.
 
 ReportClaim은 claim_id, claim_type, section, statement, session_id, attempt_ids, evidence_refs와 선택적 metric_name/value/unit/denominator/excluded_count/unavailable_reason을 가진다. 비교 value는 변화량이며 전후 값과 표본 수는 표준 문장에 보존된다. 화면은 `rendered_sections`의 section/title/lines를 사용하고 내부 omitted_claims나 검증된 전체 주장 목록을 그대로 공개하지 않는다. 특히 withheld_report에서는 관측 결과가 내부에 남아 있어도 공개하지 않는다.
 

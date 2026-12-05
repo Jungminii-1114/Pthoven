@@ -7,11 +7,7 @@
 
 ## 1. 목적
 
-본 예제는 B-03의 입력 변환, 가상 입력 정렬, 연습 스냅샷 생성 및 저장·조회 인터페이스를 확인하고, 각 담당 모듈의 독립적인 개발을 지원하기 위해 제공한다.
-
-B-01/B-02 담당 영역에서 전달한 계약 기반 임시 합성 JSON 자료를 사용한다. 스냅샷 및 정렬 결과는 수동으로 작성하지 않고 실제 B-03 실행 결과를 직렬화하여 생성하였다.
-
-B-04는 B-03을 다시 실행하지 않고 제공된 스냅샷 JSON 또는 JSONL 저장소를 이용하여 코칭 입력 처리 기능을 개발할 수 있다.
+B-01/B-02에서 전달한 계약 기반 합성 JSON의 Clean·Mixed 사례를 B-03에 입력하고, 실행 결과인 정렬과 스냅샷을 직렬화한다. B-04 등 소비 모듈은 B-03을 다시 실행할 필요 없이 스냅샷 JSON이나 시험용 JSONL을 사용해 입력 처리 기능을 개발할 수 있다.
 
 ## 2. 파일 구성
 
@@ -36,7 +32,7 @@ analysis/examples/
 | `clean_snapshot.json` | 정상 사례의 PracticeSnapshot |
 | `mixed_alignment.json` | 오류 및 관측 불가 사례의 AlignmentResult |
 | `mixed_snapshot.json` | 오류 및 관측 불가 사례의 PracticeSnapshot |
-| `practice_records.jsonl` | 스냅샷·정렬·관측 품질을 포함하는 실제 저장소 예제 |
+| `practice_records.jsonl` | 두 합성 사례의 스냅샷·정렬·관측 품질을 담은 시험용 `PracticeStore` 파일 |
 
 ## 3. 실행 환경
 
@@ -46,6 +42,8 @@ analysis/examples/
 conda activate pthoven
 python -m pip install -e "./analysis[dev]"
 ```
+
+패키지 요구 사항은 Python 3.10 이상, Pydantic 2.9 이상 3 미만이다. 위 명령의 `dev` 옵션은 pytest 8 이상도 설치한다. `conda activate`는 `pthoven` 환경을 이미 만든 경우에 사용한다.
 
 기존 검증 환경:
 
@@ -73,7 +71,7 @@ python -m pip install -e "./analysis[dev]"
 python analysis/examples/run_b03_fixture.py
 ```
 
-실행 경로:
+생성 스크립트는 `analysis/examples/outputs/`의 정렬 및 스냅샷 JSON을 다시 쓰고, 같은 디렉터리의 시험용 JSONL을 사용한다.
 
 ```mermaid
 flowchart TD
@@ -89,7 +87,7 @@ flowchart TD
 
 정렬 결과와 스냅샷을 JSON으로 내보내고, 원본 정렬 및 품질 기록을 포함하는 연습 기록을 JSONL에 저장한다.
 
-저장 이후 `get_snapshot()` 및 `latest_snapshot()`을 이용하여 반환된 스냅샷과 저장된 스냅샷의 일치 여부를 확인한다.
+저장 후 `get_snapshot()`과 `latest_snapshot()`으로 조회한 객체를 각각 B-03이 반환한 스냅샷과 대조한다.
 
 동일 입력 및 동일 결과를 다시 저장하는 경우 기존 기록의 중복 생성을 방지하는 저장소 정책을 적용한다.
 
@@ -99,9 +97,7 @@ flowchart TD
 python analysis/examples/read_snapshot.py
 ```
 
-B-03을 다시 실행하지 않고 기존 출력 JSON 및 JSONL 저장소를 조회한다.
-
-내보낸 JSON을 PracticeSnapshot 모델로 검증하고, 저장소에서 조회한 객체와 비교한다.
+조회 스크립트는 내보낸 JSON을 `PracticeSnapshot` 모델로 읽고, 두 조회 함수에서 받은 객체와 비교한다.
 
 ## 6. 실행 결과
 
@@ -205,9 +201,7 @@ PracticeSnapshot의 스키마 버전은 `practice-snapshot.v1`이다. 현재 예
 
 ## 9. 검증 범위 및 제한 사항
 
-본 예제는 합성 자료 기반의 내부 데이터 계약, 실행 흐름 및 저장소 조회를 검증하기 위한 것이다.
-
-실제 카메라 검출 성능, 실제 명령 적용, 코칭 효과 및 전체 시스템의 통합 성능을 입증하지 않는다.
+검증 범위는 합성 입력 변환, S-07 정렬, S-08 스냅샷 생성, JSON·JSONL 저장 및 재조회까지다. 실제 카메라 입력·검출 성능, 물리적 접촉 정확도, 연주 능력과 코칭 효과, 실제 명령 적용 및 외부 모듈 통합은 별도 검증 범위다.
 
 예제의 실행 상태 조회 함수는 오프라인 시험을 위한 고정 상태를 사용한다. 실제 시스템에서는 상위 하네스의 현재 실행 상태를 조회해야 한다.
 
