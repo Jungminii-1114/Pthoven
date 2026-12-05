@@ -1,6 +1,6 @@
-# B-03 / B-06 협업 인터페이스 (내부 구현 기준)
+# B-03 / B-06 / B-07 협업 인터페이스 (내부 구현 기준)
 
-상태: B-03 및 B-06의 1차 Python 내부 인터페이스 명세. 팀 공용 데이터 전송 스키마와 서비스 API는 통합 과정에서 확정한다. 본 문서의 예시 데이터 및 호출 코드는 인터페이스 사용 방법을 설명하기 위한 것이다.
+상태: B-03, B-06 및 B-07의 1차 Python 내부 인터페이스 명세. 팀 공용 데이터 전송 스키마와 서비스 API는 통합 과정에서 확정한다. 본 문서의 예시 데이터 및 호출 코드는 인터페이스 사용 방법을 설명하기 위한 것이다.
 
 ## 1. 환경
 ```powershell
@@ -8,10 +8,10 @@ conda activate pthoven
 python -m pip install -e "./analysis[dev]"
 python -m pytest analysis/tests -v
 ```
-Python 3.10.22, Pydantic 2.14.4, pytest 9.2.0 환경에서 전체 내부 테스트 261개 통과를 확인하였다. 호출자가 세션/시도/시계/버전과 ID를 발급한다. 공통 반환은 status, data, diagnostics, outcome. success와 업무 성공은 별개다.
+Python 3.10.22, Pydantic 2.14.4, pytest 9.2.0 환경에서 최초 내부 테스트 261개 및 보완 후 전체 768개 통과를 확인하였다. 호출자가 세션/시도/시계/버전과 ID를 발급한다. 공통 반환은 status, data, diagnostics, outcome. success와 업무 성공은 별개다.
 
 ## 2. B-02 → B-03 (정민)
-`run_b03(request: B03Request, context: AttemptContext, store: PracticeStore) -> NodeResult[B03Result]`
+`run_b03(request: B03Request, context: AttemptContext, store: PracticeStore, read_execution_state=None) -> NodeResult[B03Result]`
 
 | 입력 | 필수 정보 |
 |---|---|
@@ -83,18 +83,101 @@ from pthoven_analysis.b06 import run_b06, B06Context
 # read_execution_state: 실제 하네스 상태 읽기 함수
 result = run_b06(request, B06Context(session_id=session_id,
                                      command_epoch=epoch),
-                 store, read_execution_state)
+                 store, read_execution_state, comparison_store=comparison_store)
 if result.status == "success":
     report = result.data.comparability_report
     comparison = result.data.intervention_comparison
     event = result.data.reassessment_event
-    # 비교 기록 저장, 현재 상태 재확인, 중복 억제 및 사건 전달은 후속 하네스 책임
+    # 비교 기록은 저장소 제공 시 저장; 상태 재확인 및 사건 전달은 하네스 책임
 ```
 B06Request: comparison_id, review_event_id, before_snapshot_ref, after_snapshot_ref, intervention, review, policy. ComparisonPolicy는 policy_version, min_evaluable_notes, min_timing_samples, max_excluded_note_ratio, max_timing_excluded_ratio를 요구한다. B06ExecutionState는 session_id, command_epoch, cancelled, session_ended. 실제 실행 상태를 매 호출 읽어야 하며 고정된 테스트용 상태를 운영에 사용하지 않는다.
 
 ComparabilityReport: comparison_scope, comparable_axes, condition_differences, excluded_axes, caveats, evidence_refs 및 내부 공통 지표와 정책. InterventionComparison: metric_deltas, criterion_results, comparison_scope, limitations, next_review_signal, evidence_refs 및 summary_code, observed_trend, application_confirmed. B06Result: comparison_id, comparability_report, intervention_comparison(선택), reassessment_event.
 
-비교 불가이면 B06Result.intervention_comparison=None, outcome=insufficient_comparison, 사건 유형 intervention_review_deferred. summary_code가 항상 존재한다고 가정하지 않는다. 오류이면 data=None. B-04는 보류 사건도 처리하되 자동 설정 변경을 하지 않는다. 비교 ID 영속 조회와 사건 발행 API는 아직 제공되지 않는다.
+비교 불가이면 B06Result.intervention_comparison=None, outcome=insufficient_comparison, 사건 유형 intervention_review_deferred. summary_code가 항상 존재한다고 가정하지 않는다. 오류이면 data=None. B-04는 보류 사건도 처리하되 자동 설정 변경을 하지 않는다. ComparisonStore 제공 시 비교 ID 영속 조회 가능. 사건 발행 API는 미제공.
 
-## 6. B-07 연결 예정
-스냅샷, 관측 제한, 개입 상태, 비교 결과, 근거를 템플릿의 관측/불확실성/실제 조치/변화/다음 연습 항목으로 전달한다. 수치·참조 검증 및 보고서 렌더링은 B-07에서 별도로 구현한다. 아직 호출 가능한 B-07 인터페이스는 없다.
+## 6. 보완된 공통 인터페이스
+
+- `AttemptContext`, `AlignmentResult`, `PracticeSnapshot`: 선택적 `evidence_type` (real_capture / annotated_capture / synthetic_contract_fixture / replay). 미지정은 실측으로 해석하지 않는다.
+- `QualityAssessment`: 선택적 attempt_id, window. `QualityDenominators`: 선택적 received_frame_count, dropped_frame_count, duration_scope, count_scope.
+- `execution.ExecutionState`: session_id, command_epoch, cancelled, session_ended. `read_execution_state()`는 실제 현재 상태를 반환한다. B-03은 오프라인 호환상 선택, B-06 및 B-07은 필수.
+- `ComparisonStore(path)` 조회: get_result(comparison_id, *, session_id), get_comparability_report(comparison_id, *, session_id), get_intervention_comparison(comparison_id, *, session_id), get_reassessment_event(event_id, *, session_id), list_results(session_id). B-06 호출 예시의 comparison_store는 사전에 생성한 공유 인스턴스이다.
+
+## 7. B-03 / B-06 → B-07
+
+```python
+from pthoven_analysis.b07 import B07Request, B07Context, run_b07
+from pthoven_analysis.report_contracts import (
+    ReportRequest, ReportEvidenceReference, EvidenceBundle,
+    ReportPolicy, ReportCompositionRequest,
+)
+from pthoven_analysis.report_storage import ReportStore
+
+# snapshot: 신뢰 저장소의 PracticeSnapshot
+# report_id: 호출자가 발급한 고유 ID
+# context_epoch: 현재 하네스의 제어 세대
+# allowed_attempt_ids: 하네스에서 승인한 시도 목록
+# practice_store, read_execution_state: 운영 공유 저장소와 상태 조회 함수
+attempt_ids = (snapshot.attempt_id,)
+request = ReportRequest(
+    report_id=report_id,
+    session_id=snapshot.session_id,
+    attempt_ids=attempt_ids,
+    purpose="연습 결과 보고",
+)
+bundle = EvidenceBundle(
+    session_id=request.session_id,
+    attempt_ids=attempt_ids,
+    references=(ReportEvidenceReference(
+        evidence_ref=snapshot.snapshot_id,
+        evidence_kind="practice_snapshot",
+        session_id=request.session_id,
+        attempt_ids=attempt_ids,
+    ),),
+)
+policy = ReportPolicy(policy_version="report-template.v1")  # 예시 버전
+composition = ReportCompositionRequest(
+    report_request=request, evidence_bundle=bundle, policy=policy,
+)
+context = B07Context(
+    session_id=request.session_id,
+    command_epoch=context_epoch,
+    allowed_attempt_ids=allowed_attempt_ids,
+)
+# 경로는 예시. 실제 저장소는 단일 공유 인스턴스를 주입한다.
+report_store = ReportStore("analysis/data/report_records.jsonl")
+result = run_b07(
+    B07Request(composition=composition),
+    context, practice_store, report_store, read_execution_state,
+)
+if result.status == "success":
+    report = result.data.report
+    sections = report.rendered_sections
+    # 현재는 내부 구조화 결과만 반환. 전달 직전 하네스 권한/상태 재검사 필요.
+```
+
+비교 보고서는 request/bundle의 attempt_ids에 양쪽 시도를 지정하고, 양쪽 practice_snapshot 참조와 동일 B06Result.comparison_id의 comparability_report 및 intervention_comparison 참조를 각각 추가한다. 각 비교 참조의 attempt_ids는 양쪽 시도이다. `run_b07`에 comparison_store를 전달한다. 비교 불가이면 S-17 참조를 만들어 내지 않는다.
+
+### S-18 / S-19 내부 진입점
+
+```python
+compose_grounded_report(request, context, practice_store, comparison_store=None)
+verify_and_deliver_report(request, context, practice_store, comparison_store=None)
+```
+
+첫 번째 request는 ReportCompositionRequest, context는 ReportContext(session_id, command_epoch). 두 번째 request는 ReportVerificationRequest(draft, evidence_bundle, policy), context는 DeliveryContext(session_id, command_epoch, allowed_attempt_ids, rendering_target="structured_report"). 각각 NodeResult[ReportDraft], NodeResult[VerifiedReport]를 반환한다. 운영 호출은 상위 run_b07을 사용한다.
+
+### B-07 반환과 화면 소비
+
+B07Result: report, composition_outcome, verification_outcome, newly_stored. 결과 코드는 [B-07 PRD](./B-07_PRD.md) 참조. `status=success`라도 `withheld_report`이면 수행 판단 보류이다.
+
+ReportClaim은 claim_id, claim_type, section, statement, session_id, attempt_ids, evidence_refs와 선택적 metric_name/value/unit/denominator/excluded_count/unavailable_reason을 가진다. 비교 value는 변화량이며 전후 값과 표본 수는 표준 문장에 보존된다. 화면은 `rendered_sections`의 section/title/lines를 사용하고 내부 omitted_claims나 검증된 전체 주장 목록을 그대로 공개하지 않는다. 특히 withheld_report에서는 관측 결과가 내부에 남아 있어도 공개하지 않는다.
+
+| ReportStore 조회 | 반환 |
+|---|---|
+| get_record(report_id, *, session_id) | ReportRecord 또는 None |
+| get_report(report_id, *, session_id) | VerifiedReport 또는 None |
+| list_reports(session_id) | 저장 순서 보고서 목록 |
+| latest_report(session_id) | 마지막 저장 보고서 또는 None |
+
+저장된 보고서는 실제 전달 확인이 아니다. 조회에 session_id를 요구하지만 인증·권한 검사는 하네스 책임이다. 공개 전 상태와 저장 데이터 신뢰성을 확인해야 한다.

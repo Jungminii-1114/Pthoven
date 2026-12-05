@@ -1,7 +1,7 @@
 # B-06 · 개입 결과 비교와 다음 판단 — 구현 PRD
 
-기준: 설계 커밋 `3abf4c1` / 로컬 DH 개발 기록 / 2026-12-02
-상태: 핵심 기능 1차 구현 완료, B-06 관련 내부 테스트 127개 통과. B-03을 포함한 전체 내부 테스트 261개 통과.
+기준: 설계 커밋 `3abf4c1` / 로컬 DH 개발 기록 / 2026-12-05
+상태: 핵심 기능 1차 구현 완료, 최초 B-06 내부 테스트 127개 통과. 보완 포함 전체 패키지 768개 통과.
 
 ## 1. 목적과 경계
 개입 전후의 기록을 조건과 함께 비교하여 다음 코칭 판단의 근거를 제공한다. B-06은 전략을 선택하거나 설정을 변경하지 않으며, 관측 변화로 실력 향상 또는 인과 효과를 확정하지 않는다.
@@ -34,7 +34,7 @@ flowchart TD
 | B06-R09 | `emit_review_signal` | 다음 검토 신호, 자동 변경 금지 | 내부 검증 |
 | B06-R10 | `run_b06` | 저장소 조회, 조건 분기, 실행 중단 검사 | 내부 검증 |
 | B06-R11 | 재평가 사건 | ready/deferred 사건 생성 | 부분: 전달·중복 방지 미구현 |
-| B06-R12 | 영속 비교 기록 | comparison_ref 조회 및 재현 | 미구현 |
+| B06-R12 | 영속 비교 기록 | comparison_ref 조회 및 재현 | 내부 검증: ComparisonStore 선택 연결 |
 
 ## 4. S-16 비교 정책
 공통 범위의 시작 인덱스는 두 시도의 시작 인덱스 중 큰 값, 종료 인덱스는 두 시도의 종료 인덱스 중 작은 값으로 결정한다. 시작 인덱스가 종료 인덱스보다 크면 공통 범위가 존재하지 않는 것으로 판단한다. 동일 exercise_ref가 전제이며 원본 정렬에서 공통 음표의 정체성을 대조한다. 같은 세션, 서로 다른 시도와 증가하는 상태 버전을 요구한다. 동일 시계 내에서는 시도 시간 중첩을 거절한다.
@@ -74,7 +74,7 @@ ComparisonPolicy: policy_version, min_evaluable_notes, min_timing_samples, max_e
 ## 6. 재평가 사건 및 실행 제어
 ReassessmentEvent는 event_id, session_id, command_epoch, snapshot_ref, baseline_snapshot_ref, state_version, intervention_ref, comparison_ref, source/target, 이유·근거를 담는다. 사건 종류는 intervention_review_ready / intervention_review_deferred. `requires_agent_review=True`, `automatic_action_allowed=False` 유지. 이 이름과 구조는 내부 제안이다.
 
-상태 콜백을 실행 시작, S-16 전후, 평가 이후, 반환 직전에 확인한다. 동기 함수의 강제 취소, 동시성 제어, 반환 이후 발행 직전의 원자적 검사까지 보장하지는 않는다. comparison_ref는 현재 식별자이지 조회 가능한 영속 기록을 보장하지 않는다.
+상태 콜백을 실행 시작, S-16 전후, 평가 이후, 반환 직전에 확인한다. 동기 함수의 강제 취소, 동시성 제어, 반환 이후 발행 직전의 원자적 검사까지 보장하지는 않는다. ComparisonStore를 제공하면 comparison_ref로 영속 조회할 수 있다. 저장소 미제공 호출은 영속화를 보장하지 않는다.
 
 ## 7. 테스트 결과
 | 테스트 파일 | 수 |
@@ -89,8 +89,16 @@ ReassessmentEvent는 event_id, session_id, command_epoch, snapshot_ref, baseline
 
 B-03을 실행하여 테스트 기록을 생성하고 B-06으로 전달한다. 일부 개입 이력은 테스트용으로 합성하여 별도 저장소에 기록한다. 실제 ACK나 촬영 성능 검증이 아니다. 로컬 개발 환경에서 B-06 관련 내부 테스트 127개 및 B-03을 포함한 전체 테스트 261개가 모두 통과하였다. 실제 카메라 입력 및 외부 개입 기록을 이용한 통합 검증은 후속 개발에서 진행한다.
 
-최종 완료 전: S-15 원본 및 사전 기준 연동, 실제 데이터 기반 비교 정책 검증, 비교 결과 영속 저장 및 조회, 재평가 이벤트 발행 및 중복 방지, B-04·B-07 연동, 관측 품질 및 근거 검증.
+최종 완료 전: S-15 원본 및 사전 기준 연동, 실제 데이터 기반 비교 정책 검증, 운영 저장소 연결, 재평가 이벤트 발행 및 중복 방지, B-04 실연동 및 B-07 운영 연동, 관측 품질 및 근거 검증.
 
 ## 8. 설계 근거
 - [B-06](https://github.com/Jungminii-1114/Pthoven/blob/3abf4c1/docs/plan/02-big-nodes/B-06.md), [S-16](https://github.com/Jungminii-1114/Pthoven/blob/3abf4c1/docs/plan/03-small-nodes/S-16.md), [S-17](https://github.com/Jungminii-1114/Pthoven/blob/3abf4c1/docs/plan/03-small-nodes/S-17.md)
 - [결정 항목](https://github.com/Jungminii-1114/Pthoven/blob/3abf4c1/docs/plan/07-decision-points.md), [명령 프로토콜](https://github.com/Jungminii-1114/Pthoven/blob/3abf4c1/docs/plan/05-contracts/command-protocol.md)
+
+## 9. 2026-12-05 보완 구현
+
+- `ComparisonStore`에 `comparison-record.v1`로 B06Result 전체를 저장한다. 동일 기록 재시도는 중복 저장하지 않고, 비교 ID 및 재평가 사건 ID 충돌을 거절한다.
+- `run_b06(..., comparison_store=None)`에서 저장소를 선택적으로 연결한다. 저장 직전 상태를 추가 검사한다.
+- 자료 출처 불일치 및 replay 비교를 보류하고, 합성 비교 또는 미지정 출처에 대한 제한을 남긴다.
+- B-07에서 저장된 비교 결과와 양쪽 연습 기록을 조회하는 내부 연동을 구현하였다. 실제 사건 발행, S-15 원본 및 사전 선언 근거는 여전히 미연결이다.
+- 최초 127개는 과거 기준이며 최신 전체 검증은 [STATUS](./STATUS.md) 참조.
