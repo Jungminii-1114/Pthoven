@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.23,<3"]
 
+[project.optional-dependencies]
+tapnet = ["torch>=2.6,<3"]
+
 [project.scripts]
 pthoven-tap = "pthoven_tap.cli:main"
 
