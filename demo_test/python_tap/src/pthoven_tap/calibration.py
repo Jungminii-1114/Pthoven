@@ -2,10 +2,33 @@
 from __future__ import annotations
 
 import numpy as np
-from .geometry import FINGERS, FEATURE_NAMES, TIP_INDICES, ANGLE_INDICES, unpack_frame, extract_features, length_quality
+from .geometry import (
+    ANGLE_INDICES, FEATURE_NAMES, FINGERS, THUMB_ELEVATION_NAMES,
+    THUMB_ELEVATION_SPACE, TIP_INDICES, extract_features, length_quality, unpack_frame,
+)
 from .temporal import CausalFeatureMedian
 
 ALGORITHM = "python_tip_angles_v1"
+MIN_SNR = 2.
+MIN_SEPARATION = 2.5
+
+
+def robust_stats(matrix):
+    center = np.median(matrix, axis=0)
+    mad = np.median(np.abs(matrix - center), axis=0) * 1.4826
+    q1, q3 = np.percentile(matrix, [25, 75], axis=0)
+    return center, np.maximum(np.maximum(mad, (q3 - q1) / 1.349), .01)
+
+
+def fit_group(base, delta, noise, present, indices, min_snr=MIN_SNR):
+    """Shared calibration projection for Tap Lab and the B-01 session."""
+    selected = np.zeros(8, dtype=bool)
+    idx = list(indices)
+    selected[idx] = present[idx] & (np.abs(delta[idx]) / noise[idx] >= min_snr)
+    weights = np.where(selected, 1 / noise**2, 0.)
+    separation = float(np.sqrt(np.sum(weights * delta**2)))
+    group = {"weights": weights.tolist(), "base": base.tolist(), "delta": delta.tolist()}
+    return group, selected, separation
 
 
 class CalibrationError(ValueError):
@@ -13,13 +36,15 @@ class CalibrationError(ValueError):
         super().__init__(message); self.code = code; self.diagnostics = diagnostics or {}
 
 
-def summarize(frames, finger):
+def summarize(frames, finger, *, feature_space=None):
     if not isinstance(frames, list) or len(frames) > 5000:
         raise ValueError("보정에는 최대 5,000개의 프레임을 사용합니다.")
     rows = []; timed = []
     for frame in frames:
         try:
-            world, image = unpack_frame(frame); feature = extract_features(world, finger, image); rows.append(feature)
+            world, image = unpack_frame(frame)
+            feature = extract_features(world, finger, image, feature_space=feature_space)
+            rows.append(feature)
             timed.append((frame.get("t_ms") if isinstance(frame, dict) else None, feature))
         except (ValueError, TypeError, KeyError, IndexError):
             pass
@@ -27,6 +52,17 @@ def summarize(frames, finger):
         raise CalibrationError("landmarks_missing", "유효한 관절 프레임이 부족합니다.", {"input_frames": len(frames), "valid_frames": len(rows)})
     matrix = np.stack([r["vector"] for r in rows])
     present = np.stack([r["present"] for r in rows]).all(axis=0)
+    # Paired camera observations share the median/MAD/IQR estimator with B-01.
+    # Keep the old 3D-only diagnostic format on its original estimator.
+    if present.all():
+        center, noise = robust_stats(matrix)
+        return {"rows": rows, "filtered_rows": causal_filtered_rows(timed),
+                "mean": center, "std": noise, "present": present,
+                "lengths": np.median(np.stack([r["lengths"] for r in rows]), axis=0),
+                "palm_width": float(np.median([r["palm_width"] for r in rows])),
+                "stats": {"input_frames": len(frames), "valid_frames": len(rows),
+                          "used_frames": len(rows), "outlier_frames": 0,
+                          "estimator": "median_mad_iqr"}}
     # 순간적인 외곽치만 제거: 안정적인 소수만 골라 보정을 통과시키지 않는다.
     center = np.median(matrix, axis=0)
     deviation = np.linalg.norm((matrix - center)[:, present], axis=1)
@@ -88,7 +124,18 @@ def measure(feature, model):
 def calibrate(rest_frames, lift_frames, finger):
     if finger not in FINGERS:
         raise ValueError("지원하지 않는 손가락입니다.")
-    rest, lift = summarize(rest_frames, finger), summarize(lift_frames, finger)
+    try:
+        return _calibrate(rest_frames, lift_frames, finger)
+    except CalibrationError as error:
+        if finger != "thumb" or error.code != "angles_unobservable":
+            raise
+        return _calibrate(rest_frames, lift_frames, finger, feature_space=THUMB_ELEVATION_SPACE)
+
+
+def _calibrate(rest_frames, lift_frames, finger, *, feature_space=None):
+    rest = summarize(rest_frames, finger, feature_space=feature_space)
+    lift = summarize(lift_frames, finger, feature_space=feature_space)
+    feature_names = THUMB_ELEVATION_NAMES if feature_space == THUMB_ELEVATION_SPACE else FEATURE_NAMES
     delta = lift["mean"] - rest["mean"]
     noise = np.maximum(np.maximum(rest["std"], lift["std"]), .01)
     snr = np.abs(delta) / noise
@@ -96,16 +143,15 @@ def calibrate(rest_frames, lift_frames, finger):
     model = {"algorithm": ALGORITHM, "finger": finger, "length_reference": rest["lengths"].tolist(),
              "palm_reference": rest["palm_width"], "groups": {}, "contact_verified": False}
     diagnostics = {"algorithm": ALGORITHM, "finger": finger, "rest": rest["stats"], "lift": lift["stats"], "groups": {}, "phases": {}, "problems": []}
+    if feature_space is not None:
+        model["feature_space"] = feature_space
+        diagnostics["feature_space"] = feature_space
     for name, indices in [("tip", TIP_INDICES), ("angles", ANGLE_INDICES)]:
-        selected = np.zeros(8, dtype=bool)
-        for i in indices:
-            selected[i] = bool(present[i] and snr[i] >= 2)
-        weights = np.where(selected, 1 / noise ** 2, 0)
-        separation = float(np.sqrt(np.sum(weights * delta ** 2)))
-        model["groups"][name] = {"weights": weights.tolist(), "base": rest["mean"].tolist(), "delta": delta.tolist()}
-        diagnostics["groups"][name] = {"selected": [FEATURE_NAMES[i] for i in np.flatnonzero(selected)], "separation": separation,
-                                       "snr": {FEATURE_NAMES[i]: float(snr[i]) for i in indices if present[i]}}
-        if not selected.any() or separation < 2.5:
+        group, selected, separation = fit_group(rest["mean"], delta, noise, present, indices)
+        model["groups"][name] = group
+        diagnostics["groups"][name] = {"selected": [feature_names[i] for i in np.flatnonzero(selected)], "separation": separation,
+                                       "snr": {feature_names[i]: float(snr[i]) for i in indices if present[i]}}
+        if not selected.any() or separation < MIN_SEPARATION:
             diagnostics["problems"].append(f"{name}_unobservable")
     if not diagnostics["problems"]:
         for phase, summary in [("rest", rest), ("lift", lift)]:
@@ -171,6 +217,8 @@ def calibrate(rest_frames, lift_frames, finger):
 
 def diagnostic_text(d):
     lines = ["Python 판정 · TIP 궤적 + 관절각 · 공통 스케일/국소 왜곡 분리"]
+    if d.get("feature_space") == THUMB_ELEVATION_SPACE:
+        lines.append("엄지 보정 · 손바닥 평면에 대한 마디 기울기로 들림을 비교합니다.")
     for k, label in [("rest", "기준"), ("lift", "들림")]:
         if k in d:
             s = d[k]; lines.append(f"{label}: {s.get('used_frames', 0)}/{s.get('input_frames', 0)}프레임 사용")

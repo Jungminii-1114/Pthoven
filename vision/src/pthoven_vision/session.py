@@ -85,6 +85,7 @@ class Session:
         self.latest_quality = None
         self.ready_since = None
         self.ready_count = 0
+        self.resume_ready = False  # Only an explicitly confirmed session may auto-recover.
         self.track_id = None
         self.track_center = None
         self.created = now()
@@ -95,6 +96,32 @@ class Session:
         self.run = None            # B-02 InputRun while lifecycle_phase == "running"
         self.run_history = deque(maxlen=8)
 
+    def stable_rest(self):
+        return (self.ready_since is not None
+                and self.last_t_ms - self.ready_since >= self.policy.ready_stable_ms
+                and self.ready_count >= self.policy.ready_observations)
+
+    def readiness(self):
+        missing = sorted(set(self.request.active_fingers) - set(self.templates))
+        reasons = []
+        if self.geometry is None:
+            reasons.append("GEOMETRY_MISSING")
+        if self.device["stream"] != "receiving":
+            reasons.append("FRAME_STALLED")
+        if self.device["tracker"] != "ready":
+            reasons.append("TRACKER_NOT_READY")
+        if self.recalibration_requested or missing:
+            reasons.append("CALIBRATION_MISSING")
+        if self.active_capture:
+            reasons.append("CAPTURE_IN_PROGRESS")
+        if not self.stable_rest():
+            reasons.extend((self.latest_quality or {}).get("reason_codes", []))
+            reasons.append("REST_NOT_STABLE")
+        return {"blockers": list(dict.fromkeys(reasons)), "missing_fingers": missing,
+                "rest_ms": self.last_t_ms - self.ready_since if self.ready_since is not None else 0,
+                "required_ms": self.policy.ready_stable_ms, "observations": self.ready_count,
+                "required_observations": self.policy.ready_observations, "recovering": self.resume_ready}
+
     def context(self):
         return {"schema_version": "b01.v1", "session_id": self.session_id,
                 **self.request.model_dump(), "lifecycle_phase": self.phase, "config_version": 1,
@@ -102,6 +129,7 @@ class Session:
                 "calibration_version": self.calibration_version, "device_state": copy.deepcopy(self.device),
                 "baseline_ref": self.baseline_ref, "calibrated_fingers": list(self.templates),
                 "model_ref": getattr(self, "model_ref", None),
+                "readiness": self.readiness() if not self.run else None,
                 "input_run": self.run.summary() if self.run else None, "contact_verified": False}
 
     def check(self, epoch):
@@ -112,7 +140,7 @@ class Session:
 
     def end_run(self, reason):
         if self.run is not None:
-            self.run_history.append({**self.run.export(), "ended_reason": reason})
+            self.run_history.append({**self.run.export(stalled=reason == "FRAME_STALLED"), "ended_reason": reason})
             self.run = None
 
     def invalidate(self, *, pose=False, geometry=False, reason="invalidated"):
@@ -123,6 +151,7 @@ class Session:
             self.active_capture.stage = "cancelled"
             self.active_capture = None
         self.ready_since, self.ready_count = None, 0
+        self.resume_ready = False
         self.latest_frame = None
         self.last_valid_received = None
         self.device["input"] = "blocked"
@@ -181,7 +210,7 @@ class B01:
             if changed or lost:
                 s.invalidate(pose=True, geometry=True)
             if data.stream == "stalled" and not s.hold_active:
-                s.invalidate()
+                s.invalidate(reason="FRAME_STALLED")
                 s.hold_active = True
                 s.phase = "hold"
             s.device.update(data.model_dump(exclude={"command_epoch"}))
@@ -228,6 +257,7 @@ class B01:
                 raise B01Error("CAPTURE_LIMIT", "수집 요청 한도입니다. 새 세션을 시작하세요.")
             cap = Capture(uid("capture"), s.epoch, data.phase, data.finger, s.baseline_ref)
             s.captures[cap.capture_id] = cap
+            s.resume_ready = False
             s.active_capture = cap
             s.phase = "calibrating"
             s.device.update(calibration="collecting", input="blocked")
@@ -292,7 +322,6 @@ class B01:
                     s.templates = {}
                 else:
                     fitted["baseline_ref"] = s.baseline_ref
-                    fitted["feature_space"] = "source_image_and_palm_world"
                     fitted["model_ref"] = s.model_ref
                     fitted["policy_version"] = "b01-policy.v1"
                     s.templates[cap.finger] = fitted
@@ -309,6 +338,7 @@ class B01:
             return response
 
     def bundle(self, s):
+        spaces = {model["feature_space"] for model in s.templates.values()}
         return {"schema_version": "calibration-bundle.v1", "calibration_version": s.calibration_version,
                 "geometry_version": s.geometry_version, "model_ref": getattr(s, "model_ref", None),
                 "policy_version": "b01-policy.v1", "policy": s.policy.as_dict(), "feature_schema_version": "palm-tip-angles.v1",
@@ -316,7 +346,9 @@ class B01:
                 "per_finger_templates": copy.deepcopy(s.templates), "transform_ref": f"geometry-{s.geometry_version}",
                 "key_regions": copy.deepcopy((s.geometry or {}).get("key_regions", [])),
                 "validity_conditions": {"device_id": s.request.selected_device_id, "source_size": (s.geometry or {}).get("source_size"),
-                                        "feature_space": "source_image_and_palm_world", "contact_verified": False}}
+                                        "feature_spaces": {f: model["feature_space"] for f, model in s.templates.items()},
+                                        "feature_space": next(iter(spaces)) if len(spaces) == 1 else "per_finger" if spaces else "source_image_and_palm_world",
+                                        "contact_verified": False}}
 
     def process_observation(self, sid, frame, hands, *, tracker_state="ready", model_ref="test-fixture", inference_error=None):
         """Adapter boundary, also used by explicitly labelled offline replay tests."""
@@ -388,18 +420,23 @@ class B01:
             neutral = all_valid and all(abs(v.get("tip", {}).get("score", 99)) <= s.policy.release and
                                        abs(v.get("angles", {}).get("score", 99)) <= s.policy.release for v in per_finger.values())
             running = s.phase == "running" and s.run is not None
-            if running:
-                pass  # B-02: 손가락별 품질은 판정기가 주기 단위로 처리한다. 전역 hold는 watchdog·장치 변경이 담당한다.
-            elif neutral and not gap:
+            if not running and neutral and not gap and tracker_state == "ready":
                 s.ready_since = frame.t_ms if s.ready_since is None else s.ready_since
                 s.ready_count += 1
-            else:
+                if s.resume_ready and not s.readiness()["blockers"]:
+                    s.phase, s.device["input"] = "ready", "ready"
+                    s.resume_ready = False
+            elif not running:
                 s.ready_since, s.ready_count = None, 0
                 s.device["input"] = "blocked"
-                if s.phase == "ready" and not all_valid:
-                    s.phase = "hold"
-                    s.hold_active = True
-                    s.epoch += 1
+                if s.phase == "ready" or s.resume_ready:
+                    if all_valid and not gap and tracker_state == "ready":
+                        # A visible lift should block start only until rest returns.
+                        s.phase, s.resume_ready = "previewing", True
+                    else:
+                        s.phase, s.resume_ready = "hold", False
+                        s.hold_active = True
+                        s.epoch += 1
             s.device["selected_hand"] = "observed" if raw else "ambiguous" if "HAND_IDENTITY_AMBIGUOUS" in reasons else "absent"
             observation = {"schema_version": "observation.v1", "observation_id": uid("observation"), "frame_id": frame.frame_id,
                            "t_ms": frame.t_ms, "clock_id": frame.clock_id, "model_ref": model_ref,
@@ -407,12 +444,30 @@ class B01:
                            "hands": [{"track_id": s.track_id, "handedness": s.request.selected_hand,
                                       "image_xy": raw["landmarks"], "world_landmarks": raw["world_landmarks"]}] if raw else [],
                            "hand_association": "observed" if raw else "ambiguous" if "HAND_IDENTITY_AMBIGUOUS" in reasons else "absent"}
+            proposals = []
+            if running:
+                proposals = s.run.observe(frame_id=frame.frame_id, t_ms=frame.t_ms, track_id=s.track_id if raw else None,
+                                          raw=raw, geometry=s.geometry, observation_ref=observation["observation_id"])
+            # Before start all fingers must pass calibration. During input,
+            # report the detector's effective per-finger validity (including
+            # filtering) separately from raw B-01 pose diagnostics.
+            usable = all_valid
+            unavailable = [f for f in s.request.active_fingers if not per_finger.get(f, {}).get("valid")]
+            if running:
+                unavailable = s.run.coverage.unavailable[:]
+                usable = len(unavailable) < len(s.request.active_fingers)
+                for finger in s.request.active_fingers:
+                    per_finger.setdefault(finger, {"valid": False, "reasons": reasons[:]})
+                    per_finger[finger]["input_usable"] = finger not in unavailable
             quality = {"quality_id": uid("quality"), "clock_id": frame.clock_id, "t_ms": frame.t_ms,
-                       "quality_state": "usable_provisional" if all_valid else "hold_required",
-                       "reason_codes": reasons or ([] if all_valid else ["CALIBRATION_OR_POSE_NOT_READY"]),
+                       "quality_state": "usable_provisional" if usable else "hold_required",
+                       "reason_codes": reasons or ([] if usable else ["CALIBRATION_OR_POSE_NOT_READY"]),
+                       "unavailable_fingers": unavailable,
                        "per_finger": per_finger, "policy_version": "b01-policy.v1", "contact_verified": False}
-            s.timeline.observe(frame.t_ms, all_valid, quality["reason_codes"])
+            s.timeline.observe(frame.t_ms, usable, quality["reason_codes"])
             quality.update(s.timeline.snapshot())
+            if running:
+                quality["finger_unknown_intervals"] = s.run.coverage.finger_gaps()
             cap = s.active_capture
             if cap and cap.stage in {"preparing", "collecting"}:
                 if frame.capture_id != cap.capture_id:
@@ -442,10 +497,6 @@ class B01:
                                 cap.reason_counts[reason] = cap.reason_counts.get(reason, 0)+1
                     elif elapsed > s.policy.preparation_ms+s.policy.max_collect_ms:
                         cap.stage = "collecting"  # Finish with finite collected samples, never silently extend.
-            proposals = []
-            if running:
-                proposals = s.run.observe(frame_id=frame.frame_id, t_ms=frame.t_ms, track_id=s.track_id if raw else None,
-                                          raw=raw, geometry=s.geometry, observation_ref=observation["observation_id"])
             s.latest_frame, s.latest_observation, s.latest_quality = raw, observation, quality
             s.trace.append({"observation": observation, "quality": quality})
             payload = {"session": s.context(), "observation": observation, "quality": quality,
@@ -466,7 +517,13 @@ class B01:
                 s.hold_active = True
                 s.phase = "hold"
             s.latest_quality = {"quality_state": "hold_required", "reason_codes": ["FRAME_STALLED"],
-                                "clock_id": s.request.clock_id, "contact_verified": False, **s.timeline.snapshot(stalled=True)}
+                                "clock_id": s.request.clock_id, "contact_verified": False,
+                                "unavailable_fingers": list(s.request.active_fingers),
+                                **s.timeline.snapshot(stalled=True)}
+            if (s.run_history and s.run_history[-1]["ended_reason"] == "FRAME_STALLED"
+                    and s.run_history[-1]["start"]["command_epoch"] == s.epoch - 1):
+                s.latest_quality["finger_unknown_intervals"] = copy.deepcopy(
+                    s.run_history[-1]["quality"]["finger_unknown_intervals"])
 
     def request_recalibration(self, sid, epoch):
         s = self.get(sid)
@@ -484,10 +541,11 @@ class B01:
             self.watchdog(s)
             if s.phase == "running":
                 return result({"session": s.context()}, "input_running")
-            missing = sorted(set(s.request.active_fingers)-set(s.templates))
-            stable = s.ready_since is not None and s.last_t_ms-s.ready_since >= s.policy.ready_stable_ms and s.ready_count >= s.policy.ready_observations
-            if s.recalibration_requested or missing or s.geometry is None or s.device["stream"] != "receiving" or s.device["tracker"] != "ready" or not stable or s.active_capture:
-                return result({"session": s.context(), "missing_fingers": missing}, "hold_required")
+            gate = s.readiness()
+            if gate["blockers"]:
+                return result({"session": s.context(), "missing_fingers": gate["missing_fingers"]},
+                              "hold_required", diagnostics={"ready": gate})
+            s.resume_ready = False
             s.phase, s.device["input"] = "ready", "ready"
             s.hold_active = False
             return result({"session": s.context(), "calibration": self.bundle(s), "quality": copy.deepcopy(s.latest_quality)}, "ready_for_observation")
@@ -499,14 +557,14 @@ class B01:
         with s.lock:
             s.check(epoch)
             self.watchdog(s)
-            if s.phase != "ready" or s.device["input"] != "ready" or s.geometry is None:
+            if s.phase != "ready" or s.device["input"] != "ready" or s.readiness()["blockers"]:
                 return result({"session": s.context()}, "hold_required",
                               diagnostics={"start_input": {"status": "success", "reason": "입력 준비 확인을 먼저 통과해야 합니다.",
                                                            "retryable": False}})
             s.run = InputRun(session_id=s.session_id, clock_id=s.request.clock_id, templates=s.templates,
                              epoch=s.epoch, calibration_version=s.calibration_version,
                              geometry_version=s.geometry_version, config_version=1, model_ref=getattr(s, "model_ref", None),
-                             started_t_ms=s.last_t_ms, geometry=s.geometry)
+                             started_t_ms=s.last_t_ms, geometry=s.geometry, max_age_ms=s.policy.max_observation_age_ms)
             s.phase, s.device["input"] = "running", "running"
             return result({"session": s.context()}, "input_running")
 

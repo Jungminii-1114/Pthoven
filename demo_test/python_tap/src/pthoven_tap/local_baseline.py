@@ -11,6 +11,14 @@ import numpy as np
 from .detector import FingerMachine, TapOptions, observation_problems
 
 
+# Keep the 160 ms stability test and five independent observations. At lower
+# cadence retain the last five even when their span exceeds 160 ms. Never
+# bridge arbitrarily sparse samples or a discontinuity to arm the detector.
+NEUTRAL_MS = 160
+MIN_OBSERVATIONS = 5
+MAX_NEUTRAL_SPAN_MS = 400
+
+
 class LocalBaselineMachine:
     def __init__(self, options=None, angle_noise=.22):
         # TIP은 주요 왕복 신호, 관절은 같은 방향 변화의 보조 증거다.
@@ -129,7 +137,9 @@ class LocalBaselineMachine:
             eligible = not reused and self.machine.phase == "REST" and (raw[0] <= neutral_limit if needs_reference else raw[0] <= self.reference[0]+self.machine.options.release)
             if eligible:
                 self.window.append((t_ms, raw))
-                while len(self.window) > 1 and self.window[1][0] <= t_ms-160:
+                while self.window and t_ms - self.window[0][0] > MAX_NEUTRAL_SPAN_MS:
+                    self.window.popleft()
+                while len(self.window) > MIN_OBSERVATIONS and self.window[1][0] <= t_ms - NEUTRAL_MS:
                     self.window.popleft()
                 values = np.stack([r[1] for r in self.window])
                 center = np.median(values, axis=0)
@@ -138,7 +148,10 @@ class LocalBaselineMachine:
                 # 두 강건 척도의 큰 값을 사용해 단발 관절 점프는 분리하되
                 # 두 자세가 섞이거나 지속 이동하는 구간을 안정 구간으로 받지 않는다.
                 variation = np.maximum(mad, iqr)
-                stable = len(values) >= 5 and t_ms-self.window[0][0] >= 160 and np.max(variation/[.10, .15]) <= 1 and abs(values[-1,0]-values[0,0]) <= .2
+                stable = (len(values) >= MIN_OBSERVATIONS
+                          and t_ms - self.window[0][0] >= NEUTRAL_MS
+                          and np.max(variation / [.10, .15]) <= 1
+                          and abs(values[-1, 0] - values[0, 0]) <= .2)
                 can_arm = raw[0]-center[0] <= self.machine.options.release and raw[1]-center[1] <= self.machine.options.angle_release
                 if stable and can_arm:
                     reacquired = self.reference is not None and needs_reference

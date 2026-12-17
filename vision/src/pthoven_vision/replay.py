@@ -25,7 +25,9 @@ def replay_export(data):
             template = fit_template(data["rest_frames"], captures[-1]["frames"], finger, policy)
             # Runtime references don't change calibration mathematics.
             expected = bundle["per_finger_templates"][finger]
-            same = template["groups"] == expected["groups"] and template["length_reference"] == expected["length_reference"]
+            same = (template["groups"] == expected["groups"]
+                    and template["length_reference"] == expected["length_reference"]
+                    and template.get("feature_space") == expected.get("feature_space"))
             output["results"][finger] = {"outcome": "calibrated", "same_model_parameters": same,
                                            "diagnostics": template["diagnostics"]}
         except PoseError as exc:
@@ -45,7 +47,8 @@ def replay_input_run(run_export, geometry):
     run = InputRun(session_id=start["session_id"], clock_id=start["clock_id"], templates=start["templates"],
                    epoch=start["command_epoch"], calibration_version=start["calibration_version"],
                    geometry_version=start["geometry_version"], config_version=start["config_version"],
-                   model_ref=start["model_ref"], started_t_ms=start["started_t_ms"], geometry=start.get("geometry") or geometry)
+                   model_ref=start["model_ref"], max_age_ms=start.get("max_age_ms", 200),
+                   started_t_ms=start["started_t_ms"], geometry=start.get("geometry") or geometry)
     geometry = start.get("geometry") or geometry
     for obs in run_export["observations"]:
         raw = None if obs["world_landmarks"] is None else {"world_landmarks": obs["world_landmarks"], "landmarks": obs["landmarks"]}
@@ -60,7 +63,7 @@ def replay_input_run(run_export, geometry):
             "original_candidates": len(original), "replayed_candidates": len(replayed),
             "same_candidates": original == replayed if complete else None,
             "same_mapping": keys(run_export["proposals"]) == keys(run.proposals.values()) if complete else None,
-            "replay": run.export()}
+            "replay": run.export(stalled=run_export.get("ended_reason") == "FRAME_STALLED")}
 
 
 def main():

@@ -12,6 +12,7 @@
   const clockId = `browser-${crypto.randomUUID()}`;
   const FINGERS = { thumb: "엄지", index: "검지", middle: "중지", ring: "약지", pinky: "소지" };
   const LIVE_STAGES = new Set(["preparing", "collecting", "validating"]);
+  const VIDEO_STALL_MS = 2500;
   const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
   const state = {
     generation: 0, session: null, stream: null, retiredSession: null,
@@ -20,8 +21,8 @@
     connectionBusy: false, controlBusy: false, refreshBusy: false,
     geometryPending: false, geometrySignature: "", deviceSignature: "", syncTimer: null, syncBlocked: false,
     flipX: false, flipY: false, capture: null, captureToken: 0, finishing: false,
-    frameHandle: null, frameMode: null, lastMediaTime: -1, lastPresented: -1,
-    lastFrameAt: 0, frameSequence: 0, latest: null, inFlight: null,
+    frameHandle: null, lastMediaTime: -1, lastPlaybackFrame: -1,
+    frameWaitSince: 0, lastFrameAt: 0, frameSequence: 0, latest: null, inFlight: null,
     observed: null, observationAt: 0, quality: null, diagnostics: null,
     received: 0, processed: 0, skipped: 0, latency: null, sessionPollBusy: false,
     readyConfirmed: false, readyCalibration: null, controllers: new Set(), controlRevision: 0,
@@ -51,6 +52,19 @@
       const reason = reasonText(item);
       return reason ? `${key}: ${reason}` : "";
     }).filter(Boolean).join(" · ");
+  }
+
+  function readinessText(gate) {
+    if (!gate) return "";
+    const labels = {
+      GEOMETRY_MISSING: "건반 좌표 설정 필요", FRAME_STALLED: "새 영상 수신 대기",
+      TRACKER_NOT_READY: "손 추적 모델 준비 중", HAND_NOT_OBSERVED: "선택한 손이 보이지 않습니다",
+      HAND_IDENTITY_AMBIGUOUS: "선택한 손을 다시 확인하세요", CAPTURE_IN_PROGRESS: "보정 수집 중",
+      CALIBRATION_OR_POSE_NOT_READY: "손가락 위치와 가림을 확인하세요",
+      CALIBRATION_MISSING: "보정 필요 " + (gate.missing_fingers || []).map(f => FINGERS[f]).join(", "),
+      REST_NOT_STABLE: `기준 자세 ${Math.floor(gate.rest_ms)}/${gate.required_ms}ms · ${gate.observations}/${gate.required_observations}회`,
+    };
+    return (gate.blockers || []).map(code => labels[code] || code).join(" · ");
   }
 
   async function request(path, { method = "GET", body, detached = false, keepalive = false } = {}) {
@@ -110,7 +124,8 @@
       }
     }
     state.session = snapshot;
-    if (!["ready", "running"].includes(snapshot.lifecycle_phase)) state.readyConfirmed = false;
+    state.readyConfirmed = snapshot.lifecycle_phase === "ready"
+      && snapshot.device_state?.input === "ready" && !snapshot.readiness?.blockers?.length;
     state.inputSummary = snapshot.lifecycle_phase === "running" ? snapshot.input_run : null;
     return true;
   }
@@ -186,10 +201,7 @@
   }
 
   function stopFrameLoop() {
-    if (state.frameHandle != null) {
-      if (state.frameMode === "video") video.cancelVideoFrameCallback?.(state.frameHandle);
-      else cancelAnimationFrame(state.frameHandle);
-    }
+    if (state.frameHandle != null) cancelAnimationFrame(state.frameHandle);
     state.frameHandle = null;
   }
 
@@ -225,9 +237,10 @@
     state.geometrySignature = "";
     state.deviceSignature = "";
     state.syncBlocked = false;
+    state.frameWaitSince = 0;
     state.lastFrameAt = 0;
     state.lastMediaTime = -1;
-    state.lastPresented = -1;
+    state.lastPlaybackFrame = -1;
     state.frameSequence = 0;
     state.readyConfirmed = false;
     state.readyCalibration = null;
@@ -398,8 +411,11 @@
 
   function geometryChanged() {
     updateGeometryUI();
-    clearOverlay(); flushPending();
     if (!state.session) return;
+    // A display-only resize does not change the source landmarks being sampled.
+    // Publish the new display geometry after capture, before using it for input.
+    if (capturing() && deviceSignature() === state.deviceSignature) return;
+    clearOverlay(); flushPending();
     state.geometryPending = true;
     state.syncBlocked = false;
     state.readyConfirmed = false;
@@ -408,9 +424,9 @@
     render();
   }
   function deviceSignature() { return `${state.deviceId}/${state.deviceLabel}/${video.videoWidth}/${video.videoHeight}/${state.tracker}`; }
-  function scheduleSync() {
+  function scheduleSync(delay = 120) {
     if (state.syncTimer || state.syncBlocked) return;
-    state.syncTimer = setTimeout(() => { state.syncTimer = null; void syncDeviceAndGeometry(); }, 120);
+    state.syncTimer = setTimeout(() => { state.syncTimer = null; void syncDeviceAndGeometry(); }, delay);
   }
 
   async function syncDeviceAndGeometry() {
@@ -448,33 +464,77 @@
       }
       state.geometryPending = JSON.stringify(geometry()) !== state.geometrySignature;
       updateGeometryUI();
-      } catch (error) { state.syncBlocked = true; throw error; }
+      } catch (error) {
+        state.geometryPending = true;
+        if (error.status === 409) {
+          // A watchdog or another update may have advanced the server version.
+          // runControl refreshes the session before the scheduled retry.
+          state.geometrySignature = "";
+          state.deviceSignature = "";
+        }
+        const retryable = error.status === 409 || error.status === 429 || error.status === 0
+          || error.status >= 500 || error instanceof TypeError;
+        state.syncBlocked = !retryable;
+        if (retryable) scheduleSync(600);
+        throw error;
+      }
     });
   }
 
   function startFrameLoop(generation) {
     stopFrameLoop();
-    const supportsVideoCallback = typeof video.requestVideoFrameCallback === "function";
-    state.frameMode = supportsVideoCallback ? "video" : "animation";
-    const tick = (_now, metadata) => {
+    state.frameWaitSince = performance.now();
+    // Match Tap Lab: poll the video element even when per-video callbacks stop.
+    // A playback frame counter takes precedence over a moving media clock.
+    const tick = () => {
       if (generation !== state.generation || !state.stream) return;
-      const mediaTime = metadata?.mediaTime ?? video.currentTime;
-      const presented = metadata?.presentedFrames;
-      const fresh = Number.isFinite(mediaTime) && mediaTime !== state.lastMediaTime && (presented === undefined || presented !== state.lastPresented);
-      if (video.readyState >= 2 && fresh) {
+      const track = state.stream.getVideoTracks()[0];
+      const mediaTime = video.currentTime;
+      const quality = video.getVideoPlaybackQuality?.();
+      const hasFrameCounter = Number.isFinite(quality?.totalVideoFrames) && quality.totalVideoFrames > 0;
+      const playbackFrame = hasFrameCounter ? quality.totalVideoFrames - (quality.droppedVideoFrames || 0) : -1;
+      const fresh = hasFrameCounter
+        ? playbackFrame > 0 && playbackFrame !== state.lastPlaybackFrame
+        : Number.isFinite(mediaTime) && mediaTime !== state.lastMediaTime;
+      if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0
+          && !video.paused && !track?.muted && track?.readyState !== "ended" && fresh) {
         state.lastMediaTime = mediaTime;
-        if (presented !== undefined) state.lastPresented = presented;
+        state.lastPlaybackFrame = playbackFrame;
         state.lastFrameAt = performance.now();
         const wasReceiving = state.camera === "receiving";
         state.camera = "receiving";
         state.received += 1;
         if (!wasReceiving) { updateGeometryUI(); render(); scheduleSync(); }
-        if (state.geometrySignature && JSON.stringify(geometry()) !== state.geometrySignature) { state.geometryPending = true; flushPending(); scheduleSync(); }
+        if (state.geometrySignature && JSON.stringify(geometry()) !== state.geometrySignature
+            && (!capturing() || deviceSignature() !== state.deviceSignature)) {
+          state.geometryPending = true;
+          flushPending();
+          scheduleSync();
+        }
         enqueueFrame(state.lastFrameAt);
       }
-      state.frameHandle = supportsVideoCallback ? video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
+      state.frameHandle = requestAnimationFrame(tick);
     };
-    state.frameHandle = supportsVideoCallback ? video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
+    state.frameHandle = requestAnimationFrame(tick);
+  }
+
+  function cameraStallReason() {
+    const track = state.stream?.getVideoTracks()[0];
+    if (track?.muted) return "선택한 카메라가 영상을 보내지 않고 있습니다. iPhone이나 카메라를 쓰는 다른 탭·앱을 확인한 뒤 1번에서 재연결하세요.";
+    if (video.paused) return "카메라 영상 재생이 멈췄습니다. 1번에서 선택 장치를 다시 연결하세요.";
+    return "선택 장치의 새 프레임이 들어오지 않습니다. 영상이 멈췄다면 1번에서 재연결하세요.";
+  }
+
+  function checkCameraFlow() {
+    if (!state.stream || !["connecting", "receiving"].includes(state.camera)) return;
+    const lastActivity = Math.max(state.lastFrameAt, state.frameWaitSince);
+    if (performance.now() - lastActivity <= VIDEO_STALL_MS) return;
+    state.camera = "stalled";
+    state.readyConfirmed = false;
+    flushPending();
+    clearOverlay();
+    notice(cameraStallReason(), "error");
+    render(true);
   }
 
   function enqueueFrame(tMs) {
@@ -603,8 +663,21 @@
     if (ready && progress.stage === "collecting" && !state.finishing) void finishCapture();
   }
 
+  function calibrationBlocker() {
+    if (capturing() || state.finishing) return "자세를 수집하거나 검사하는 중입니다.";
+    if (state.connectionBusy || state.controlBusy) return "현재 요청을 처리하는 중입니다.";
+    if (state.camera === "stalled") return cameraStallReason();
+    if (!state.session || state.camera !== "receiving") return "1번에서 카메라를 연결해 주세요.";
+    if (state.tracker !== "ready") return "2번에서 손 추적 모델을 준비해 주세요.";
+    if (state.syncBlocked) return "화면 배치 적용에 실패했습니다. 4번에서 ‘화면 배치 다시 적용’을 눌러주세요.";
+    if (state.geometryPending) return "현재 영상 크기에 맞춰 화면 배치를 적용 중입니다.";
+    if (!state.processed) return "Python 서버에서 첫 영상 프레임을 확인하는 중입니다.";
+    if (state.session.lifecycle_phase === "running") return "7번에서 입력 점검을 종료한 후 다시 보정할 수 있습니다.";
+    return "";
+  }
+
   async function startCapture(phase, finger) {
-    if (unavailable() || !state.session || state.geometryPending || state.tracker !== "ready" || state.camera !== "receiving") return;
+    if (calibrationBlocker() || (phase === "lift" && !state.session.baseline_ref)) return;
     await runControl(async (ctx) => {
       const token = ++state.captureToken;
       state.capture = null;
@@ -614,7 +687,7 @@
       if (!result.data.capture_id) throw new Error("수집 응답에 capture_id가 없습니다.");
       state.capture = { ...result.data, phase, finger, stage: result.data.stage || "preparing" };
       state.diagnostics = result.diagnostics;
-      notice(phase === "rest" ? "손을 자연스럽게 둔 기준 자세를 유지하세요. 다음 새 프레임부터 서버가 준비 시간을 계산합니다." : `${FINGERS[finger]}를 편안하게 들고 유지하세요. 손 전체의 자세는 바꾸지 마세요.`);
+      notice(phase === "rest" ? "현재 카메라 구도에서 손을 편하게 내려놓으세요. 다음 새 프레임부터 준비 시간을 계산합니다." : `${FINGERS[finger]}만 자연스럽게 들어 수집이 끝날 때까지 유지하세요.`);
     });
   }
 
@@ -669,9 +742,8 @@
       if (!current(ctx)) return;
       if (!applySession(result.data.session)) throw new Error("입력 준비 응답에 유효한 세션이 없습니다.");
       state.readyCalibration = result.data.calibration;
-      state.readyConfirmed = state.session.lifecycle_phase === "ready" && state.session.device_state?.input === "ready";
       state.diagnostics = result.diagnostics;
-      notice(state.readyConfirmed ? "입력 준비가 확인되었습니다. 보정 기록을 JSON으로 저장할 수 있습니다." : `아직 입력 준비 조건을 만족하지 않았습니다. ${reasonText(result.diagnostics)}`, state.readyConfirmed ? "good" : "error");
+      notice(state.readyConfirmed ? "입력 준비가 확인되었습니다. 보정 기록을 JSON으로 저장할 수 있습니다." : `아직 입력 준비 조건을 만족하지 않았습니다. ${readinessText(result.diagnostics?.ready) || reasonText(result.diagnostics)}`, state.readyConfirmed ? "good" : "error");
     });
   }
 
@@ -768,6 +840,7 @@
     try {
       const result = await request(`/sessions/${encodeURIComponent(ctx.sessionId)}`);
       if (!current(ctx) || ctx.controlRevision !== state.controlRevision) return;
+      if (result.data.quality?.t_ms < state.quality?.t_ms) return;
       if (!applySession(result.data.session || result.data)) return;
       if (result.data.quality) state.quality = result.data.quality;
       if (result.data.capture) updateCapture(result.data.capture, token);
@@ -776,7 +849,7 @@
     finally { state.sessionPollBusy = false; }
   }
 
-  function renderFingerRows() {
+  function renderFingerRows(blocked) {
     const root = $("finger-calibrations");
     const key = state.activeFingers.join(",");
     if (root.dataset.fingers !== key) {
@@ -794,7 +867,7 @@
       const calibrated = state.session?.calibrated_fingers?.includes(row.dataset.finger);
       row.querySelector(".finger-state").textContent = calibrated ? "보정 완료" : "보정 전";
       row.querySelector(".finger-state").dataset.tone = calibrated ? "good" : "";
-      row.querySelector("button").disabled = unavailable() || !state.session?.baseline_ref || state.geometryPending || state.tracker !== "ready" || state.camera !== "receiving";
+      row.querySelector("button").disabled = blocked || !state.session?.baseline_ref;
     }
   }
 
@@ -824,8 +897,11 @@
   function renderInput() {
     const running = state.session?.lifecycle_phase === "running";
     const summary = running ? state.inputSummary : null;
-    status("input-status", running ? "실행 중" : state.readyConfirmed ? "시작 가능" : "대기", running ? "good" : "");
-    $("input-start").disabled = unavailable() || running || !state.readyConfirmed || state.camera !== "receiving";
+    const fps = summary?.observation_fps;
+    const runningText = Number.isFinite(fps) ? `실행 중 · 처리 ${fps.toFixed(1)} FPS` : "실행 중";
+    status("input-status", running ? runningText : state.readyConfirmed ? "시작 가능" : "대기", running ? "good" : "");
+    $("input-start").disabled = unavailable() || running || !state.readyConfirmed
+      || state.camera !== "receiving" || state.tracker !== "ready" || state.geometryPending || state.syncBlocked;
     $("input-stop").disabled = unavailable() || !running;
     const counts = summary?.counts || {};
     $("input-candidates").textContent = counts.candidates ?? 0;
@@ -835,7 +911,16 @@
     const last = state.lastInput;
     $("input-last").textContent = !last ? "최근 입력 없음" : last.input_status === "accepted_provisional" ? `${FINGERS[last.finger] || last.finger} → ${last.virtual_key} (가상 입력 · 접촉 미확인)` : `${FINGERS[last.finger] || last.finger} 후보 보류 · ${(last.quality_flags || []).map((f) => FLAG_TEXT[f] || f).join(", ")}`;
     const fingers = summary?.finger_states || {};
-    $("input-fingers").textContent = Object.keys(fingers).length ? Object.entries(fingers).map(([f, v]) => `${FINGERS[f] || f}: ${v.code || v.phase || "—"}`).join(" · ") : "손가락 상태 대기";
+    if (!running && !state.readyConfirmed && state.session?.readiness?.recovering) {
+      $("input-fingers").textContent = "손을 편하게 내려놓으면 자동으로 준비됩니다. " + readinessText(state.session.readiness);
+      return;
+    }
+    const descriptions = Object.entries(fingers).map(([f, v]) => {
+      const sparse = v.code === "waiting_for_neutral" && Number.isFinite(fps) && fps < 10;
+      const label = sparse ? "관측이 드뭅니다. 카메라 처리 속도를 확인하세요." : v.code || v.phase || "—";
+      return `${FINGERS[f] || f} ${label}`;
+    });
+    $("input-fingers").textContent = descriptions.join(" · ") || "손가락 상태 대기";
   }
 
   function render(force = false) {
@@ -868,11 +953,15 @@
     if (state.syncBlocked) $("geometry-status").textContent = "적용 실패 · 다시 적용 필요";
     $("retry-geometry").disabled = unavailable() || !state.session || state.camera !== "receiving";
     $("baseline-status").textContent = state.session?.baseline_ref ? "기준 저장됨" : "기준 없음";
-    $("capture-rest").disabled = unavailable() || !state.session || state.geometryPending || state.tracker !== "ready" || state.camera !== "receiving";
+    const blocker = calibrationBlocker();
+    const blockerLabel = $("calibration-blocker");
+    if (blockerLabel.textContent !== blocker) blockerLabel.textContent = blocker;
+    blockerLabel.hidden = !blocker;
+    $("capture-rest").disabled = Boolean(blocker);
     $("capture-rest").textContent = state.session?.baseline_ref ? "기준 자세 다시 수집" : "기준 자세 수집";
     $("ready-button").disabled = unavailable() || !calibrated || state.geometryPending || state.camera !== "receiving" || state.tracker !== "ready";
     $("export-button").disabled = unavailable() || !state.session?.baseline_ref || state.geometryPending;
-    renderFingerRows(); renderCapture(); renderInput();
+    renderFingerRows(Boolean(blocker)); renderCapture(); renderInput();
     const now = performance.now();
     if (!force && now - state.lastDetailedRender < 200) return;
     state.lastDetailedRender = now;
@@ -882,6 +971,9 @@
     $("metric-latency").textContent = state.latency == null ? "—" : `${Math.round(state.latency)}ms`;
     const handCount = state.observed?.hands?.length;
     $("quality-status").textContent = state.camera === "stalled" ? "새 영상 프레임 없음 · 관측 보류" : state.quality ? `${state.quality.quality_state || state.quality.state || "품질 응답"} · ${reasonText(state.quality.reason_codes || state.quality.reasons) || "사유 없음"}` : handCount === 0 ? "손 없음 · 추론 실패와 구분되는 정상 빈 관측" : "선택 손 관측 대기";
+    if (state.session?.lifecycle_phase === "running" && state.quality?.unavailable_fingers?.length) {
+      $("quality-status").textContent += " · 관측 보류 " + state.quality.unavailable_fingers.map(f => FINGERS[f]).join(", ");
+    }
     if ($("diagnostic-details").open || force) $("diagnostic-json").textContent = JSON.stringify({ clock_id: clockId, session: state.session, device: { selected_device_id: state.deviceId, label: state.deviceLabel, permission: state.permission, stream: state.camera, tracker: state.tracker }, model: state.model, transport: { in_flight: Boolean(state.inFlight), queued: Boolean(state.latest), skipped: state.skipped, jpeg_max_width: 640, source_flipped: false }, capture: state.capture, quality: state.quality, diagnostics: state.diagnostics }, null, 2);
   }
 
@@ -989,7 +1081,7 @@
     if (old) void closeRemote(old, true).catch(() => {});
   });
   setInterval(() => {
-    if (state.stream && state.lastFrameAt && performance.now() - state.lastFrameAt > 500 && state.camera === "receiving") { state.camera = "stalled"; state.readyConfirmed = false; flushPending(); clearOverlay(); notice("카메라의 새 프레임이 멈춰 관측을 보류합니다. 선택한 장치를 확인하세요.", "error"); render(true); }
+    checkCameraFlow();
     if (state.observed && performance.now() - state.observationAt > 500) { clearOverlay(); render(); }
   }, 100);
   setInterval(() => { if (state.tracker === "loading" || !state.health || state.health.error) void pollHealth(); }, 1000);

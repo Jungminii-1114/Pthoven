@@ -60,6 +60,16 @@ class CalibrationQualityFilterTests(unittest.TestCase):
             static += d.update(i * 17, (np.asarray(analytic_hand()) + rng.normal(0, .01, (21, 3))).tolist())["events"]
         self.assertFalse(static)
 
+    def test_rest_below_reference_is_not_rejected(self):
+        # 기준보다 더 내려간 정지 자세는 들림이 아니다. |점수|로 막으면 실측 엄지 보정이 실패한다.
+        def frame(i, lift):
+            world = analytic_hand({"ring": lift})
+            return {"t_ms": i * 16.7, "world_landmarks": world,
+                    "landmarks": [[.5 + x * .1, .6 - y * .1] for x, y, _ in world]}
+        drift = .6 + .25 * np.sin(np.arange(100) / 8)
+        rest = [frame(i, v) for i, v in enumerate(drift)]
+        calibrate(rest, [frame(i, 1.6) for i in range(100)], "ring")
+
 
 if __name__ == "__main__":
     unittest.main()

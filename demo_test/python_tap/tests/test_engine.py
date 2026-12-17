@@ -73,6 +73,42 @@ class CalibrationTests(unittest.TestCase):
             self.assertTrue(any(m["groups"][group]["weights"]))
         validate_model(json.loads(json.dumps(m)))
 
+    def test_thumb_elevation_calibrates_and_detects_rotation_without_joint_flexion(self):
+        rest = np.asarray(analytic_hand())
+        cmc = rest[1]
+        axis = cmc - rest[0]
+        axis /= np.linalg.norm(axis)
+        offsets = rest[2:5] - cmc
+
+        def thumb_pose(degrees):
+            theta = np.deg2rad(degrees)
+            rotated = rest.copy()
+            rotated[2:5] = cmc + (
+                offsets * np.cos(theta) + np.cross(axis, offsets) * np.sin(theta)
+                + np.outer(offsets @ axis, axis) * (1 - np.cos(theta))
+            )
+            return rotated
+
+        lift = thumb_pose(50)
+        np.testing.assert_allclose(
+            extract_features(rest, "thumb")["angles"],
+            extract_features(lift, "thumb")["angles"],
+            atol=1e-12,
+        )
+        model = calibrate([rest] * 20, [lift] * 20, "thumb")
+        self.assertEqual(model["feature_space"], "thumb-palm-elevation.v1")
+        detector = PoseTapDetector({"thumb": json.loads(json.dumps(model))}, mode="local_baseline")
+
+        # Whole-hand translation leaves the palm-relative features unchanged.
+        for i in range(12):
+            result = detector.update(i * 33, rest + [i * .01, 0, 0])
+            self.assertEqual(result["events"], [])
+
+        degrees = [10, 25, 40, 50, 50, 50, 40, 25, 10, 0] + [0] * 8
+        events = [event for i, theta in enumerate(degrees, start=12)
+                  for event in detector.update(i * 33, thumb_pose(theta))["events"]]
+        self.assertEqual([event["finger"] for event in events], ["thumb"])
+
     def test_static_identical_pose_does_not_force_calibration(self):
         with self.assertRaises(CalibrationError) as e:
             calibrate([analytic_hand()] * 12, [analytic_hand()] * 12, "index")

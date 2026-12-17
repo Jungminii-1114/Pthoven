@@ -68,7 +68,7 @@
       </section>
 
       <section class="settings-card calibration-card" aria-labelledby="capture-title"><div class="card-heading"><h3 id="capture-title"><span class="step">5</span> 자세 보정</h3><span id="baseline-status" class="mini-label">기준 없음</span></div>
-        <p class="help">손을 자연스럽게 둔 기준 자세를 먼저 저장하세요. 들림 수집에서는 해당 손가락만 편안하게 들고 유지합니다.</p><button id="capture-rest" type="button" class="button full">기준 자세 수집</button><p class="help caution">기준을 다시 저장하면 이 기준을 공유하는 모든 들림 보정이 무효화됩니다.</p>
+        <p class="help">지금 카메라에 보이는 편안한 손 자세로 기준을 저장하세요. 배치가 달라지면 새 위치에서 다시 수집할 수 있습니다.</p><p id="calibration-blocker" class="help" role="status" hidden></p><button id="capture-rest" type="button" class="button full">기준 자세 수집</button><p class="help caution">기준을 다시 저장하면 이 기준을 공유하는 모든 들림 보정이 무효화됩니다.</p>
         <div id="finger-calibrations" class="finger-calibrations"></div>
         <div class="capture-panel" aria-live="polite"><div class="capture-heading"><strong id="capture-stage">수집 대기</strong><button id="cancel-capture" type="button" class="text-button" disabled>수집 취소</button></div><p id="capture-instruction">준비 1초 · 수집 3초 · 표본 부족 시 최대 5초</p><progress id="capture-progress" max="100" value="0" aria-label="서버 수집 진행률"></progress><div class="capture-metrics"><span>유효 <strong id="accepted-count">0</strong> / 입력 <strong id="input-count">0</strong></span><span id="capture-remaining">서버 판정 대기</span></div><p id="capture-result" class="capture-result">성공·실패는 Python의 품질 검사 결과로 결정됩니다.</p></div>
       </section>

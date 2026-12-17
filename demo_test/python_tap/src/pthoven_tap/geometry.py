@@ -9,6 +9,13 @@ FEATURE_NAMES = ["TIP 상대 x", "TIP 상대 y", "TIP 상대 z", "뿌리 각도"
 TIP_INDICES = (0, 1, 2, 6, 7)
 ANGLE_INDICES = (3, 4, 5)
 
+THUMB_ELEVATION_SPACE = "thumb-palm-elevation.v1"
+THUMB_ELEVATION_NAMES = [
+    *FEATURE_NAMES[:3],
+    "엄지 CMC–MCP 기울기", "엄지 MCP–IP 기울기", "엄지 IP–TIP 기울기",
+    *FEATURE_NAMES[6:],
+]
+
 
 def points(value, dimensions=3):
     if not isinstance(value, (list, tuple, np.ndarray)) or len(value) != 21:
@@ -42,7 +49,7 @@ def unpack_frame(frame):
     return frame, None
 
 
-def extract_features(world, finger, image=None):
+def extract_features(world, finger, image=None, *, feature_space=None):
     if finger not in FINGERS:
         raise ValueError("지원하지 않는 손가락입니다.")
     p = points(world)
@@ -62,7 +69,14 @@ def extract_features(world, finger, image=None):
     lengths = np.asarray([np.linalg.norm(p[b] - p[a]), np.linalg.norm(p[c] - p[b]), np.linalg.norm(p[d] - p[c])])
     if np.min(lengths) < 1e-8:
         raise ValueError("손가락 구간 길이가 0입니다.")
-    vector = np.asarray([*tip, *angles, 0., 0.])
+    angular_features = angles
+    if feature_space == THUMB_ELEVATION_SPACE:
+        # 두 관절 사이 굽힘각이 거의 같아도 각 마디는 손바닥 평면에서
+        # 함께 기울어질 수 있다. 손바닥 로컬 좌표에서 부호 있는 기울기를 사용한다.
+        segments = np.diff(local[[a, b, c, d]], axis=0)
+        planar_lengths = np.linalg.norm(segments[:, :2], axis=1)
+        angular_features = np.arctan2(segments[:, 2], planar_lengths) / np.pi
+    vector = np.asarray([*tip, *angular_features, 0., 0.])
     present = np.asarray([True] * 6 + [False, False])
     tip_image = None
     image_visibility = {"valid": True, "available": False, "outside_ids": [], "required_outside_ids": []}

@@ -7,7 +7,7 @@ import math
 import numpy as np
 
 from .calibration import ALGORITHM, measure
-from .geometry import FINGERS, TIP_INDICES, ANGLE_INDICES, extract_features
+from .geometry import ANGLE_INDICES, FINGERS, THUMB_ELEVATION_SPACE, TIP_INDICES, extract_features
 from .temporal import CausalFeatureMedian
 
 
@@ -34,6 +34,9 @@ class TapOptions:
 def validate_model(model, finger=None):
     if not isinstance(model, dict) or model.get("algorithm") != ALGORITHM or model.get("finger") not in FINGERS or (finger and model["finger"] != finger):
         raise ValueError("Python TIP·관절 보정 모델이 아닙니다. Python에서 다시 보정하세요.")
+    feature_space = model.get("feature_space")
+    if feature_space == THUMB_ELEVATION_SPACE and model["finger"] != "thumb":
+        raise ValueError("지원하지 않는 보정 특징입니다.")
     reference = np.asarray(model.get("length_reference"), dtype=float)
     palm = model.get("palm_reference")
     if reference.shape != (3,) or not np.isfinite(reference).all() or np.min(reference) <= 0 or not isinstance(palm, (float, int)) or not math.isfinite(palm) or palm <= 0:
@@ -209,7 +212,8 @@ class PoseTapDetector:
         for finger, model in self.models.items():
             length_info = None
             try:
-                feature = extract_features(world_landmarks, finger, landmarks); observation = measure(feature, model)
+                feature = extract_features(world_landmarks, finger, landmarks, feature_space=model.get("feature_space"))
+                observation = measure(feature, model)
                 if finger in self.length_adapters:
                     machine = self.machines[finger]
                     reference, length_info = self.length_adapters[finger].observe(t_ms, feature, observation, getattr(machine, "machine", machine).phase)

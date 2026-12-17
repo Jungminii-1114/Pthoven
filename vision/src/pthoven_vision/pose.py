@@ -11,12 +11,16 @@ import math
 
 import numpy as np
 
+from pthoven_tap.calibration import (
+    ALGORITHM, causal_filtered_rows, fit_group,
+    group_signal, robust_stats as _robust,
+)
 from pthoven_tap.geometry import (
+    THUMB_ELEVATION_NAMES, THUMB_ELEVATION_SPACE,
     ANGLE_INDICES, FEATURE_NAMES, FINGERS, TIP_INDICES,
     extract_features, length_quality,
 )
 
-ALGORITHM = "python_tip_angles_v1"
 _EPSILON = .01
 _GROUPS = {"tip": TIP_INDICES, "angles": ANGLE_INDICES}
 _DEFAULTS = {
@@ -74,38 +78,33 @@ def _finger(finger):
         raise PoseError("invalid_finger", "unsupported finger")
 
 
-def _extract(frame, finger):
+def _extract(frame, finger, feature_space=None):
     if not isinstance(frame, dict):
         raise ValueError("frame must contain world_landmarks and landmarks")
     world, image = frame.get("world_landmarks"), frame.get("landmarks")
     if world is None or image is None:
         raise ValueError("both world_landmarks and landmarks are required")
     with np.errstate(all="raise"):
-        feature = extract_features(world, finger, image)
+        feature = extract_features(world, finger, image, feature_space=feature_space)
     if not all(np.isfinite(feature[key]).all()
                for key in ("vector", "lengths", "palm_width")):
         raise ValueError("nonfinite extracted geometry")
     return feature
 
 
-def _robust(matrix):
-    center = np.median(matrix, axis=0)
-    mad = np.median(np.abs(matrix - center), axis=0) * 1.4826
-    q1, q3 = np.percentile(matrix, [25, 75], axis=0)
-    return center, np.maximum(np.maximum(mad, (q3 - q1) / 1.349), _EPSILON)
-
-
-def _summarize(frames, finger):
+def _summarize(frames, finger, feature_space=None):
     if not isinstance(frames, list) or len(frames) > 5000:
         raise PoseError("invalid_frames", "capture must be a list of at most 5000 frames")
-    rows, rejected = [], Counter()
+    rows, timed, rejected = [], [], Counter()
     for frame in frames:
         try:
-            rows.append(_extract(frame, finger))
+            feature = _extract(frame, finger, feature_space)
+            rows.append(feature)
+            timed.append((frame.get("t_ms"), feature))
         except _FRAME_ERRORS:
             rejected["landmarks_unavailable"] += 1
     count, attempted = len(rows), len(frames)
-    summary = {"rows": rows, "stats": {
+    summary = {"rows": rows, "timed": timed, "stats": {
         "attempted_frames": attempted, "input_frames": attempted,
         "valid_frames": count, "used_frames": count,
         "rejected_frames": attempted - count, "valid_ratio": count / attempted if attempted else 0.,
@@ -135,22 +134,9 @@ def _geometry(feature, reference, policy):
     )
 
 
-def _group(feature, group):
-    weights, delta, base = (np.asarray(group[k], dtype=float)
-                            for k in ("weights", "delta", "base"))
-    if not np.asarray(feature["present"])[weights > 0].all():
-        return {"valid": False, "score": None, "residual": None}
-    energy = float(np.sum(weights * delta ** 2))
-    diff = feature["vector"] - base
-    score = float(np.sum(weights * diff * delta) / energy)
-    residual = float(np.sqrt(np.sum(weights * (diff - delta * score) ** 2) / energy))
-    return {"valid": bool(-.5 <= score <= 2 and residual <= .8),
-            "score": score, "residual": residual}
-
-
 def _assess(feature, template, policy):
     geometry = _geometry(feature, template, policy)
-    groups = {name: _group(feature, template["groups"][name]) for name in _GROUPS}
+    groups = {name: group_signal(feature, template, name) for name in _GROUPS}
     visibility = feature["image_visibility"]
     reasons = list(geometry["reasons"])
     if not visibility["valid"]:
@@ -180,6 +166,8 @@ def _validate_template(template):
         if not isinstance(template, dict) or template.get("algorithm") != ALGORITHM:
             raise ValueError("unsupported algorithm")
         _finger(template.get("finger"))
+        if template.get("feature_space") == THUMB_ELEVATION_SPACE and template["finger"] != "thumb":
+            raise ValueError("thumb projection used for a different finger")
         lengths = np.asarray(template["length_reference"], dtype=float)
         palm = template["palm_reference"]
         if (lengths.shape != (3,) or not np.isfinite(lengths).all() or lengths.min() <= 0
@@ -268,7 +256,12 @@ def fit_template(rest_frames: list, lift_frames: list, finger: str, policy: dict
     """
     _finger(finger)
     policy = _policy(policy)
-    rest, lift = (_summarize(frames, finger) for frames in (rest_frames, lift_frames))
+    return _fit(rest_frames, lift_frames, finger, policy)
+
+
+def _fit(rest_frames, lift_frames, finger, policy, feature_space=None):
+    names = THUMB_ELEVATION_NAMES if feature_space == THUMB_ELEVATION_SPACE else FEATURE_NAMES
+    rest, lift = (_summarize(frames, finger, feature_space) for frames in (rest_frames, lift_frames))
     diagnostics = {"algorithm": ALGORITHM, "finger": finger,
                    "policy_version": policy["policy_version"], "thresholds": dict(policy),
                    "rest": rest["stats"], "lift": lift["stats"],
@@ -283,32 +276,42 @@ def fit_template(rest_frames: list, lift_frames: list, finger: str, policy: dict
     model = {"algorithm": ALGORITHM, "finger": finger, "groups": {},
              "length_reference": rest["lengths"].tolist(), "palm_reference": rest["palm"],
              "contact_verified": False, "policy_version": policy["policy_version"],
-             "feature_space": "palm_local_world+source_image", "angle_unit": "angle/pi",
+             "feature_space": feature_space or "source_image_and_palm_world", "angle_unit": "angle/pi",
              "landmark_ids": list(FINGERS[finger])}
+    diagnostics["feature_space"] = model["feature_space"]
     diagnostics["features"] = {
         name: {"rest_median": float(rest["center"][i]), "lift_median": float(lift["center"][i]),
                "delta": float(delta[i]), "rest_noise": float(rest["noise"][i]),
                "lift_noise": float(lift["noise"][i]), "noise": float(noise[i]), "snr": float(snr[i])}
-        for i, name in enumerate(FEATURE_NAMES)
+        for i, name in enumerate(names)
     }
     for name, indices in _GROUPS.items():
-        selected = np.zeros(8, dtype=bool)
-        selected[list(indices)] = present[list(indices)] & (snr[list(indices)] >= policy["min_snr"])
-        weights = np.where(selected, 1 / noise ** 2, 0.)
-        separation = float(np.sqrt(np.sum(weights * delta ** 2)))
-        model["groups"][name] = {"base": rest["center"].tolist(),
-                                 "delta": delta.tolist(), "weights": weights.tolist()}
+        group, selected, separation = fit_group(rest["center"], delta, noise, present, indices, policy["min_snr"])
+        model["groups"][name] = group
         diagnostics["groups"][name] = {
-            "selected": [FEATURE_NAMES[i] for i in np.flatnonzero(selected)],
-            "separation": separation, "weights": weights.tolist(),
-            "snr": {FEATURE_NAMES[i]: float(snr[i]) for i in indices},
+            "selected": [names[i] for i in np.flatnonzero(selected)],
+            "separation": separation, "weights": group["weights"],
+            "snr": {names[i]: float(snr[i]) for i in indices},
         }
         if not selected.any() or separation < policy["min_separation"] or separation ** 2 <= 1e-12:
+            # Same fallback as Tap Lab: only retry an unobservable thumb angle
+            # after a valid TIP projection. Never bypass geometry or sample gates.
+            if finger == "thumb" and name == "angles" and not feature_space and not diagnostics["problems"]:
+                return _fit(rest_frames, lift_frames, finger, policy, THUMB_ELEVATION_SPACE)
             diagnostics["problems"].append("indistinguishable_pose")
     if not diagnostics["problems"]:
         for phase, summary, target in (("rest", rest, 0), ("lift", lift, 1)):
             observations = [_assess(row, model, policy) for row in summary["rows"]]
             stats = _phase(observations, summary["stats"]["attempted_frames"], finger, policy, target)
+            filtered = causal_filtered_rows(summary["timed"])
+            if filtered:
+                raw = stats
+                observations = [_assess(row, model, policy) for row in filtered]
+                stats = _phase(observations, summary["stats"]["attempted_frames"], finger, policy, target)
+                stats.update(quality_filter="causal_feature_median", raw_ready_ratio=raw["ready_ratio"],
+                             raw_score_noise=raw["score_noise"], raw_motion_ready_ratio=raw["motion_ready_ratio"])
+            else:
+                stats["quality_filter"] = "none"
             diagnostics["phases"][phase] = stats
             if max(stats["score_noise"].values()) > policy["max_score_noise"]:
                 diagnostics["problems"].append("unstable_baseline" if phase == "rest" else "unstable_lift")
@@ -331,7 +334,7 @@ def assess_pose(frame: dict, template: dict, policy: dict) -> dict:
     policy = _policy(policy)
     _validate_template(template)
     try:
-        feature = _extract(frame, template["finger"])
+        feature = _extract(frame, template["finger"], template.get("feature_space"))
         with np.errstate(all="raise"):
             return _assess(feature, template, policy)
     except _FRAME_ERRORS:

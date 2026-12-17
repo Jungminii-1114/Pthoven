@@ -40,3 +40,49 @@ class QualityTimeline:
                     "usable_observation_count": self.usable_count,
                     "usable_duration_ms": duration(True), "unknown_duration_ms": duration(False),
                     "duration_scope": "retained_intervals", "count_scope": "session"}}
+
+
+class InputCoverage:
+    """Run-local coverage. An unavailable finger never erases a visible peer."""
+
+    def __init__(self, fingers, max_age_ms):
+        self.global_timeline = QualityTimeline(max_age_ms)
+        self.fingers = {finger: QualityTimeline(max_age_ms) for finger in fingers}
+        self.unavailable = []
+
+    def observe(self, t_ms, states):
+        self.unavailable = []
+        for finger, timeline in self.fingers.items():
+            state = states[finger]
+            valid = state["usable"]
+            if not valid:
+                self.unavailable.append(finger)
+            timeline.observe(t_ms, valid, [] if valid else state.get("blockers") or [state["code"]])
+        any_valid = len(self.unavailable) < len(self.fingers)
+        self.global_timeline.observe(t_ms, any_valid, [] if any_valid else ["NO_USABLE_FINGER"])
+
+    def finger_gaps(self, *, stalled=False):
+        # Only transmit unavailable spans. Coalesce adjacent identical causes.
+        result = {}
+        for finger, timeline in self.fingers.items():
+            spans = result[finger] = []
+            for row in timeline.intervals:
+                if row["usable"]:
+                    continue
+                if (spans and spans[-1]["end_ms"] == row["start_ms"]
+                        and spans[-1]["reasons"] == row["reasons"]):
+                    spans[-1]["end_ms"] = row["end_ms"]
+                else:
+                    spans.append({"start_ms": row["start_ms"], "end_ms": row["end_ms"],
+                                  "reasons": row["reasons"][:]})
+            if stalled and timeline.last_t is not None:
+                spans.append({"start_ms": timeline.last_t + (timeline.max_age if timeline.last_valid else 0),
+                              "end_ms": None, "reasons": ["FRAME_STALLED"]})
+        return result
+
+    def snapshot(self, *, stalled=False):
+        result = self.global_timeline.snapshot(stalled=stalled)
+        result["denominators"]["count_scope"] = "input_run"
+        result["finger_unknown_intervals"] = self.finger_gaps(stalled=stalled)
+        result["unavailable_fingers"] = list(self.fingers) if stalled else self.unavailable[:]
+        return result

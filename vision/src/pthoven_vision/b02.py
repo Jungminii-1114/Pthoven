@@ -18,6 +18,7 @@ from pthoven_tap import PoseTapDetector, ENGINE_REVISION as TAP_ENGINE_REVISION
 from pthoven_tap.geometry import FINGERS
 
 from .geometry import source_to_display
+from .quality import InputCoverage
 
 DETECTOR_MODE = "local_baseline"
 TIP_ID = {finger: ids[-1] for finger, ids in FINGERS.items()}
@@ -99,7 +100,7 @@ class InputRun:
     """세션의 한 입력 실행(start~stop). epoch·버전이 바뀌면 새 실행을 만들어야 한다."""
 
     def __init__(self, *, session_id, clock_id, templates, epoch, calibration_version, geometry_version,
-                 config_version, model_ref, started_t_ms=None, geometry=None):
+                 config_version, model_ref, started_t_ms=None, geometry=None, max_age_ms=200):
         self.session_id, self.clock_id = session_id, clock_id
         self.templates = copy.deepcopy(templates)
         self.epoch, self.calibration_version, self.geometry_version = epoch, calibration_version, geometry_version
@@ -119,6 +120,8 @@ class InputRun:
         self.counts = {"candidates": 0, "accepted_provisional": 0, "withheld": 0, "detector_resets": 0}
         # landmark replay용 원본 관측(누락 포함). 영상 바이트는 보관하지 않는다.
         self.observations = deque(maxlen=3600)
+        self.recent_times = deque(maxlen=31)
+        self.coverage = InputCoverage(self.templates, max_age_ms)
 
     def _new_detector(self):
         self.detector = PoseTapDetector(copy.deepcopy(self.templates), mode=DETECTOR_MODE)
@@ -130,6 +133,7 @@ class InputRun:
         raw가 None(손 없음·모호·추론 실패)이면 판정기에 무효 관측을 넣어 진행 주기를 폐기한다.
         추적 ID가 바뀌면 판정기를 새로 만들어 두 반쪽 동작을 한 타건으로 합치지 않는다(INV-08).
         """
+        self.recent_times.append(t_ms)
         self.observations.append({"frame_id": frame_id, "t_ms": t_ms, "track_id": track_id if raw else None,
                                   "world_landmarks": raw["world_landmarks"] if raw else None,
                                   "landmarks": raw["landmarks"] if raw else None})
@@ -137,7 +141,8 @@ class InputRun:
             self.track_id = track_id
             self._new_detector()
         if self.detector is None:
-            self.last_states = {f: {"phase": "WAIT_REST", "code": "hand_not_tracked"} for f in self.templates}
+            self.last_states = {f: {"phase": "WAIT_REST", "code": "hand_not_tracked", "usable": False} for f in self.templates}
+            self.coverage.observe(t_ms, self.last_states)
             return []
         if raw is not None:
             tips = {}
@@ -151,11 +156,12 @@ class InputRun:
             output = self.detector.update(t_ms, raw["world_landmarks"], raw["landmarks"])
         else:
             output = self.detector.update(t_ms, None, None)
-        self.last_states = {f: {"phase": s.get("phase"), "code": (s.get("decision") or {}).get("code"),
+        self.last_states = {f: {"usable": bool(s.get("valid")), "phase": s.get("phase"), "code": (s.get("decision") or {}).get("code"),
                                 "blockers": (s.get("decision") or {}).get("blockers", []),
                                 "tip_score": (s.get("relative_scores") or {}).get("tip"),
                                 "angle_score": (s.get("relative_scores") or {}).get("angles")}
                             for f, s in output["signals"].items()}
+        self.coverage.observe(t_ms, self.last_states)
         proposals = []
         for event in output["events"]:
             finger = event["finger"]
@@ -218,16 +224,22 @@ class InputRun:
 
     def summary(self):
         pending = [eid for eid in self.proposals if eid not in self.final_events]
+        times = self.recent_times
+        fps = (1000 * (len(times) - 1) / (times[-1] - times[0])
+               if len(times) >= 2 and times[-1] > times[0] else None)
         return {"detector": {"engine_revision": TAP_ENGINE_REVISION, "mode": DETECTOR_MODE},
+                "observation_fps": fps,
                 "counts": dict(self.counts), "finger_states": copy.deepcopy(self.last_states),
                 "pending_publication": len(pending), "published": len(self.final_events),
                 "versions": {"command_epoch": self.epoch, "calibration_version": self.calibration_version,
                              "geometry_version": self.geometry_version, "config_version": self.config_version},
                 "contact_verified": False}
 
-    def export(self):
+    def export(self, *, stalled=False):
         return {"schema_version": "b02-input-run.v1",
-                "start": {"templates": copy.deepcopy(self.templates), "session_id": self.session_id, "clock_id": self.clock_id,
+                "quality": self.coverage.snapshot(stalled=stalled),
+                "start": {"max_age_ms": self.coverage.global_timeline.max_age,
+                          "templates": copy.deepcopy(self.templates), "session_id": self.session_id, "clock_id": self.clock_id,
                           "command_epoch": self.epoch, "calibration_version": self.calibration_version,
                           "geometry_version": self.geometry_version, "config_version": self.config_version,
                           "model_ref": self.model_ref, "started_t_ms": self.started_t_ms,
