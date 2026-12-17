@@ -1,0 +1,184 @@
+{
+  "evidence_type": "synthetic_contract_fixture",
+  "applied_fixture_policy": {
+    "association_max_abs_ms": 250,
+    "fixed_clock_offset_ms": 0,
+    "note_time_field": "t_ms",
+    "coverage_intervals": "[start_ms,end_ms)",
+    "timing_metrics_on": "matched_pitch_only",
+    "withheld_events": "excluded_from_pitch_alignment",
+    "wrong_note_at_same_expected_slot": "wrong"
+  },
+  "cases": {
+    "clean": {
+      "s07_outcome": "aligned",
+      "pairs": [
+        {
+          "expected_note_id": "n001",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n002",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n003",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n004",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n005",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n006",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n007",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n008",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n009",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n010",
+          "observed_event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        }
+      ],
+      "missed_note_ids": [],
+      "unknown_note_ids": [],
+      "extra_event_ids": [],
+      "withheld_event_ids": [],
+      "counts": {
+        "matched": 10,
+        "wrong": 0,
+        "extra": 0,
+        "missed": 0,
+        "unknown": 0,
+        "evaluable_count": 10,
+        "excluded_count": 0
+      },
+      "s08_metrics": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "matched_note_ratio": 1.0,
+        "timing_sample_count": 10,
+        "timing_mae_ms": 0.0,
+        "duration_mae_ms": null
+      }
+    },
+    "mixed": {
+      "s07_outcome": "partially_evaluable",
+      "pairs": [
+        {
+          "expected_note_id": "n001",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-1",
+          "classification": "matched",
+          "onset_delta_ms": 20.0
+        },
+        {
+          "expected_note_id": "n002",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+          "classification": "matched",
+          "onset_delta_ms": -100.0
+        },
+        {
+          "expected_note_id": "n003",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+          "classification": "matched",
+          "onset_delta_ms": 140.0
+        },
+        {
+          "expected_note_id": "n004",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+          "classification": "matched",
+          "onset_delta_ms": 0.0
+        },
+        {
+          "expected_note_id": "n005",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-6",
+          "classification": "wrong",
+          "onset_delta_ms": 35.0
+        },
+        {
+          "expected_note_id": "n007",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+          "classification": "matched",
+          "onset_delta_ms": 10.0
+        },
+        {
+          "expected_note_id": "n009",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+          "classification": "matched",
+          "onset_delta_ms": 45.0
+        },
+        {
+          "expected_note_id": "n010",
+          "observed_event_id": "evt-s-b03-synth-mixed-e1-h1-index-10",
+          "classification": "matched",
+          "onset_delta_ms": -30.0
+        }
+      ],
+      "missed_note_ids": [
+        "n006"
+      ],
+      "unknown_note_ids": [
+        "n008"
+      ],
+      "extra_event_ids": [
+        "evt-s-b03-synth-mixed-e1-h1-index-5"
+      ],
+      "withheld_event_ids": [
+        "evt-s-b03-synth-mixed-e1-h1-index-9"
+      ],
+      "counts": {
+        "matched": 7,
+        "wrong": 1,
+        "extra": 1,
+        "missed": 1,
+        "unknown": 1,
+        "evaluable_count": 9,
+        "excluded_count": 1
+      },
+      "s08_metrics": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_sample_count": 7,
+        "timing_mae_ms": 49.285714285714285,
+        "duration_mae_ms": null
+      }
+    }
+  }
+}
