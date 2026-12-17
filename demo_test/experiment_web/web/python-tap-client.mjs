@@ -48,17 +48,31 @@ export class PythonTapClient{
 }
 
 // Preparation and transport buffering only; all geometric validation is Python.
+export const CALIBRATION_CAPTURE = Object.freeze({
+  prepareMs: 1500,
+  durationMs: 3200,
+  minFrames: 24,
+  maxGapMs: 500,
+  timeoutMs: 8000,
+});
+
 export class RawCalibrationCapture{
   constructor({kind,finger,start}){Object.assign(this,{kind,finger,start});this.frames=[];this.rejected=0;this.first=null;this.last=null;}
   observe(t,world,image){
-    if(t<this.start+1500)return;
+    if(t < this.start + CALIBRATION_CAPTURE.prepareMs)return;
     if(!world){this.rejected++;return;}
-    if(this.last!==null&&t-this.last>500){this.frames=[];this.first=null;}
+    if(this.last !== null && t - this.last > CALIBRATION_CAPTURE.maxGapMs){this.frames=[];this.first=null;}
     this.first??=t;this.last=t;this.frames.push({t_ms:t,world_landmarks:world,landmarks:image});
   }
   status(t){
-    const span=this.first===null?0:this.last-this.first,ready=this.frames.length>=12&&span>=1600&&t-this.last<=500;
-    return {phase:t<this.start+1500?'preparing':ready?'complete':t-this.start>=8000?'timeout':'collecting',
-      prepare_remaining_ms:Math.max(0,this.start+1500-t),frames:this.frames.length,min_frames:12,span_ms:span,rejected:this.rejected,restarts:0};
+    const {prepareMs, durationMs, minFrames, maxGapMs, timeoutMs} = CALIBRATION_CAPTURE;
+    const remaining = Math.max(0, this.start + prepareMs - t);
+    const span = this.first === null ? 0 : this.last - this.first;
+    const ready = this.frames.length >= minFrames && span >= durationMs && t - this.last <= maxGapMs;
+    return {
+      phase: remaining ? 'preparing' : ready ? 'complete' : t - this.start >= timeoutMs ? 'timeout' : 'collecting',
+      prepare_remaining_ms: remaining, frames: this.frames.length, min_frames: minFrames,
+      span_ms: span, duration_ms: durationMs, rejected: this.rejected, restarts: 0,
+    };
   }
 }

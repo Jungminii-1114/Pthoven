@@ -5,19 +5,22 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import re
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from models.depth import DEPTH
 from models.skin_service import observe_skin
 from pthoven_tap.service import TAP
+from server.rgb_store import RGB
 
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "web"
+RGB_ROUTE = re.compile(r"/api/rgb/trials(?:/([^/]+))?(?:/(labels|finish|frames/(\d{1,6})))?")
 
 
 class PTOVENHandler(BaseHTTPRequestHandler):
@@ -62,6 +65,9 @@ class PTOVENHandler(BaseHTTPRequestHandler):
         if path == "/api/tap/status":
             self._send_json(TAP.status())
             return
+        if path.startswith("/api/rgb/"):
+            self._get_rgb(path)
+            return
         # Only this shared browser module is public; Python model files stay private.
         if path in {"/models/tap-detector.mjs", "/models/depth-detector.mjs"}:
             self._serve_file(ROOT / "models" / Path(path).name)
@@ -86,6 +92,9 @@ class PTOVENHandler(BaseHTTPRequestHandler):
             if path in tap_routes:
                 self._send_json(tap_routes[path](self._read_json()))
                 return
+            if path.startswith("/api/rgb/"):
+                self._post_rgb(path)
+                return
             if path == "/api/skin/observe":
                 self._send_json(observe_skin(self._read_json()))
                 return
@@ -106,18 +115,56 @@ class PTOVENHandler(BaseHTTPRequestHandler):
                 HTTPStatus.INTERNAL_SERVER_ERROR,
             )
 
-    def _serve_file(self, path: Path) -> None:
-        if path.suffix not in {".html", ".css", ".js", ".mjs"} or not path.is_file():
+    def _get_rgb(self, path: str) -> None:
+        match = RGB_ROUTE.fullmatch(path)
+        trial_id, action, frame = match.groups() if match else (None, None, None)
+        try:
+            if frame is not None:
+                image = RGB.frame_path(trial_id, int(frame))
+                if not image.is_file():
+                    self.send_error(HTTPStatus.NOT_FOUND)
+                    return
+                self._send_bytes(image.read_bytes(), "image/jpeg")
+            elif action == "labels":
+                reviewer = parse_qs(urlparse(self.path).query).get("reviewer", [None])[0]
+                self._send_json(RGB.labels(trial_id, reviewer))
+            elif trial_id and not action:
+                self._send_json(RGB.trial(trial_id))
+            elif match and not action:
+                self._send_json(RGB.trials())
+            else:
+                self.send_error(HTTPStatus.NOT_FOUND)
+        except ValueError as exc:
+            self._send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+
+    def _post_rgb(self, path: str) -> None:
+        match = RGB_ROUTE.fullmatch(path)
+        trial_id, action, frame = match.groups() if match else (None, None, None)
+        if frame is not None:
+            self._send_json(RGB.save_frame(trial_id, int(frame), self._read_body()))
+        elif action == "finish":
+            self._send_json(RGB.finish(trial_id, self._read_json()))
+        elif action == "labels":
+            self._send_json(RGB.save_labels(trial_id, self._read_json()))
+        elif match and not trial_id:
+            self._send_json(RGB.start())
+        else:
             self.send_error(HTTPStatus.NOT_FOUND)
-            return
-        body = path.read_bytes()
-        content_type, _ = mimetypes.guess_type(path.name)
+
+    def _send_bytes(self, body: bytes, content_type: str) -> None:
         self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", content_type or "application/octet-stream")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
+
+    def _serve_file(self, path: Path) -> None:
+        if path.suffix not in {".html", ".css", ".js", ".mjs"} or not path.is_file():
+            self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        content_type, _ = mimetypes.guess_type(path.name)
+        self._send_bytes(path.read_bytes(), content_type or "application/octet-stream")
 
 
 def main() -> None:

@@ -84,7 +84,7 @@ main{height:100%;max-width:none;display:flex;flex-direction:column;min-height:0}
 <div class="card"><h2>1. 개인별 기준 보정</h2>
 <p id="pythonState" role="status">Python 판정 엔진 확인 중</p>
 <label for="handSide">추적할 손</label><select id="handSide"><option value="Right">오른손</option><option value="Left">왼손</option></select>
-<p>버튼을 누르면 <strong>준비 1.5초</strong> 후 관측된 프레임을 최소 1.6초 수집합니다. 준비 시간에 자세를 잡고, 수집 중에는 그대로 유지하세요.</p>
+<p><strong id="calibrationTiming"></strong> · 준비 시간에 자세를 잡고 수집이 끝날 때까지 유지하세요.</p>
 <button id="rest">기준 자세 저장 · 준비 후 수집</button>
 <label for="finger">보정할 손가락</label><select id="finger"><option value="index">검지</option><option value="middle">중지</option><option value="ring">약지</option><option value="pinky">소지</option><option value="thumb">엄지</option></select>
 <button id="lift">선택 손가락 들림 저장</button><button id="cancelCalibration" disabled>보정 취소</button>
@@ -116,11 +116,13 @@ main{height:100%;max-width:none;display:flex;flex-direction:column;min-height:0}
 <canvas id="skinTrend" width="600" height="120" style="height:100px" aria-label="최근 80회 손등 국소 움직임 추이"></canvas>
 <small>그래프: 국소 잔여 움직임(px/프레임 쌍), 자동 세로축. 타건 확률·깊이·압력이 아닙니다. 피부색·주름·조명과 손 자세 변화의 영향도 함께 관측됩니다. 기록을 시작하면 시각이 붙은 특징이 JSON에 포함됩니다.</small>
 </div>
-<div class="card"><h2>2. 시나리오별 수집</h2><div class="row"><label>익명 사용자 ID<br><input id="person" value="p01" maxlength="40"></label><label>세션 ID<br><input id="session" value="s01" maxlength="40"></label></div>
+<div class="card"><h2>2. 시나리오별 수집</h2><div class="row"><label>익명 사용자 ID<br><input id="person" value="p01" maxlength="40"></label><label>세션 ID<br><input id="session" value="s01" maxlength="40"></label><label>카메라 배치 ID<br><input id="setup" value="c01" maxlength="40"></label></div>
 <label for="scenario">실험 조건</label><select id="scenario">
 <option value="single_tap">선택 손가락 정상 탭</option><option value="rest">손가락을 바닥에 둔 채 정지</option><option value="repeat">같은 손가락 반복 탭</option><option value="slide">바닥에서 손가락 옆으로 끌기</option><option value="air_tap">책상에 닿지 않는 공중 탭</option><option value="hand_move">손 전체 이동</option><option value="neighbor">이웃 손가락 움직임</option><option value="occlusion">손가락 잠깐 가리기</option><option value="lighting">다른 조명에서 정상 탭</option>
 </select><p>준비 1초·연주 10초·마무리 1초를 함께 기록합니다. 안내 시각은 동작 지시이며 실제 타건 정답 시각이 아닙니다.</p>
-<button id="record" class="primary">준비 후 10초 연주 기록</button><button id="stop">기록 중지</button><button id="export">JSON 내려받기</button><p id="trials">저장한 시행: 0</p>
+<button id="rgbRecord" class="primary">RGB + 좌표 수집 · 12초</button><button id="rgbStop" disabled>수집 중지</button> <a href="/label-lab.html" target="_blank">라벨링 화면 열기 →</a>
+<p id="rgbState" role="status">보정 없이 시작할 수 있습니다. 카메라를 옮기면 배치 ID를 바꾸세요. 원본 영상은 이 Mac의 captures/rgb 폴더에만 저장합니다.</p>
+<button id="record">준비 후 10초 연주 기록</button><button id="stop">기록 중지</button><button id="export">JSON 내려받기</button><p id="trials">저장한 시행: 0</p>
 <p class="note">실제 인식률은 정답 시각을 별도로 검수한 뒤 계산합니다. 정답이 없으면 F1은 표시하지 않습니다. 공중 탭 오입력도 반드시 확인하세요.</p>
 </div><p><a href="/experiment-lab.html">← 전체 가설 실험실</a> · <a href="/depth-lab.html">관절/깊이 비교 →</a></p><a href="/">실험 선택으로 돌아가기</a>
 </aside></div><script type="module" src="/tap-lab.mjs"></script></main></body></html>

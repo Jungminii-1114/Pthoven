@@ -1,10 +1,13 @@
-import {FINGERS,PythonTapClient,RawCalibrationCapture,tapAPI} from './python-tap-client.mjs';
+import {CALIBRATION_CAPTURE,FINGERS,PythonTapClient,RawCalibrationCapture,tapAPI} from './python-tap-client.mjs';
 import {RECORDING_PROTOCOL,recordingCue} from './tap-recording-protocol.mjs';
 import {loadTapMode,saveTapMode,TAP_MODE_LABELS} from './tap-mode-settings.mjs';
 import {CameraSession,isIPhone,cameraError} from './camera-session.mjs';
 import {SkinObserver} from './skin-observer.mjs';
+import {JpegEncoder,RgbRecorder,rgbAPI} from './rgb-recorder.mjs';
 import {LiveTapTrace,formatSignals,formatThresholds,selectHandInput,formatTraceHealth} from './tap-live-diagnostics.mjs';
 const $=id=>document.getElementById(id);
+$('calibrationTiming').textContent =
+  `준비 ${CALIBRATION_CAPTURE.prepareMs / 1000}초 · 수집 ${CALIBRATION_CAPTURE.durationMs / 1000}초 이상 · 최소 ${CALIBRATION_CAPTURE.minFrames}프레임`;
 const video=$('video'),canvas=$('preview'),ctx=canvas.getContext('2d');
 let activeMode=loadTapMode();$('tapMode').value=activeMode;
 function showTapMode(){$('modeStatus').textContent=`선택한 판정 방식: ${TAP_MODE_LABELS[activeMode]}`;}
@@ -13,6 +16,7 @@ let stream=null,tracker=null,raf=0,lastVideo=-1,busy=false,connecting=false;
 let connectionRequest=0,trackerRequest=0,trackerLoading=false,trackerError=null,lastFrameAt=0,frameCount=0,statsAt=0,statsCount=0,previewFps=0;
 let models={},restFrames=[],capture=null,trial=null,trials=[],total=0,calibrationEpoch=0;
 let calibrationAttempts=[],lastCaptureUI=0;
+let rgb=null,rgbUnsaved=null,rgbEncoder=null;
 let lastStatusRender=-Infinity,lastTrackerRender=-Infinity;
 const liveTrace=new LiveTapTrace();let lastSignalRender=-Infinity;
 const names={thumb:'엄지',index:'검지',middle:'중지',ring:'약지',pinky:'소지'};
@@ -62,8 +66,8 @@ function setStatusText(id,text){
 function message(text){setStatusText('status',text);}
 async function resetPython(calibration={}){const requestedMode=$('tapMode').value;liveTrace.clear();lastSignalRender=-Infinity;$('signals').textContent='Python 판정 대기';$('windowCount').textContent='0';$('traceHealth').textContent=formatTraceHealth(liveTrace.summary);drawTapTrend();const ready=await pythonClient.reset(calibration,{mode:requestedMode});if(ready&&requestedMode===$('tapMode').value){activeMode=requestedMode;saveTapMode(activeMode);showTapMode();}return ready;}
 function restartDetector(){return resetPython(models);}
-function reset(){calibrationEpoch++;skinObserver.reset();if(capture||busy)cancelCapture();if(trial)void stopTrial();models={};void resetPython();restFrames=[];total=0;$('count').textContent='0';$('calibrated').textContent='보정된 손가락: 없음';$('calibrationProgress').textContent='기준 자세부터 저장하세요.';}
-function clearPreview(){skinObserver.reset();cancelAnimationFrame(raf);video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);if(capture||busy)cancelCapture();if(trial)void stopTrial();$('cameraPlaceholder').hidden=false;}
+function reset(){calibrationEpoch++;if(rgb)void stopRgb();skinObserver.reset();if(capture||busy)cancelCapture();if(trial)void stopTrial();models={};void resetPython();restFrames=[];total=0;$('count').textContent='0';$('calibrated').textContent='보정된 손가락: 없음';$('calibrationProgress').textContent='기준 자세부터 저장하세요.';}
+function clearPreview(){if(rgb)void stopRgb();skinObserver.reset();cancelAnimationFrame(raf);video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);if(capture||busy)cancelCapture();if(trial)void stopTrial();$('cameraPlaceholder').hidden=false;}
 function onCameraChange(state){
   stream=state.stream;
   $('camera').disabled=state.phase==='opening';$('useIPhone').disabled=state.phase==='opening';
@@ -171,7 +175,7 @@ function collect(kind){
   message(kind==='rest'?'준비 시간에 손가락을 편하게 내려놓으세요. 수집이 시작되면 자세를 유지하세요.':'준비 시간에 선택 손가락만 들어 올리세요. 반복 탭하지 말고 들린 자세를 유지하세요.');
   updateCapture(performance.now());
 }
-function lockCapture(locked){for(const id of ['rest','lift','handSide','finger','reset','record','recordQuick','tapMode','importCaptureModel'])$(id).disabled=locked;$('cancelCalibration').disabled=!locked;}
+function lockCapture(locked){for(const id of ['rest','lift','handSide','finger','reset','record','recordQuick','rgbRecord','tapMode','importCaptureModel'])$(id).disabled=locked;$('cancelCalibration').disabled=!locked;}
 function cancelCapture(){calibrationEpoch++;capture=null;busy=false;lockCapture(false);$('calibrationProgress').textContent='보정을 취소했습니다. 기존에 저장한 기준·보정은 유지됩니다.';}
 function updateCapture(t){
   if(!capture)return;const s=capture.status(t);
@@ -179,7 +183,7 @@ function updateCapture(t){
   if(t-lastCaptureUI<100)return;lastCaptureUI=t;
   $('calibrationProgress').dataset.state='waiting';
   $('calibrationProgress').textContent=s.phase==='preparing'?`준비 ${(s.prepare_remaining_ms/1000).toFixed(1)}초 · ${capture.kind==='rest'?'손가락을 내려놓기':names[capture.finger]+'만 들고 유지하기'}`:
-    `수집 중 · ${s.frames}/${s.min_frames}프레임 이상 · 유지 ${(Math.min(s.span_ms,1600)/1000).toFixed(1)}/1.6초 · 추적 누락 ${s.rejected}회 · 유효성은 Python에서 검사`;
+    `수집 중 · ${s.frames}프레임 (최소 ${s.min_frames}) · 유지 ${(Math.min(s.span_ms,s.duration_ms)/1000).toFixed(1)}/${s.duration_ms/1000}초 · 추적 누락 ${s.rejected}회`;
 }
 async function finishCapture(state){
   const c=capture;if(!c)return;capture=null;const token=calibrationEpoch;
@@ -229,10 +233,13 @@ function loop(){
     lastVideo=frameKey;lastFrameAt=t;frameCount++;$('cameraPlaceholder').hidden=true;
     if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}
     ctx.clearRect(0,0,canvas.width,canvas.height);
+    let snapshot=null;
     try{
+      // 추적과 저장이 같은 프레임을 쓰도록 먼저 고정한다.
+      if(rgb)snapshot=new VideoFrame(video);
       let result={handedness:[],worldLandmarks:[],landmarks:[]};
       if(tracker){
-        try{result=tracker.detectForVideo(video,t);}
+        try{result=tracker.detectForVideo(snapshot??video,t);}
         catch(error){const failed=tracker;tracker=null;trackerError=error;try{failed.close();}catch{}setStatusText('trackerState',`처리 실패 (${error.message}) · 영상은 유지됩니다. 다시 시도하세요.`);}
       }
       const {world,points,tracking}=selectHandInput(result,$('handSide').value,{ready:!!tracker,error:trackerError});
@@ -249,6 +256,7 @@ function loop(){
       }
       if(tracker&&t-lastTrackerRender>=250){lastTrackerRender=t;setStatusText('trackerState',points?`${$('handSide').value==='Right'?'오른손':'왼손'} 감지 · ${result.landmarks.length}개 손 관측`:
         `준비 완료 · ${$('handSide').value==='Right'?'오른손':'왼손'}이 보이지 않습니다. 반대 손이면 추적할 손을 바꾸세요.`);}
+      if(rgb&&snapshot)recordRgb(t,frameKey,snapshot,world,points,tracking);
       if(capture)capture.observe(t,world,points);
       if(capture)$('signals').textContent='Python 보정 입력 수집 중';
       if(trial&&!trial.stopping){
@@ -258,12 +266,51 @@ function loop(){
         if(relative>=RECORDING_PROTOCOL.total_ms)stopTrial();
       }
     }catch(error){if(trial){trial.processing_errors.push({t_ms:t-trial.started_ms,error:error.message});trial.frames.push({t_ms:t-trial.started_ms,world_landmarks:null,skin_patch:null});}message(`프레임 처리 보류: ${error.message}`);}
+    finally{snapshot?.close();}
   }
   // Preparation/progress and timeout also advance if video frames stop.
   updateCapture(t);
   if(trial&&t-trial.started_ms>=RECORDING_PROTOCOL.total_ms+500)stopTrial();
+  if(rgb&&t-rgb.startedMs>=RECORDING_PROTOCOL.total_ms)void stopRgb();
   updateVideoStatus(t);
   raf=requestAnimationFrame(loop);
+}
+function recordRgb(t,sourceFrame,snapshot,world,points,tracking){
+  const {frame_width,frame_height}=rgb.meta;
+  if(snapshot.displayWidth!==frame_width||snapshot.displayHeight!==frame_height){message('영상 해상도가 바뀌어 RGB 수집을 끝냅니다.');void stopRgb();return;}
+  rgb.add(t,{source_frame:sourceFrame,landmarks:points,world_landmarks:world,tracking},()=>rgbEncoder.encode(snapshot));
+  message(`RGB 수집 · ${recordingCue(t-rgb.startedMs).text} · ${rgb.rows.length}프레임`);
+}
+async function startRgb(){
+  if(busy||trial||rgb)return message('현재 보정·기록이 끝난 뒤 수집하세요.');
+  if(rgbUnsaved)return saveRgb(rgbUnsaved);
+  if(!stream||!tracker||!video.videoWidth)return message('카메라와 손 추적을 먼저 준비하세요.');
+  busy=true;lockCapture(true);$('cancelCalibration').disabled=true;const source=stream;
+  try{
+    const {trial_id}=await rgbAPI('',{});
+    if(stream!==source)throw Error('카메라 연결이 바뀌었습니다.');
+    const startedMs=performance.now();
+    rgb=new RgbRecorder({trialId:trial_id,startedMs,meta:{created_at:new Date().toISOString(),person_id:$('person').value,session_id:$('session').value,setup_id:$('setup').value,
+      clock_id:`browser-${performance.timeOrigin}`,scenario:$('scenario').value,selected_finger:$('finger').value,hand_side:$('handSide').value,
+      frame_width:video.videoWidth,frame_height:video.videoHeight,camera:stream.getVideoTracks()[0]?.label??null,tracker:'mediapipe-tasks-vision@0.10.14 hand_landmarker/float16/1',
+      collector:'rgb-recorder-v1',recording_protocol:{...RECORDING_PROTOCOL},calibration:structuredClone(models),detector_mode:activeMode}});
+    rgbEncoder=new JpegEncoder();$('rgbStop').disabled=false;$('rgbState').textContent='수집 중';
+  }catch(error){busy=false;lockCapture(false);message(`RGB 수집을 시작하지 못했습니다: ${error.message}`);}
+}
+async function stopRgb(){
+  const active=rgb;if(!active)return;rgb=null;busy=true;lockCapture(true);$('cancelCalibration').disabled=true;$('rgbStop').disabled=true;
+  await saveRgb(active);
+}
+async function saveRgb(active){
+  if(!active.rows.length){rgbUnsaved=null;rgbEncoder?.close();busy=false;lockCapture(false);$('rgbState').textContent='수집한 프레임이 없습니다. 영상 상태를 확인하고 다시 시작하세요.';return;}
+  $('rgbState').textContent='저장 중 · 페이지를 닫지 마세요.';
+  try{
+    const r=await active.save();rgbUnsaved=null;
+    const gaps=active.rows.slice(1).map((row,i)=>row.t_ms-active.rows[i].t_ms);
+    $('rgbState').textContent=`저장 완료 ${r.trial_id} · ${r.frames}프레임 · 이미지 누락 ${r.missing_images} · 좌표 누락 ${r.missing_landmarks} · ${(1000*gaps.length/(active.rows.at(-1).t_ms-active.rows[0].t_ms||1)).toFixed(0)}FPS · 최대 간격 ${Math.max(0,...gaps).toFixed(0)}ms`;
+    message('RGB와 좌표를 저장했습니다. 라벨링 화면에서 엄지·약지 구간을 표시하세요.');
+  }catch(error){rgbUnsaved=active;$('rgbState').textContent=`저장 실패 · 수집 버튼을 누르면 다시 저장합니다: ${error.message}`;}
+  finally{rgbEncoder?.close();busy=false;lockCapture(false);}
 }
 async function startTrial(){
   if(!stream||!tracker)return message('먼저 카메라를 연결하세요.');
@@ -350,6 +397,7 @@ $('importCalibration').onchange=async event=>{
     message('저장한 기록을 Python에서 재분석했습니다. 현재 카메라의 보정은 변경하지 않았습니다.');
   }catch(error){message(`진단 재분석 보류: ${error.message}`);}
 };
+$('rgbRecord').onclick=startRgb;$('rgbStop').onclick=stopRgb;
 $('recordQuick').onclick=startTrial;$('exportTrial').onclick=exportData;
 $('handSide').onchange=reset;$('record').onclick=startTrial;$('stop').onclick=stopTrial;$('export').onclick=exportData;
 $('liveSkin').onchange=()=>{if(trial)stopTrial();skinObserver.enable($('liveSkin').checked);skinHistory=[];drawSkinTrend();$('skinPreview').hidden=true;$('skinSignals').textContent=skinObserver.enabled?'선택한 손의 손등을 카메라에 보여주세요.':'관찰 꺼짐';};

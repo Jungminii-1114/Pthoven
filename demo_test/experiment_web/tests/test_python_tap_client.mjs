@@ -1,6 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PythonTapClient} from '../web/python-tap-client.mjs';
+import {PythonTapClient, RawCalibrationCapture} from '../web/python-tap-client.mjs';
+
+test('rest and lift each collect twice the original calibration window', () => {
+  for (const kind of ['rest', 'lift']) {
+    const capture = new RawCalibrationCapture({kind, finger: 'middle', start: 0});
+    const landmarks = [[0, 0, 0]];
+    capture.observe(1499, landmarks, null);
+    assert.equal(capture.status(1499).frames, 0);
+
+    for (let i = 0; i <= 192; i++) {
+      const t = 1500 + Math.round(i * 1000 / 60);
+      capture.observe(t, landmarks, null);
+      if (i === 96) assert.equal(capture.status(t).phase, 'collecting');
+    }
+
+    const status = capture.status(4700);
+    assert.equal(status.phase, 'complete');
+    assert.equal(status.span_ms, 3200);
+    assert.equal(status.duration_ms, 3200);
+    assert.equal(status.min_frames, 24);
+    assert.equal(status.frames, 193);
+  }
+});
+
+test('calibration waits for 24 observed frames even after the time target', () => {
+  const capture = new RawCalibrationCapture({kind: 'lift', finger: 'middle', start: 0});
+  const landmarks = [[0, 0, 0]];
+  for (let i = 0; i < 23; i++) {
+    capture.observe(1500 + Math.round(i * 3200 / 22), landmarks, null);
+  }
+  assert.equal(capture.status(4700).phase, 'collecting');
+  capture.observe(4850, landmarks, null);
+  assert.equal(capture.status(4850).phase, 'complete');
+});
 const settle=()=>new Promise(r=>setImmediate(r));
 
 test('Python transport uses one ordered request and discards old-session replies',async()=>{
