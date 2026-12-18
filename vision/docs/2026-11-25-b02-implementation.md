@@ -207,6 +207,8 @@ Codex 검토 노트(Obsidian `Pthoven 공동 작업/B-02와 B-03 변환기 검�
 
 P1-1(기준 대기 중 누락), P2-1·P2-2(저장 기록 재생 검사), P2-4(늦은 ACK 마감)는 고치지 않았다.
 
+Codex 재검증(`2026-12-18 B-02 변환기 수정 재검증 - Codex`)에서 P1-2와 P2-3의 해결을 확인했다. 함께 찾은 경계 사례도 고쳤다. 끝(`end_ms`)이 비어 있는 **사용 가능** 구간을 변환기가 시도 끝까지 늘려, 관측하지 않은 시간까지 사용 가능으로 계산했다. 3초 기록을 9초 시도에 넣으면 6초가 늘어났다. 이제 이런 구간은 `INVALID_INTERVALS:usable`로 거절한다. B-02는 사용 가능 구간을 항상 닫는다. 끝이 열린 구간은 카메라 정지(`FRAME_STALLED`) 같은 **불명** 구간에만 허용하며, 변환기가 시도 끝에서 닫는다. 추가한 테스트는 수정 전 코드에서 실패한다.
+
 ## 11. B-03 → B-04 변환기 (2026-12-18)
 
 `pthoven_vision.b04_input.coaching_inputs(snapshot, quality)`를 추가했다. B-03의 `PracticeSnapshot`과 그 스냅샷이 참조하는 `QualityAssessment`를 받아, B-04 코칭 하네스(`coaching.py`)의 `PracticeSnapshot`과 근거 사전(`evidence`)을 만든다. 값을 새로 계산하지 않는다.

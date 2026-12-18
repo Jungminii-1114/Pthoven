@@ -132,14 +132,15 @@ class HandoffTests(unittest.TestCase):
         run, start = self.play()
         context = self.context(start)
         usable = run["quality"]["usable_intervals"]
-        cases = {
-            "OVERLAPPING_INTERVALS:usable": {"usable_intervals": usable + usable[:1]},
-            "OVERLAPPING_INTERVALS:session": {"unknown_intervals": [{**usable[0], "reasons": ["TRACKING_GAP"]}]},
-            "INVALID_INTERVALS:usable": {"usable_intervals": [{"start_ms": float("nan"), "end_ms": 1.}]},
-            "INVALID_INTERVALS:finger_unknown_intervals": {"finger_unknown_intervals": None},
-            "INVALID_INTERVALS:finger:index": {"finger_unknown_intervals": {"index": [{"start_ms": 5., "end_ms": 5.}]}},
-        }
-        for code, change in cases.items():
+        cases = [
+            ("OVERLAPPING_INTERVALS:usable", {"usable_intervals": usable + usable[:1]}),
+            ("OVERLAPPING_INTERVALS:session", {"unknown_intervals": [{**usable[0], "reasons": ["TRACKING_GAP"]}]}),
+            ("INVALID_INTERVALS:usable", {"usable_intervals": [{"start_ms": float("nan"), "end_ms": 1.}]}),
+            ("INVALID_INTERVALS:usable", {"usable_intervals": usable[:-1] + [{**usable[-1], "end_ms": None}]}),
+            ("INVALID_INTERVALS:finger_unknown_intervals", {"finger_unknown_intervals": None}),
+            ("INVALID_INTERVALS:finger:index", {"finger_unknown_intervals": {"index": [{"start_ms": 5., "end_ms": 5.}]}}),
+        ]
+        for code, change in cases:
             with self.subTest(code), self.assertRaisesRegex(B02AdapterError, code):
                 convert_input_run({**run, "quality": {**run["quality"], **change}}, context)
 

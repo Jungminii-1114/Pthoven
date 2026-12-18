@@ -56,7 +56,7 @@ def _number(value) -> bool:
     return type(value) in (int, float) and math.isfinite(value)
 
 
-def _check_rows(rows, name: str) -> None:
+def _check_rows(rows, name: str, *, open_end: bool = True) -> None:
     """Reject malformed or overlapping intervals instead of counting time twice."""
     if not isinstance(rows, list):
         raise B02AdapterError(f"INVALID_INTERVALS:{name}")
@@ -68,7 +68,7 @@ def _check_rows(rows, name: str) -> None:
         end = row.get("end_ms")
         reasons = row.get("reasons", [])
         if (
-            not (end is None or (_number(end) and end > row["start_ms"]))
+            not ((open_end and end is None) or (_number(end) and end > row["start_ms"]))
             or not isinstance(reasons, list)
             or not all(isinstance(reason, str) for reason in reasons)
         ):
@@ -134,7 +134,8 @@ def _quality(
     fingers = raw["finger_unknown_intervals"]
     if not isinstance(fingers, dict):
         raise B02AdapterError("INVALID_INTERVALS:finger_unknown_intervals")
-    _check_rows(raw["usable_intervals"], "usable")
+    # B-02 closes every usable interval. Only an unknown one may stay open (FRAME_STALLED).
+    _check_rows(raw["usable_intervals"], "usable", open_end=False)
     _check_rows(raw["unknown_intervals"], "unknown")
     _check_rows(raw["usable_intervals"] + raw["unknown_intervals"], "session")
     for finger, gaps in fingers.items():
