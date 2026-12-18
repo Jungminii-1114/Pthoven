@@ -68,6 +68,11 @@ class SessionTests(unittest.TestCase):
         response=self.capture('lift',0)[1]
         self.assertNotEqual(response['outcome'],'calibrated')
         self.assertEqual(old,self.s.templates)
+        caps=self.engine.export(self.sid,self.s.epoch)['data']['captures']
+        failed=[c for c in caps if c['stage']=='failed'][0]
+        self.assertEqual(failed['failure']['error_code'],response['outcome'])
+        self.assertIn('problems',failed['failure']['details'])
+        self.assertTrue(all(c['failure'] is None for c in caps if c['stage']=='passed'))
 
     def test_unselected_finger_cannot_capture(self):
         self.send()

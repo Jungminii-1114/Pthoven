@@ -99,7 +99,7 @@ python3.10 -m venv .venv
 
 기록에 `input_runs`(B-02 실행)가 있으면 같은 명령이 각 실행의 원본 관절(누락 포함)을 같은 순서로 다시 판정한다(landmark replay). 결과의 `same_candidates`·`same_mapping`으로 후보 시각·건반 매핑의 재현성을 확인한다. 실행당 관측은 최대 3,600개를 보관하며, 상한을 넘은 실행은 비교 결과를 `null`로 둔다.
 
-`세션ID`는 내려받은 파일명의 실제 ID로 바꾼다. 실제 파일명은 `b01-calibration-session-…json` 형식이며 브라우저 저장 결과를 따른다. `b01-export.v1`만 입력으로 받는다. 기존 `pthoven-python-tap-capture*.json`는 실험용 스키마이므로 자동 추측해서 읽지 않는다. 새 수집 파일에는 phase·finger·baseline_ref·frame_id·browser t_ms·원본 관절·실패 사유가 들어 있다.
+`세션ID`는 내려받은 파일명의 실제 ID로 바꾼다. 실제 파일명은 `b01-calibration-session-…json` 형식이며 브라우저 저장 결과를 따른다. `b01-export.v1`만 입력으로 받는다. 기존 `pthoven-python-tap-capture*.json`는 실험용 스키마이므로 자동 추측해서 읽지 않는다. 새 수집 파일에는 phase·finger·baseline_ref·frame_id·browser t_ms·원본 관절·실패 사유가 들어 있다. 기준 자세·들림 fit이 실패한 수집은 `failure`에 오류 코드와 진단(`details.problems` 등)을 남긴다.
 
 재생은 현재 기준에 연결된 성공한 들림 시행을 찾아 같은 정책으로 다시 fit한다. `same_model_parameters`는 수치 재현성 확인이며 실제 타건 정확도가 아니다. 최근 관측 로그는 최대 600개, 각 수집은 최대 400개로 제한한다. 세션은 메모리에 있으므로 서버 재시작 전 필요한 JSON을 저장한다.
 

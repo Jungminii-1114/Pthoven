@@ -649,7 +649,10 @@ class B01:
                            "calibration": self.bundle(s), "geometry": copy.deepcopy(s.geometry),
                            "rest_frames": copy.deepcopy(s.baseline_frames), "recent_observations": list(s.trace),
                            "captures": [{**c.progress(s.policy), "frames": copy.deepcopy(c.frames),
-                               "published_baseline_ref": c.final_result["data"]["session"]["baseline_ref"] if c.stage == "passed" and c.final_result else None}
+                               "published_baseline_ref": c.final_result["data"]["session"]["baseline_ref"] if c.stage == "passed" and c.final_result else None,
+                               # Keep why a fit failed: the UI shows it once, the export was the only record.
+                               "failure": copy.deepcopy(c.final_result["diagnostics"].get("fit_finger_templates"))
+                                          if c.stage == "failed" and c.final_result else None}
                                for c in s.captures.values()],
                            "input_runs": [*copy.deepcopy(list(s.run_history)), *([{**s.run.export(), "ended_reason": None}] if s.run else [])],
                            "attempts": [{"context": a["context"].model_dump(mode="json"), "guide_t0_ms": a["guide_t0_ms"],
