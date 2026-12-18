@@ -113,7 +113,7 @@ python3.10 -m venv .venv
 
 `analysis/src/pthoven_analysis/b02_adapter.py`의 `convert_input_run(run, context)`가 `input_runs`의 한 항목을 B-03의 `VirtualInputBatch`와 `QualityAssessment`로 바꾼다. 규칙과 제한은 `docs/2026-11-25-b02-implementation.md` 9장에 있다.
 
-입력 실행 중에 연습곡 가이드를 시작하면 서버가 `attempt_id`를 만들고, 곡이 끝나면 B-03 채점 결과를 8번 카드에 표시한다. 채점 기록은 `.cache/practice/<session_id>.jsonl`에 남으며 커밋되지 않는다. 자세한 내용은 같은 문서 10장에 있다. **이 기능 때문에 `../analysis` 설치가 필요하다.** 이미 만든 환경에서는 위 설치 명령을 다시 실행한다.
+입력 실행 중에 연습곡 가이드를 시작하면 서버가 `attempt_id`를 만들고, 곡이 끝나면 B-03 채점 결과를 8번 카드에 표시한다. 채점 기록은 `.cache/practice/<session_id>.jsonl`에 남으며 커밋되지 않는다. 자세한 내용은 같은 문서 10장에 있다. B-03 결과를 B-04 코칭 입력으로 바꾸는 `b04_input.coaching_inputs()`는 11장에 있다. 아직 게임에서 호출하지 않는다. **이 기능 때문에 `../analysis` 설치가 필요하다.** 이미 만든 환경에서는 위 설치 명령을 다시 실행한다.
 
 ## 테스트
 

@@ -67,6 +67,7 @@ class HandoffTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             result = run_b03(request, context, PracticeStore(Path(folder) / "records.jsonl"))
         self.assertNotEqual(result.status, "error", result)
+        self.result = result
         a = result.data.alignment
         return converted, (a.matched, a.wrong, a.missed, a.extra, a.unknown)
 
