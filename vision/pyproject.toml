@@ -7,7 +7,7 @@ name = "pthoven-vision"
 version = "0.1.0"
 description = "Pthoven B-01 session preparation and RGB hand calibration"
 requires-python = ">=3.10"
-dependencies = ["pthoven-tap>=0.1.0", "numpy>=1.24,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "pydantic>=2.9,<3", "mediapipe==0.10.21", "Pillow>=10,<13"]
+dependencies = ["pthoven-tap>=0.1.0", "pthoven-analysis>=0.1.0", "numpy>=1.24,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "pydantic>=2.9,<3", "mediapipe==0.10.21", "Pillow>=10,<13"]
 
 [project.optional-dependencies]
 test = ["httpx>=0.27,<1"]

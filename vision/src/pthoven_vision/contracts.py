@@ -75,6 +75,14 @@ class AckRequest(EpochRequest):
     events: list[AckEvent] = Field(min_length=1, max_length=64)
 
 
+class AttemptRequest(EpochRequest):
+    """화면 가이드가 시작될 때의 곡, 템포, 첫 박 시각(browser clock). attempt_id는 서버가 만든다."""
+    clock_id: Text
+    song_id: Text
+    bpm: Annotated[FiniteFloat, Field(ge=30, le=90, strict=True)]
+    guide_t0_ms: Number
+
+
 class B01Error(Exception):
     def __init__(self, code: str, message: str, http_status: int = 409):
         super().__init__(message)

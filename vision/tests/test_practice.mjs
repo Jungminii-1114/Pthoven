@@ -125,3 +125,14 @@ test("정지하면 이후 입력을 기록하지 않고, 다시 시작하면 새
   assert.equal(g.guide.snapshot().state, "running"); assert.equal(g.guide.run.bpm, 50);
   assert.throws(() => g.guide.start(chart([note("a", "C4", 0)]), 200), /BPM/);
 });
+
+test("채점 결과는 서버 판정을 그대로 문장으로 옮긴다", () => {
+  const score = { counts: { matched: 1, wrong: 1, missed: 1, extra: 0, unknown: 1 }, mean_signed_error_ms: -40.4, notes: [
+    { expected_key: "F4", observed_key: "F4", classification: "matched", signed_error_ms: -40.4 },
+    { expected_key: "E4", observed_key: "D4", classification: "wrong", signed_error_ms: null },
+    { expected_key: "D4", observed_key: null, classification: "missed", signed_error_ms: null },
+    { expected_key: "C4", observed_key: null, classification: "unknown", signed_error_ms: null }] };
+  const view = load().describeScore(score);
+  assert.equal(view.summary, "채점(잠정) · 맞음 1 · 다른 건반 1 · 누락 1 · 추가 입력 0 · 확인 불가 1 / 기대 음 4개 · 평균 40ms 빠름");
+  assert.deepEqual([...view.notes.map((n) => n.text)], ["파 · 맞음 (40ms 빠름)", "미 · 다른 건반 (레)", "레 · 누락", "도 · 확인 불가"]);
+});

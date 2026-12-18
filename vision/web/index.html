@@ -87,6 +87,7 @@
         <label for="practice-bpm" style="margin-top:10px">템포 (4분음표 BPM)</label><select id="practice-bpm"><option value="50">50 · 느리게</option><option value="60">60 · 조금 느리게</option><option value="66" selected>66 · 보통</option><option value="72">72 · 조금 빠르게</option></select>
         <div class="button-row" style="margin-top:12px"><button id="practice-start" type="button" class="button primary">가이드 시작</button><button id="practice-stop" type="button" class="button danger-quiet" disabled>가이드 정지</button></div>
         <p id="practice-progress" class="quality-status" aria-live="polite">곡을 고르고 시작하세요.</p>
+        <ol id="practice-score" class="practice-score" aria-label="음별 채점 결과" hidden></ol>
         <button id="practice-export" type="button" class="button full" disabled>가이드 기록 JSON 저장</button>
         <p id="practice-credit" class="help practice-credit">출처 표시 대기</p></section>
 

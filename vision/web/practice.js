@@ -68,6 +68,21 @@
     return notes.find((note) => note.endMs > nowMs) || null;
   }
 
+  /** B-03 채점 결과를 화면 문장으로 바꾼다. 판정은 서버가 한 그대로 쓴다. */
+  function describeScore(score) {
+    const c = score.counts, name = (key) => SOLFEGE[key] || "—";
+    const ms = (value) => `${Math.abs(Math.round(value))}ms ${value < 0 ? "빠름" : "늦음"}`;
+    const parts = [`맞음 ${c.matched}`, `다른 건반 ${c.wrong}`, `누락 ${c.missed}`, `추가 입력 ${c.extra}`, `확인 불가 ${c.unknown}`];
+    const mean = score.mean_signed_error_ms;
+    return {
+      summary: `채점(잠정) · ${parts.join(" · ")} / 기대 음 ${score.notes.length}개${mean == null ? "" : ` · 평균 ${ms(mean)}`}`,
+      notes: score.notes.map((n) => ({ classification: n.classification, text: `${name(n.expected_key)} · ` + (
+        n.classification === "matched" ? `맞음${n.signed_error_ms == null ? "" : ` (${ms(n.signed_error_ms)})`}`
+          : n.classification === "wrong" ? `다른 건반 (${name(n.observed_key)})`
+            : n.classification === "missed" ? "누락" : "확인 불가") })),
+    };
+  }
+
   function createGuide({ canvas, keyboard, now = () => performance.now(), raf = (fn) => requestAnimationFrame(fn), onChange = () => {} }) {
     const ctx = canvas.getContext("2d");
     let run = null, handle = null, audio = null;
@@ -201,5 +216,5 @@
     return { start, stop, noteInput, snapshot, exportRun, draw, get run() { return run; } };
   }
 
-  root.PthovenPractice = { KEY_ORDER, SOLFEGE, FALL_MS, BPM_RANGE, validateChart, schedule, layout, activeNotes, countdown, nextNote, createGuide };
+  root.PthovenPractice = { KEY_ORDER, SOLFEGE, FALL_MS, BPM_RANGE, validateChart, schedule, layout, activeNotes, countdown, nextNote, describeScore, createGuide };
 })(globalThis);

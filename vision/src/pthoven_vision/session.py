@@ -21,6 +21,7 @@ from .pose import PoseError, fit_template, assess_pose, validate_rest
 from .geometry import build_geometry
 from .quality import QualityTimeline
 from .b02 import InputRun
+from . import scoring
 
 
 def uid(prefix):
@@ -95,6 +96,7 @@ class Session:
         self.timeline = QualityTimeline(policy.max_observation_age_ms)
         self.run = None            # B-02 InputRun while lifecycle_phase == "running"
         self.run_history = deque(maxlen=8)
+        self.attempts = {}         # attempt_id -> B-03에 넘길 연습 시도
 
     def stable_rest(self):
         return (self.ready_since is not None
@@ -166,9 +168,10 @@ class Session:
 
 
 class B01:
-    def __init__(self, policy=None, *, now=time.monotonic):
+    def __init__(self, policy=None, *, now=time.monotonic, records=scoring.RECORDS):
         self.policy = policy or Policy()
         self.now = now
+        self.records = records
         self.sessions = {}
         self.lock = threading.Lock()
 
@@ -593,6 +596,38 @@ class B01:
                 raise B01Error(str(exc), "출력 시각이 계약을 만족하지 않습니다.", 422)
             return result({"events": receipts, "summary": s.run.summary()}, "published")
 
+    def start_attempt(self, sid, data):
+        """화면 가이드 시작 시각과 실제 템포로 연습 시도 하나를 연다."""
+        s = self.get(sid)
+        with s.lock:
+            s.check(data.command_epoch)
+            if s.run is None or s.phase != "running":
+                raise B01Error("INPUT_NOT_RUNNING", "입력 실행 중이 아닙니다.")
+            if data.clock_id != s.run.clock_id:
+                raise B01Error("CLOCK_MISMATCH", "다른 브라우저 시계의 시각입니다.", 422)
+            if s.last_t_ms is not None and data.guide_t0_ms <= s.last_t_ms:
+                raise B01Error("ATTEMPT_IN_PAST", "이미 지난 시각에서 연습을 시작할 수 없습니다.", 422)
+            attempt = scoring.open_attempt(s.run, song_id=data.song_id, bpm=data.bpm, guide_t0_ms=data.guide_t0_ms)
+            context = attempt["context"]
+            s.attempts[context.attempt_id] = attempt
+            return result({"attempt": context.model_dump(mode="json")}, "attempt_started")
+
+    def score_attempt(self, sid, aid, epoch):
+        """끝난 시도를 한 번 채점한다. 다시 요청하면 같은 결과를 돌려준다."""
+        s = self.get(sid)
+        with s.lock:
+            s.check(epoch)
+            attempt = s.attempts.get(aid)
+            if attempt is None:
+                raise B01Error("ATTEMPT_NOT_FOUND", "연습 시도를 찾을 수 없습니다.", 404)
+            if attempt["score"] is None:
+                if s.run is None or s.run.epoch != attempt["context"].command_epoch:
+                    raise B01Error("ATTEMPT_INTERRUPTED", "연습 도중 입력이 중단되어 채점하지 않습니다.")
+                if s.last_t_ms is None or s.last_t_ms < attempt["context"].end_ms:
+                    raise B01Error("ATTEMPT_NOT_FINISHED", "연습이 아직 끝나지 않았습니다.")
+                attempt["score"] = scoring.score_attempt(s.run, attempt, len(s.attempts), self.records)
+            return result({"score": copy.deepcopy(attempt["score"])}, "attempt_scored")
+
     def close(self, sid, epoch):
         s = self.get(sid)
         with s.lock:
@@ -615,4 +650,6 @@ class B01:
                                "published_baseline_ref": c.final_result["data"]["session"]["baseline_ref"] if c.stage == "passed" and c.final_result else None}
                                for c in s.captures.values()],
                            "input_runs": [*copy.deepcopy(list(s.run_history)), *([{**s.run.export(), "ended_reason": None}] if s.run else [])],
+                           "attempts": [{"context": a["context"].model_dump(mode="json"), "guide_t0_ms": a["guide_t0_ms"],
+                                         "score": copy.deepcopy(a["score"])} for a in s.attempts.values()],
                            "contact_verified": False, "contains_video": False, "trace_limit": 600}, "export_available")

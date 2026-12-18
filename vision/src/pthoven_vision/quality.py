@@ -11,16 +11,23 @@ class QualityTimeline:
         self.last_reasons = []
         self.processed = self.usable_count = 0
 
+    def _append(self, start, end, usable, reasons):
+        # Merge per-frame rows: at 30 FPS the capacity would otherwise cover only 40 seconds.
+        last = self.intervals[-1] if self.intervals else None
+        if last and last["end_ms"] == start and last["usable"] == usable and last["reasons"] == reasons:
+            last["end_ms"] = end
+        else:
+            self.intervals.append({"start_ms": start, "end_ms": end, "usable": usable, "reasons": reasons})
+
     def observe(self, t_ms, valid, reasons):
         if self.last_t is not None:
             if t_ms <= self.last_t:
                 raise ValueError("품질 시각은 증가해야 합니다.")
             split = min(t_ms, self.last_t+self.max_age) if self.last_valid else self.last_t
             if split > self.last_t:
-                self.intervals.append({"start_ms": self.last_t, "end_ms": split, "usable": True, "reasons": []})
+                self._append(self.last_t, split, True, [])
             if t_ms > split:
-                self.intervals.append({"start_ms": split, "end_ms": t_ms, "usable": False,
-                                       "reasons": ["TRACKING_GAP"] if self.last_valid else self.last_reasons[:]})
+                self._append(split, t_ms, False, ["TRACKING_GAP"] if self.last_valid else self.last_reasons[:])
         self.last_t, self.last_valid, self.last_reasons = t_ms, valid, list(reasons)
         self.processed += 1
         self.usable_count += int(valid)

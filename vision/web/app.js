@@ -32,7 +32,8 @@
   };
   const KEY_ORDER = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
   // 연습곡 낙하 가이드(practice.js). 표시 전용이며 B-02 입력을 기대 음에 맞추거나 판정하지 않는다.
-  const practice = { guide: null, songs: [], charts: new Map(), loading: false };
+  // 채점은 서버(B-03)가 하며 화면은 결과만 보여 준다.
+  const practice = { guide: null, songs: [], charts: new Map(), loading: false, attempt: null };
   const FLAG_TEXT = { OUTSIDE_KEYBOARD: "건반 영역 밖", KEY_BOUNDARY: "건반 경계", COORDINATE_UNAVAILABLE: "후보 시점 좌표 없음", STALE_GEOMETRY: "기하 버전 변경" };
   let geometryTimer;
 
@@ -980,7 +981,7 @@
   function setupPractice() {
     const lib = globalThis.PthovenPractice;
     if (!lib) return;
-    practice.guide = lib.createGuide({ canvas: $("practice-overlay"), keyboard: $("keyboard-guide"), onChange: renderPractice });
+    practice.guide = lib.createGuide({ canvas: $("practice-overlay"), keyboard: $("keyboard-guide"), onChange: (snap) => { renderPractice(snap); if (snap.state === "finished") void scorePractice(); } });
     void loadSongs();
   }
 
@@ -1013,16 +1014,40 @@
     practice.loading = true; renderPractice();
     try {
       const chart = await loadChart($("practice-song").value);
+      practice.attempt = null;
       practice.guide.start(chart, Number($("practice-bpm").value));
       const running = state.session?.lifecycle_phase === "running";
+      if (running) await openAttempt(practice.guide.run);
       notice(running ? "가이드를 시작했습니다. 타일이 건반 윗변에 닿을 때 그 건반 위에서 손가락을 들었다 내리세요." : "가이드만 시작했습니다. 입력을 함께 기록하려면 7번 입력 점검을 먼저 시작하세요.", "good");
     } catch (error) { failure(error, "가이드를 시작하지 못했습니다. "); }
     finally { practice.loading = false; renderPractice(); }
   }
 
+  async function openAttempt(run) {
+    const attempt = practice.attempt = { ctx: context(), id: null, score: null, error: null };
+    try {
+      const result = await request(`${sessionPath()}/attempts`, { method: "POST", body: { command_epoch: attempt.ctx.epoch,
+        clock_id: clockId, song_id: run.chart.id, bpm: run.bpm, guide_t0_ms: run.t0 } });
+      attempt.id = result.data.attempt.attempt_id;
+    } catch (error) { attempt.error = error.message; } // 채점을 못 해도 가이드와 입력은 계속한다.
+  }
+
+  async function scorePractice() {
+    const attempt = practice.attempt;
+    if (!attempt || attempt.score) return;
+    try {
+      if (!attempt.id) throw new Error(attempt.error || "연습 시도가 등록되지 않았습니다.");
+      if (!current(attempt.ctx)) throw new Error("연습 도중 입력이 중단되었습니다.");
+      const result = await request(`${sessionPath()}/attempts/${attempt.id}/score`, { method: "POST", body: { command_epoch: attempt.ctx.epoch } });
+      attempt.score = result.data.score; attempt.error = null;
+    } catch (error) { attempt.error = error.message; }
+    if (attempt === practice.attempt) renderPractice();
+  }
+
   function exportPractice() {
     const data = practice.guide?.exportRun();
     if (!data) return;
+    data.score = practice.attempt?.score ?? null;
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url; anchor.download = `pthoven-guide-run-${data.song.id}.json`;
@@ -1042,7 +1067,12 @@
     const keyName = (key) => key ? `${lib.SOLFEGE[key]}(${key})` : "—";
     $("practice-progress").textContent = snap.state === "idle" ? "곡을 고르고 시작하세요."
       : running ? (snap.countdown != null ? `준비 · ${snap.countdown}박 뒤 시작 · 첫 음 ${keyName(snap.next)}` : `진행 ${snap.passed}/${snap.total} · 다음 ${keyName(snap.next)} · 기록된 입력 ${snap.inputs}개`)
-      : `${snap.state === "finished" ? "완주" : "정지"} · 기대 음 ${snap.total}개 · 기록된 입력 ${snap.inputs}개 (판정 없음)`;
+      : `${snap.state === "finished" ? "완주" : "정지"} · 기대 음 ${snap.total}개 · 기록된 입력 ${snap.inputs}개 (채점 없음)`;
+    const attempt = snap.state === "finished" ? practice.attempt : null, scored = attempt?.score && lib.describeScore(attempt.score);
+    if (scored) $("practice-progress").textContent = scored.summary;
+    else if (attempt) $("practice-progress").textContent = attempt.error ? `채점하지 못했습니다 · ${attempt.error}` : "채점 중…";
+    $("practice-score").hidden = !scored;
+    $("practice-score").replaceChildren(...(scored ? scored.notes : []).map((note) => { const item = document.createElement("li"); item.className = note.classification; item.textContent = note.text; return item; }));
     const chart = practice.charts.get(song?.id);
     $("practice-credit").textContent = chart ? `출처: ${chart.attribution}` : song ? `출처: ${song.composer} · ${song.license} (시작하면 전체 표기)` : "출처 표시 대기";
   }

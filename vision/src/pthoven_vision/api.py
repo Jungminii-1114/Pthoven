@@ -14,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .contracts import (AckRequest, B01Error, CaptureRequest, DeviceRequest, EpochRequest, FrameRequest,
+from .contracts import (AckRequest, AttemptRequest, B01Error, CaptureRequest, DeviceRequest, EpochRequest, FrameRequest,
                         GeometryRequest, StartRequest, failure, result)
 from .session import B01
 from .tracker import TrackerManager, decode_image
@@ -209,6 +209,14 @@ def create_app(engine=None, tracker=None):
     @app.post(PREFIX+"/sessions/{sid}/events/ack")
     def ack(sid: str, data: AckRequest):
         return engine.acknowledge(sid, data)
+
+    @app.post(PREFIX+"/sessions/{sid}/attempts")
+    def start_attempt(sid: str, data: AttemptRequest):
+        return engine.start_attempt(sid, data)
+
+    @app.post(PREFIX+"/sessions/{sid}/attempts/{aid}/score")
+    def score_attempt(sid: str, aid: str, data: EpochRequest):
+        return engine.score_attempt(sid, aid, data.command_epoch)
 
     @app.post(PREFIX+"/sessions/{sid}/exports")
     def export(sid: str, data: EpochRequest):

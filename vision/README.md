@@ -13,19 +13,19 @@ B-01(세션 준비·보정)과 B-02(실시간 관측→손가락 주기→가상
 ```bash
 cd vision   # 저장소 루트 기준
 python3.10 -m venv .venv
-.venv/bin/python -m pip install -e ../demo_test/python_tap -e '.[test]'
+.venv/bin/python -m pip install -e ../demo_test/python_tap -e ../analysis -e '.[test]'
 .venv/bin/python -m pthoven_vision.api --port 8770
 ```
 
 브라우저: **http://127.0.0.1:8770/**. 종료는 Ctrl+C. 포트 충돌 시 `--port 8771`로 바꾸고 접속 주소도 바꾼다. 각 팀원은 자기 컴퓨터에서 실행한다. 위 `cd`는 저장소 루트에서 실행한다.
 
-Windows PowerShell에서는 `py -3.10 -m venv .venv`, `.venv\Scripts\python.exe -m pip install -e ../demo_test/python_tap -e ".[test]"`, `.venv\Scripts\python.exe -m pthoven_vision.api --port 8770`을 사용한다. Windows/Linux의 실제 카메라·모델 실행은 별도 확인이 필요하다.
+Windows PowerShell에서는 `py -3.10 -m venv .venv`, `.venv\Scripts\python.exe -m pip install -e ../demo_test/python_tap -e ../analysis -e ".[test]"`, `.venv\Scripts\python.exe -m pthoven_vision.api --port 8770`을 사용한다. Windows/Linux의 실제 카메라·모델 실행은 별도 확인이 필요하다.
 
 다음은 macOS / Linux의 기본 설치 명령이다.
 
 ```bash
 python3.10 -m venv .venv
-.venv/bin/python -m pip install -e ../demo_test/python_tap -e ".[test]"
+.venv/bin/python -m pip install -e ../demo_test/python_tap -e ../analysis -e ".[test]"
 .venv/bin/python -m pthoven_vision.api --port 8770
 ```
 
@@ -109,6 +109,12 @@ python3.10 -m venv .venv
 - 실행 중 한 손가락만 보이지 않으면 다른 손가락의 입력은 유지한다. 손가락별 공백은 `input_runs[i].quality.finger_unknown_intervals`에 기록한다.
 - 원인, 기각한 대안, 전후 수치는 `docs/2026-11-25-b02-implementation.md` 8장에 있다.
 
+### B-03으로 전달
+
+`analysis/src/pthoven_analysis/b02_adapter.py`의 `convert_input_run(run, context)`가 `input_runs`의 한 항목을 B-03의 `VirtualInputBatch`와 `QualityAssessment`로 바꾼다. 규칙과 제한은 `docs/2026-11-25-b02-implementation.md` 9장에 있다.
+
+입력 실행 중에 연습곡 가이드를 시작하면 서버가 `attempt_id`를 만들고, 곡이 끝나면 B-03 채점 결과를 8번 카드에 표시한다. 채점 기록은 `.cache/practice/<session_id>.jsonl`에 남으며 커밋되지 않는다. 자세한 내용은 같은 문서 10장에 있다. **이 기능 때문에 `../analysis` 설치가 필요하다.** 이미 만든 환경에서는 위 설치 명령을 다시 실행한다.
+
 ## 테스트
 
 ```bash
@@ -124,7 +130,7 @@ node --test tests/test_web.mjs tests/test_practice.mjs tests/test_practice_comma
 - B01-01~12에 대응하는 세션·장치 상태·기하·수집·보정·취소·준비 결과를 구현한다. 브라우저 장치 선택/권한은 사용자 OS/브라우저가 수행한다.
 - S-02·S-04는 B-01과 B-02가 공유한다. B-02의 S-05·S-06·사건 게시 ACK는 `b02.py`와 `/start`·`/pause`·`/events/ack`로 구현했다. B-04·B-05의 코칭 진입점은 아래 별도 실행 계약을 사용한다.
 - 연결은 REST + JPEG HTTP 한 요청 처리 중/최신 대기 방식이다. PRD의 WebSocket 전송은 후속 범위이며, 의미 계약(proposal → 브라우저 emitted_ms → 최종 사건)은 REST로 동일하게 지킨다. B-03 소비자 연결은 아직 없고 최종 사건은 세션 기록(`input_runs[].virtual_inputs`)에 보존한다.
-- 세션의 연습곡 참조(`exercise_ref`)는 계약 시험용 `builtin-ceg.v1` 하나만 허용한다. 8번 카드의 연습곡 가이드(Mutopia 3곡)는 화면 표시용이며 아직 세션 참조·B-03 정렬과 연결하지 않았다([구현 기록](docs/2026-11-28-practice-guide.md)).
+- 세션의 연습곡 참조(`exercise_ref`)는 계약 시험용 `builtin-ceg.v1` 하나만 허용한다. 연습곡 3개는 세션이 아니라 연습 시도의 `exercise_ref`로 연결한다.
 - 세션당 수집 64개, 동시 보유 세션 32개 등 메모리 상한을 둔다. 서버 재시작은 메모리 세션을 지운다. 실제 사용자 운영용 영속 저장·원격 서버 인증은 후속 범위다.
 - 학습된 접촉 모델이 아니다. 모든 결과는 `contact_verified=false`다. root→TIP 거리를 뼈 길이로 취급하지 않고 공통 배율·구간 왜곡을 구분한다.
 
