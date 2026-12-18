@@ -52,6 +52,32 @@ def _check_identity(run: dict, context: AttemptContext) -> None:
             raise B02AdapterError(f"RUN_{field.upper()}_MISMATCH")
 
 
+def _number(value) -> bool:
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def _check_rows(rows, name: str) -> None:
+    """Reject malformed or overlapping intervals instead of counting time twice."""
+    if not isinstance(rows, list):
+        raise B02AdapterError(f"INVALID_INTERVALS:{name}")
+
+    previous_end = -math.inf
+    for row in sorted(rows, key=lambda item: item["start_ms"] if isinstance(item, dict) and _number(item.get("start_ms")) else math.inf):
+        if not isinstance(row, dict) or not _number(row.get("start_ms")):
+            raise B02AdapterError(f"INVALID_INTERVALS:{name}")
+        end = row.get("end_ms")
+        reasons = row.get("reasons", [])
+        if (
+            not (end is None or (_number(end) and end > row["start_ms"]))
+            or not isinstance(reasons, list)
+            or not all(isinstance(reason, str) for reason in reasons)
+        ):
+            raise B02AdapterError(f"INVALID_INTERVALS:{name}")
+        if row["start_ms"] < previous_end:
+            raise B02AdapterError(f"OVERLAPPING_INTERVALS:{name}")
+        previous_end = math.inf if end is None else end
+
+
 def _clip(intervals: list[dict], context: AttemptContext) -> list[dict]:
     """Clip to the attempt, close open intervals and merge equal neighbours."""
     result = []
@@ -105,12 +131,23 @@ def _quality(
     pending: list[dict],
 ) -> QualityAssessment:
     raw = run["quality"]
+    fingers = raw["finger_unknown_intervals"]
+    if not isinstance(fingers, dict):
+        raise B02AdapterError("INVALID_INTERVALS:finger_unknown_intervals")
+    _check_rows(raw["usable_intervals"], "usable")
+    _check_rows(raw["unknown_intervals"], "unknown")
+    _check_rows(raw["usable_intervals"] + raw["unknown_intervals"], "session")
+    for finger, gaps in fingers.items():
+        _check_rows(gaps, f"finger:{finger}")
     session = {"kind": "session", "target_id": context.session_id}
     quality_id = f"quality:{context.attempt_id}"
 
     usable = _clip(raw["usable_intervals"], context)
     unknown = _clip(raw["unknown_intervals"], context)
     unknown += _uncovered(usable + unknown, context)
+    covered = math.fsum(row["end_ms"] - row["start_ms"] for row in usable + unknown)
+    if not math.isclose(covered, context.end_ms - context.start_ms):
+        raise B02AdapterError("COVERAGE_DOES_NOT_MATCH_ATTEMPT")
 
     def duration(rows):
         return math.fsum(row["end_ms"] - row["start_ms"] for row in rows)
@@ -123,7 +160,7 @@ def _quality(
 
     unknown_intervals = scoped(unknown, session)
 
-    for finger, gaps in raw["finger_unknown_intervals"].items():
+    for finger, gaps in fingers.items():
         unknown_intervals += scoped(
             _clip(gaps, context),
             {"kind": "finger", "target_id": finger},
@@ -218,5 +255,5 @@ def convert_input_run(run: dict, context: AttemptContext) -> B02Inputs:
             outside_attempt_count=len(published) - len(events),
         )
 
-    except (KeyError, TypeError) as exc:
+    except (KeyError, TypeError, AttributeError) as exc:
         raise B02AdapterError(f"INVALID_RUN_STRUCTURE:{exc}") from exc

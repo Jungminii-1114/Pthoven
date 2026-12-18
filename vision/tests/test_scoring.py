@@ -59,6 +59,16 @@ class ScoringTests(unittest.TestCase):
         exported = self.post("/exports").json()["data"]["attempts"]
         self.assertEqual((len(exported), exported[0]["score"]), (1, score))
 
+    def test_attempts_scored_out_of_order_are_both_saved(self):
+        first = self.open().json()["data"]["attempt"]["attempt_id"]
+        self.play()
+        second = self.open().json()["data"]["attempt"]["attempt_id"]
+        self.play()
+        for aid in (second, first):
+            response = self.post(f"/attempts/{aid}/score")
+            self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(len((self.records / f"{self.f.sid}.jsonl").read_text().splitlines()), 2)
+
     def test_bad_requests_are_rejected(self):
         for change, status in ((dict(song_id="../index"), 404), (dict(clock_id="other"), 422),
                                (dict(guide_t0_ms=1.), 422), (dict(bpm=0), 422), (dict(command_epoch=99), 409)):

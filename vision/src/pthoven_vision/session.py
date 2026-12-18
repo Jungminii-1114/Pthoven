@@ -97,6 +97,7 @@ class Session:
         self.run = None            # B-02 InputRun while lifecycle_phase == "running"
         self.run_history = deque(maxlen=8)
         self.attempts = {}         # attempt_id -> B-03에 넘길 연습 시도
+        self.scored = 0            # 저장에 성공한 채점 수. B-03 저장소는 세션 안에서 증가하는 버전만 받는다.
 
     def stable_rest(self):
         return (self.ready_since is not None
@@ -625,7 +626,8 @@ class B01:
                     raise B01Error("ATTEMPT_INTERRUPTED", "연습 도중 입력이 중단되어 채점하지 않습니다.")
                 if s.last_t_ms is None or s.last_t_ms < attempt["context"].end_ms:
                     raise B01Error("ATTEMPT_NOT_FINISHED", "연습이 아직 끝나지 않았습니다.")
-                attempt["score"] = scoring.score_attempt(s.run, attempt, len(s.attempts), self.records)
+                attempt["score"] = scoring.score_attempt(s.run, attempt, s.scored + 1, self.records)
+                s.scored += 1
             return result({"score": copy.deepcopy(attempt["score"])}, "attempt_scored")
 
     def close(self, sid, epoch):

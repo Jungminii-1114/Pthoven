@@ -127,6 +127,21 @@ class HandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(B02AdapterError, "INVALID_RUN_STRUCTURE"):
             convert_input_run({k: v for k, v in run.items() if k != "quality"}, good)
 
+    def test_malformed_or_overlapping_quality_is_rejected(self):
+        run, start = self.play()
+        context = self.context(start)
+        usable = run["quality"]["usable_intervals"]
+        cases = {
+            "OVERLAPPING_INTERVALS:usable": {"usable_intervals": usable + usable[:1]},
+            "OVERLAPPING_INTERVALS:session": {"unknown_intervals": [{**usable[0], "reasons": ["TRACKING_GAP"]}]},
+            "INVALID_INTERVALS:usable": {"usable_intervals": [{"start_ms": float("nan"), "end_ms": 1.}]},
+            "INVALID_INTERVALS:finger_unknown_intervals": {"finger_unknown_intervals": None},
+            "INVALID_INTERVALS:finger:index": {"finger_unknown_intervals": {"index": [{"start_ms": 5., "end_ms": 5.}]}},
+        }
+        for code, change in cases.items():
+            with self.subTest(code), self.assertRaisesRegex(B02AdapterError, code):
+                convert_input_run({**run, "quality": {**run["quality"], **change}}, context)
+
     def test_coverage_survives_a_long_run(self):
         from pthoven_vision.quality import QualityTimeline
         timeline = QualityTimeline(200)
