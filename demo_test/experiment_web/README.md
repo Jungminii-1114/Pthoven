@@ -9,7 +9,7 @@ Python 3.10 이상이 필요합니다. 아래 명령은 저장소를 clone한 �
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/Jungminii-1114/Pthoven.git
+git clone --branch codex/tap-lab-play https://github.com/Jungminii-1114/Pthoven.git
 cd Pthoven/demo_test/experiment_web
 python3 -m venv .venv
 .venv/bin/python -m pip install -e ../python_tap -r requirements.txt
@@ -19,20 +19,34 @@ python3 -m venv .venv
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/Jungminii-1114/Pthoven.git
+git clone --branch codex/tap-lab-play https://github.com/Jungminii-1114/Pthoven.git
 cd Pthoven/demo_test/experiment_web
 py -3 -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ../python_tap -r requirements.txt
 .venv\Scripts\python.exe app.py --port 8768
 ```
 
-이미 clone했다면 해당 저장소에서 `git pull origin master` 후 `demo_test/experiment_web`로 이동합니다. `pip` 설치 명령은 이 폴더에서 실행해야 `../python_tap` 경로가 맞습니다.
+이미 clone했다면 변경을 보관하고 `git fetch origin`과 `git switch codex/tap-lab-play`를 실행한 뒤 `demo_test/experiment_web`로 이동합니다. `pip` 설치 명령은 이 폴더에서 실행해야 `../python_tap` 경로가 맞습니다.
 
 - 실험 선택: http://127.0.0.1:8768/experiment-lab.html
 - H1 타건 / H2 손등: http://127.0.0.1:8768/tap-lab.html
 - H3·H4 깊이 비교: http://127.0.0.1:8768/depth-lab.html
 
 서버 터미널을 열어둔 상태로 사용하고 종료는 `Ctrl+C`입니다. 포트가 이미 사용 중이면 `--port 8769`로 실행하고 주소의 포트도 바꿉니다. 각 팀원이 자기 컴퓨터의 localhost에서 실행합니다. GitHub Pages만으로 Python 판정 서버가 실행되지는 않습니다.
+
+## 연주 게임
+
+[카메라 연결 및 보정](http://127.0.0.1:8768/tap-lab.html) · [연주 게임 바로 열기](http://127.0.0.1:8768/tap-lab.html?mode=play)
+
+1. 빠른 확인은 연주 게임 → 키보드 / 터치 → 연주 시작. 2초 카운트 뒤 **A D G A D G D S A**를 차례로 누르면 첫 곡을 완주합니다. 화면 건반도 누를 수 있습니다.
+2. 카메라로 하려면 카메라 탭에서 연결하고 영상 방향을 맞춥니다. 손 보정에서 검지 하나로 기준 자세, 선택 손가락 들림을 차례로 저장합니다. MediaPipe 최초 로딩에 인터넷 연결이 필요합니다.
+3. 연주 게임에서 카메라 입력을 선택합니다. 손끝이 닿을 수 있게 건반 폭과 위치를 조정합니다. 보정한 손가락을 표시된 열에 옮겨 들었다 내립니다. 입력 음은 Python 타건 후보의 손끝 가로 좌표로 정하며 표시 반전을 반영합니다. 세로 위치는 가이드 배치용입니다. 손 추적이 끊기면 손을 다시 보여 준 후 계속을 누릅니다.
+4. 따라 치기는 정답에서만 진행하고 리듬 도전은 40~100 BPM입니다. 판정 허용 폭은 한 박의 40% 이내, 최대 ±260ms입니다. ±100ms 이내는 정확한 박자로 셉니다. 다른 음은 콤보를 끊으며 다시 시도할 수 있습니다. Esc로 나갑니다.
+5. 도미솔 9음과 [기존 Mutopia 편곡](../../vision/web/songs/README.md) 중 퍼블릭 도메인인 플레옐과 블루멘탈을 사용합니다. 미리 듣기와 건반 소리는 브라우저가 합성합니다.
+
+게임 결과는 브라우저에서 계산한 연습용 수치입니다. B-03 정식 채점과 Agent 보고서에는 전송하지 않으며 게임 중 RGB 학습 데이터를 저장하지 않습니다. 물리 접촉은 검증되지 않습니다. 키보드 시험과 카메라 시험을 구분해 주세요.
+
+자동 테스트는 저장소 루트에서 `node --test demo_test/experiment_web/tests/*.mjs`로 실행합니다. 서버를 켜고 Playwright와 Chrome을 준비하면 `node demo_test/experiment_web/tests/play.e2e.js`로 합성 연주 흐름을 확인할 수 있습니다.
 
 ## 제공하는 실험
 
@@ -64,9 +78,32 @@ H1은 선택한 한 손의 엄지·검지·중지·약지·소지를 손가락�
 
 JSON은 브라우저 다운로드 폴더에 저장합니다. 로컬에서 모을 경우 이 폴더 아래 `captures/` 또는 `outputs/`를 사용하세요. 이 경로는 Git에서 제외됩니다. 개인 원본 기록·영상·가중치·환경 파일은 이 배포에 포함하지 않습니다.
 
+## 타건 판정과 RGB 동시 기록
+
+1. Tap Lab에서 카메라를 연결하고 선택 손가락의 기준·들림 자세를 보정합니다.
+2. **타건 테스트**에서 익명 사용자·세션·배치 ID와 실험 조건을 설정한 후 **타건 + RGB 동시 기록 · 12초**를 누릅니다. 준비 1초, 연주 10초, 마무리 1초입니다.
+3. 저장 완료와 이미지·좌표 누락 수, Python 전송 제외 및 처리 오류를 확인합니다. 저장 요청이 실패하면 페이지를 유지한 채 RGB 저장 재시도를 누릅니다. 전송 실패 시 브라우저가 보유 중인 JPEG를 다시 보낼 수 있습니다. 인코딩 이전에 유실된 영상은 복구할 수 없습니다.
+4. 서버의 `captures/rgb/<trial_id>/trial.json`은 `frames`와 `rule_result.predictions`를 함께 보존합니다. **고정 기록 JSON 저장**으로 내린 기록과 `trial_id`, `frame_id`, 상대 시각 `t_ms`를 대조할 수 있습니다. 개별 예측은 프레임과 별개의 이벤트입니다.
+5. 카메라 전체 화면이 저장됩니다. 영상 저장이 불필요하면 **타건만 기록**을 사용하세요. 기존 수집 탭에서는 보정 없이 RGB만 별도로 모을 수도 있습니다.
+
+노란 원은 현재 판정할 손끝을 가리킵니다. 이웃 손가락 실험은 판정 손가락을 유지하고 움직일 손가락을 따로 선택합니다. 예를 들어 중지 판정 중 검지 10회는 중지 후보 0회가 목표입니다. 작은 타건은 별도 조건을 사용합니다.
+
+동시 기록에서 `trial.json`의 `test_settings`에 판정·동작 손가락, 계획 동작 수, 기대 후보 수, 좌우·상하 표시 반전, 촬영 설정, 보정된 손가락, 판정 방식과 첫 유효 응답의 임계값을 저장합니다. `rule_result.selected_result`는 연주 구간의 선택 손가락 결과입니다. 계획 횟수와 실제 수행 횟수는 다를 수 있으므로 시행 ID와 실제 동작 수를 함께 기록합니다.
+
+규칙 판정은 정답으로 사용하지 않습니다. 현재 학습과 라벨링 대상은 오른손 엄지·약지이며 검지 시행에서도 두 손가락의 비타건 여부를 영상으로 검토합니다.
+
+동시 기록 회귀 테스트는 Playwright와 Chrome이 설치된 환경에서 저장소 루트에서 `node demo_test/experiment_web/tests/paired_capture.e2e.js`로 실행합니다. Node 22.7 이상, 임시 포트 18939, 가상 카메라와 합성 좌표를 사용합니다.
+
+### RGB 수집 v2 점검
+
+- 브라우저가 지원하면 새 영상 콜백마다 손 추적과 JPEG 기록을 함께 실행합니다. 시간 제한과 화면 상태는 별도로 갱신합니다. 기존 브라우저에서는 재생 카운터와 카메라 FPS로 제한합니다.
+- `trial.json`의 `frame_clock`, 각 행의 `source_frame`, `source_media_ms`, 지원 시 `source_capture_ms`로 영상 시각을 확인합니다. `t_ms`는 판정과 재생에 사용하는 시행 상대 시각입니다. 콜백 공백은 표시 프레임 번호의 건너뜀입니다. JPEG 저장 누락과 따로 해석하세요.
+- 변환 대기 원본은 최대 30개, 압축 대기 데이터는 256 MiB, 전송은 최대 3건 동시 처리합니다. 이미지당 자동 재전송 최대 2회 후에도 실패하면 화면에서 재시도합니다. 페이지를 닫으면 대기 중인 이미지가 사라집니다. 메모리 한도 및 변환 오류는 부분 저장으로 표시됩니다.
+- 구버전 원본은 그대로 보존합니다. 화면이 정지해 같은 픽셀이 담긴 서로 다른 시각의 영상은 정상일 수 있으므로 이미지 내용만으로 일괄 삭제하지 않습니다.
+
 ## RGB + 좌표 수집과 엄지·약지 라벨링
 
-1. Tap Lab의 `2. 시나리오별 수집`에서 사용자·세션·카메라 배치 ID를 정합니다. 카메라를 옮기면 배치 ID를 바꿉니다.
+1. Tap Lab의 `수집`에서 사용자·세션·카메라 배치 ID를 정합니다. 카메라를 옮기면 배치 ID를 바꿉니다.
 2. `RGB + 좌표 수집 · 12초`를 누릅니다. 보정이 없어도 시작합니다. 끝난 뒤 표시되는 FPS·이미지 누락·좌표 누락·최대 간격을 확인합니다.
 3. `/label-lab.html`에서 시행을 불러와 엄지와 약지를 따로 표시합니다. 엔진 판정은 보여주지 않습니다. 두 사람이 검토할 때는 검토자 ID를 다르게 씁니다.
 

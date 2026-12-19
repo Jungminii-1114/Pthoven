@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CameraSession,isIPhone,cameraError} from '../web/camera-session.mjs';
+import {CameraSession,isIPhone,cameraError,discoverPhone,describeInventory} from '../web/camera-session.mjs';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function fakeStream(label='MacBook Camera',id='mac'){
   const listeners={};
@@ -44,4 +44,51 @@ test('track ended transitions to a recoverable disconnection state',async()=>{
 test('labels and actionable permission errors are exposed',()=>{
   assert.equal(isIPhone({label:'정민의 iPhone 카메라'}),true);assert.equal(isIPhone({label:'FaceTime HD Camera'}),false);
   assert.match(cameraError({name:'NotAllowedError'}),/권한/);assert.match(cameraError({name:'NotReadableError'}),/다른 앱/);
+});
+
+const phone={label:'정민의 iPhone13 Pro 카메라',deviceId:'phone'};
+const desk={label:'정민의 iPhone13 Pro 데스크뷰 카메라',deviceId:'desk'};
+const opts={active:()=>true,permission:async()=>'granted',progress:()=>{},delay:async()=>{}};
+test('prefer the regular phone over both Desk View variants, even after delayed discovery',async()=>{
+  let reads=0;
+  assert.equal(isIPhone({label:'iPhone Desk View Camera'}),false);
+  assert.match(describeInventory([desk])[0],/데스크뷰/);
+  const result=await discoverPhone({...opts,refresh:async()=>++reads<4?[desk]:[desk,phone]});
+  assert.equal(reads,4);assert.equal(result,phone);
+});
+test('hidden camera labels get one permission probe, never default selection',async()=>{
+  let probes=0;
+  const result=await discoverPhone({...opts,refresh:async()=>probes?[phone]:[{label:'',deviceId:''}],probe:async()=>probes++});
+  assert.equal(result,phone);assert.equal(probes,1);
+});
+test('blocked permission is distinct from a missing device',async()=>{
+  await assert.rejects(discoverPhone({...opts,refresh:async()=>[],permission:async()=>'denied',probe:async()=>assert.fail()}),{name:'NotAllowedError'});
+  assert.equal(await discoverPhone({...opts,refresh:async()=>[desk]}),null);
+});
+test('cancel ignores delayed results and multiple phones require manual choice',async()=>{
+  let active=true;
+  assert.equal(await discoverPhone({...opts,active:()=>active,refresh:async()=>{active=false;return [phone];}}),null);
+  await assert.rejects(discoverPhone({...opts,refresh:async()=>[phone,{...phone,deviceId:'second'}]}),{name:'MultiplePhones'});
+});
+test('failed or mismatched replacement retains the existing live video',async()=>{
+  const mac=fakeStream(),wrong=fakeStream('unexpected','other');
+  let calls=0;
+  const session=new CameraSession({getUserMedia:async()=>{
+    if(++calls===1)return mac;
+    if(calls===2)throw Object.assign(Error(),{name:'NotReadableError'});
+    return wrong;
+  }});
+  await session.connect();
+  await assert.rejects(session.connect('phone'),{name:'NotReadableError'});
+  await assert.rejects(session.connect('phone'),{name:'DeviceMismatch'});
+  assert.equal(wrong.track.stopped,1);assert.equal(session.stream,mac);
+  assert.equal(mac.track.stopped,0);session.stop();
+});
+test('a stale enumeration cannot replace newer devices',async()=>{
+  let resolve;
+  const media={enumerateDevices:()=>new Promise(r=>resolve=r)};
+  const session=new CameraSession(media),first=session.refresh();
+  media.enumerateDevices=async()=>[{...phone,kind:'videoinput'}];
+  await session.refresh();resolve([]);await first;
+  assert.equal(session.devices[0].deviceId,'phone');
 });

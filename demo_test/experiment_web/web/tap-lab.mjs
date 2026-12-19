@@ -1,7 +1,8 @@
+import {VideoClock} from './video-clock.mjs';
 import {CALIBRATION_CAPTURE,FINGERS,PythonTapClient,RawCalibrationCapture,tapAPI} from './python-tap-client.mjs';
-import {RECORDING_PROTOCOL,recordingCue} from './tap-recording-protocol.mjs';
+import {RECORDING_PROTOCOL,recordingCue,trialPlan,selectedCount} from './tap-recording-protocol.mjs';
 import {loadTapMode,saveTapMode,TAP_MODE_LABELS} from './tap-mode-settings.mjs';
-import {CameraSession,isIPhone,cameraError} from './camera-session.mjs';
+import {CameraSession,isIPhone,cameraError,describeInventory,discoverPhone,phoneCandidates} from './camera-session.mjs';
 import {SkinObserver} from './skin-observer.mjs';
 import {JpegEncoder,RgbRecorder,rgbAPI} from './rgb-recorder.mjs';
 import {LiveTapTrace,formatSignals,formatThresholds,selectHandInput,formatTraceHealth} from './tap-live-diagnostics.mjs';
@@ -12,11 +13,12 @@ const video=$('video'),canvas=$('preview'),ctx=canvas.getContext('2d');
 let activeMode=loadTapMode();$('tapMode').value=activeMode;
 function showTapMode(){$('modeStatus').textContent=`선택한 판정 방식: ${TAP_MODE_LABELS[activeMode]}`;}
 showTapMode();
-let stream=null,tracker=null,raf=0,lastVideo=-1,busy=false,connecting=false;
+let gameLocked=false,lastHand=-Infinity;
+let stream=null,tracker=null,raf=0,videoClock=null,busy=false,connecting=false;
 let connectionRequest=0,trackerRequest=0,trackerLoading=false,trackerError=null,lastFrameAt=0,frameCount=0,statsAt=0,statsCount=0,previewFps=0;
 let models={},restFrames=[],capture=null,trial=null,trials=[],total=0,calibrationEpoch=0;
 let calibrationAttempts=[],lastCaptureUI=0;
-let rgb=null,rgbUnsaved=null,rgbEncoder=null;
+let rgbSaving=false,rgb=null,rgbUnsaved=null,rgbEncoder=null;
 let lastStatusRender=-Infinity,lastTrackerRender=-Infinity;
 const liveTrace=new LiveTapTrace();let lastSignalRender=-Infinity;
 const names={thumb:'엄지',index:'검지',middle:'중지',ring:'약지',pinky:'소지'};
@@ -27,8 +29,12 @@ const pythonClient=new PythonTapClient({onStatus:text=>{$('pythonState').textCon
     liveTrace.add(transport.input_frame,observed);
     if(performance.now()-lastSignalRender>=200||observed.events.length){lastSignalRender=performance.now();$('signals').textContent=formatSignals(observed.signals,names);$('windowCount').textContent=liveTrace.candidateCount;$('traceHealth').textContent=formatTraceHealth(liveTrace.summary);drawTapTrend();}
     const events=observed.events.map(e=>({...e,decision_frame_ms:e.emitted_ms,received_ms:transport.received_ms,latency_ms:transport.received_ms-e.t_ms}));
-    if(events.length){total+=events.length;$('count').textContent=total;$('lastEvent').textContent=events.map(e=>`${names[e.finger]} · TIP 복귀 + 관절 · 출력 ${e.latency_ms.toFixed(0)}ms`).join(' · ');}
+    if(events.length){
+      if(document.dispatchEvent)document.dispatchEvent(new CustomEvent("tap-events",{detail:events}));
+      total+=events.length;$('count').textContent=total;$('lastEvent').textContent=events.map(e=>`${names[e.finger]} · TIP 복귀 + 관절 · 출력 ${e.latency_ms.toFixed(0)}ms`).join(' · ');}
     if(target&&target===trial&&observed.t_ms>=target.started_ms&&observed.t_ms<=target.started_ms+(target.duration_ms??Infinity)){
+      const thresholds=observed.signals[target.selected_finger]?.decision?.thresholds;
+      if(thresholds)target.test_settings.thresholds??=structuredClone(thresholds);
       target.predictions.push(...events.map(e=>({...e,t_ms:e.t_ms-target.started_ms,emitted_ms:e.emitted_ms-target.started_ms,received_ms:e.received_ms-target.started_ms})));
     }
   }});
@@ -66,67 +72,123 @@ function setStatusText(id,text){
 function message(text){setStatusText('status',text);}
 async function resetPython(calibration={}){const requestedMode=$('tapMode').value;liveTrace.clear();lastSignalRender=-Infinity;$('signals').textContent='Python 판정 대기';$('windowCount').textContent='0';$('traceHealth').textContent=formatTraceHealth(liveTrace.summary);drawTapTrend();const ready=await pythonClient.reset(calibration,{mode:requestedMode});if(ready&&requestedMode===$('tapMode').value){activeMode=requestedMode;saveTapMode(activeMode);showTapMode();}return ready;}
 function restartDetector(){return resetPython(models);}
-function reset(){calibrationEpoch++;if(rgb)void stopRgb();skinObserver.reset();if(capture||busy)cancelCapture();if(trial)void stopTrial();models={};void resetPython();restFrames=[];total=0;$('count').textContent='0';$('calibrated').textContent='보정된 손가락: 없음';$('calibrationProgress').textContent='기준 자세부터 저장하세요.';}
-function clearPreview(){if(rgb)void stopRgb();skinObserver.reset();cancelAnimationFrame(raf);video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);if(capture||busy)cancelCapture();if(trial)void stopTrial();$('cameraPlaceholder').hidden=false;}
+function reset(){lastHand=-Infinity;calibrationEpoch++;if(rgb&&!trial)void stopRgb();skinObserver.reset();if(capture||(busy&&!rgbSaving))cancelCapture();if(trial)void stopTrial();models={};void resetPython();restFrames=[];total=0;$('count').textContent='0';$('calibrated').textContent='보정된 손가락: 없음';$('calibrationProgress').textContent='기준 자세부터 저장하세요.';}
+function clearPreview(){if(gameLocked)document.dispatchEvent(new Event("play-camera-ended"));if(rgb&&!trial)void stopRgb();skinObserver.reset();videoClock?.stop();cancelAnimationFrame(raf);video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);if(capture||(busy&&!rgbSaving))cancelCapture();if(trial)void stopTrial();$('cameraPlaceholder').hidden=false;}
+let scan=null,inventoryJob=null,cameraLocked=false,scanTimer;
+const probeSession=new CameraSession(navigator.mediaDevices);
+const scanText=text=>setStatusText('cameraScan',text);
+function cancelSearch(){
+  if(!scan)return;
+  scan=null;probeSession.stop();$('useIPhone').textContent='iPhone 연결';scanText('');
+}
+function cameraControls(){
+  const locked=cameraLocked||connecting;
+  for(const id of ['camera','connect','useIPhone'])$(id).disabled=locked;
+}
+async function permission(){
+  try{return (await navigator.permissions.query({name:'camera'})).state;}catch{return 'unknown';}
+}
 function onCameraChange(state){
   stream=state.stream;
-  $('camera').disabled=state.phase==='opening';$('useIPhone').disabled=state.phase==='opening';
+  cameraControls();
   if(!stream)clearPreview();
   setStatusText('cameraState',state.phase==='streaming'?'카메라 열림 · 영상 확인 중':state.phase==='opening'?'카메라 권한·장치 응답 대기':'카메라 미연결');
   if(!stream){setStatusText('activeCamera','없음');setStatusText('videoState','대기');setStatusText('trackerState','대기');$('cameraStatus').dataset.state='waiting';}
-  if(state.error){setStatusText('cameraState','카메라 연결 문제');message(cameraError(state.error));}
+  if(state.error){
+    const text=cameraError(state.error)+(stream?' 기존 카메라를 유지합니다.':'');
+    if(!stream)setStatusText('cameraState','카메라 연결 문제');
+    scanText(text);message(text);
+  }
 }
-function stopCamera(){connectionRequest++;connecting=false;$('connect').disabled=false;cameraSession.stop();}
-async function refreshCameraList(){
+function stopCamera(){
+  cancelSearch();connectionRequest++;connecting=false;cameraControls();cameraSession.stop();
+}
+function refreshCameraList(){
+  if(!inventoryJob)inventoryJob=readInventory().finally(()=>{inventoryJob=null;});
+  return inventoryJob;
+}
+async function readInventory(){
   try{
-    const cameras=await cameraSession.refresh(),select=$('camera');
-    const active=stream?.getVideoTracks()[0]?.getSettings().deviceId;
+    const [cameras,grant]=await Promise.all([cameraSession.refresh(),permission()]);
+    const select=$('camera'),active=stream?.getVideoTracks()[0]?.getSettings().deviceId;
     const previous=active||select.value;
     const options=cameras.map((c,i)=>new Option(c.label?`${isIPhone(c)?'📱 ':''}${c.label}`:`권한 전 카메라 ${i+1}`,c.deviceId));
     select.replaceChildren(new Option('기본 카메라',''),...options);
     select.value=cameras.some(c=>c.deviceId===previous)?previous:'';
-    const named=cameras.filter(c=>c.label),iphone=cameras.find(isIPhone);
-    $('cameraInventory').textContent=iphone?`장치 ${cameras.length}개 · iPhone 연속성 카메라 발견`:
-      named.length?`장치 ${cameras.length}개 · ${named.map(c=>c.label).join(' · ')}`:
-      `장치 ${cameras.length}개 · 카메라 연결로 권한을 허용하면 이름을 확인할 수 있습니다.`;
-    $('cameraHelp').textContent=iphone?'📱 iPhone 연결을 누르거나 목록에서 iPhone을 선택하세요.':
-      'iPhone이 없으면 잠금을 해제해 Mac 가까이 두고, 필요하면 USB로 연결한 뒤 장치를 다시 찾아주세요. 목록에 없는 장치를 웹에서 강제로 열 수는 없습니다.';
+    const [title,help]=describeInventory(cameras,grant);
+    if(!scan&&phoneCandidates(cameras).length&&$('cameraScan').textContent.startsWith('검색 종료'))scanText('');
+    setStatusText('cameraInventory',title);
+    setStatusText('cameraHelp',help);
+    const permissionText={granted:'허용',denied:'차단',prompt:'요청 전',unknown:'상태 조회 미지원'}[grant];
+    setStatusText('cameraFacts',`브라우저 권한 ${permissionText} · 영상 장치 ${cameras.length}개 · ${cameras.map(d=>d.label||'이름 비공개').join(' / ')}`);
     return cameras;
-  }catch(error){$('cameraInventory').textContent=cameraError(error);return [];}
+  }catch(error){
+    setStatusText('cameraInventory','카메라 목록 조회 실패');
+    setStatusText('cameraHelp',cameraError(error));throw error;
+  }
 }
+const updateInventory=()=>refreshCameraList().catch(()=>null);
 async function connect(deviceId=$('camera').value){
-  if(connecting)return;const request=++connectionRequest;connecting=true;$('connect').disabled=true;
-  reset();
+  if(connecting||cameraLocked)return;
+  cancelSearch();scanText('');
+  const request=++connectionRequest;connecting=true;cameraControls();
   try{
     message('카메라 권한을 허용해주세요. 영상과 손 추적 상태는 아래에서 각각 확인할 수 있습니다.');
     const acquired=await cameraSession.connect(deviceId);
     if(!acquired||request!==connectionRequest)return;
+    // Only a successful device change invalidates calibration and the preview loop.
+    videoClock?.stop();cancelAnimationFrame(raf);reset();
     video.srcObject=acquired;video.muted=true;
     // Display native video immediately, even if model loading or inference fails.
     video.play().catch(error=>{if(request===connectionRequest){video.controls=true;message(`영상 재생 버튼을 눌러주세요: ${error.message}`);}});
-    lastVideo=-1;lastFrameAt=performance.now();frameCount=0;statsAt=performance.now();statsCount=0;previewFps=0;lastStatusRender=-Infinity;lastTrackerRender=-Infinity;
+    lastFrameAt=performance.now();frameCount=0;statsAt=performance.now();statsCount=0;previewFps=0;lastStatusRender=-Infinity;lastTrackerRender=-Infinity;
     const track=acquired.getVideoTracks()[0];
     setStatusText('activeCamera',`${isIPhone(track)?'📱 ':''}${track.label||'이름 없는 카메라'}`);
     message(`카메라 연결: ${track.label||'이름 없는 카메라'} · 영상 수신을 확인하고 있습니다.`);
-    loop();await refreshCameraList();if(request!==connectionRequest)return;
-    void loadTracker();
-  }catch(error){if(request===connectionRequest)message(cameraError(error));}
-  finally{if(request===connectionRequest){connecting=false;$('connect').disabled=false;}}
+    videoClock=new VideoClock(video,track.getSettings().frameRate,processFrame);
+    videoClock.start();loop();void loadTracker();void updateInventory();
+    return acquired;
+  }catch(error){
+    if(request===connectionRequest){void updateInventory();return error;}
+  }finally{if(request===connectionRequest){connecting=false;cameraControls();}}
 }
 async function connectIPhone(){
-  if(connecting)return;
-  const request=connectionRequest;
-  let cameras=await refreshCameraList(),iphone=cameras.find(isIPhone);
-  if(request!==connectionRequest)return;
-  if(!iphone&&!stream){
-    const expected=connectionRequest+1;await connect('');
-    if(connectionRequest!==expected||!stream)return;
-    cameras=await refreshCameraList();if(connectionRequest!==expected)return;iphone=cameras.find(isIPhone);
+  if(connecting||cameraLocked)return;
+  if(scan){cancelSearch();return;}
+  const token=scan={};$('useIPhone').textContent='검색 취소';
+  const active=()=>scan===token&&!cameraLocked;
+  const current=stream?.getVideoTracks()[0];
+  if(isIPhone(current)&&!current.muted&&frameCount&&performance.now()-lastFrameAt<2500){
+    cancelSearch();scanText('이미 iPhone 영상을 받고 있습니다.');return;
   }
-  if(!iphone){message('iPhone이 장치 목록에 아직 없습니다. 현재 연결 장치 이름을 확인하고, iPhone 연결 후 장치 다시 찾기를 눌러주세요.');return;}
-  $('camera').value=iphone.deviceId;
-  if(stream?.getVideoTracks()[0]?.getSettings().deviceId!==iphone.deviceId)await connect(iphone.deviceId);
-  else message(`이미 iPhone에 연결되어 있습니다: ${stream.getVideoTracks()[0].label}`);
+  try{
+    if(await permission()==='denied')throw Object.assign(Error(),{name:'NotAllowedError'});
+    const phone=await discoverPhone({
+      active,permission,refresh:refreshCameraList,progress:scanText,
+      probe:stream?null:async()=>{
+        // Some browsers hide labels as soon as the permission stream is closed.
+        // cancelSearch releases this temporary stream on success, failure or cancel.
+        await probeSession.connect();
+      }
+    });
+    if(!active())return;
+    cancelSearch();
+    if(!phone){scanText('검색 종료 · 연결 상태를 확인하고 iPhone 연결을 다시 눌러주세요.');return;}
+    if(document.hidden){scanText('탭을 다시 열고 iPhone 연결을 눌러주세요.');return;}
+    const result=await connect(phone.deviceId);
+    if(result&&['NotFoundError','OverconstrainedError'].includes(result.name)&&!cameraLocked){
+      const request=connectionRequest;
+      const next=phoneCandidates(await refreshCameraList());
+      if(request===connectionRequest&&!scan&&next.length===1&&next[0].deviceId!==phone.deviceId)
+        await connect(next[0].deviceId);
+    }
+  }catch(error){
+    if(active()){cancelSearch();scanText(cameraError(error));}
+  }
+}
+function scheduleInventory(){
+  clearTimeout(scanTimer);
+  scanTimer=setTimeout(()=>{if(!document.hidden)void updateInventory();},250);
 }
 async function loadTracker(){
   if(tracker||trackerLoading)return;
@@ -154,7 +216,7 @@ function updateVideoStatus(t){
   const track=stream?.getVideoTracks()[0];
   const live=frameCount>0&&!track?.muted&&t-lastFrameAt<2500;
   $('cameraStatus').dataset.state=live?'live':'waiting';
-  setStatusText('cameraState',live?'● 영상 수신 중':document.hidden?'백그라운드 · 영상 상태 확인 대기':'카메라 열림 · 새 프레임 대기');
+  setStatusText('cameraState',live?'● 영상 수신 중':document.hidden?'백그라운드 · 영상 상태 확인 대기':track?.muted?'카메라 신호 일시 중단 · iPhone 잠금 확인':frameCount?'영상 정지 · 다시 연결하세요':'카메라 열림 · 첫 영상 대기');
   setStatusText('videoState',frameCount?`${video.videoWidth}×${video.videoHeight} · ${previewFps.toFixed(0)} FPS · 누적 ${frameCount.toLocaleString('ko-KR')}프레임${live?'':' · 영상이 멈췄다면 iPhone을 확인해주세요.'}`:'대기 · 검은 화면이 계속되면 iPhone과 다른 카메라 사용 앱을 확인해주세요.');
 }
 function applyOrientation(){
@@ -168,14 +230,14 @@ function applyOrientation(){
 function collect(kind){
   if(!stream)return message('먼저 카메라를 연결하세요.');
   if(!tracker)return message('영상은 연결되어 있습니다. 손 추적이 준비된 후 보정하세요. 필요하면 손 추적 다시 시도를 눌러주세요.');
-  if(busy||trial)return message('현재 기록이 끝난 뒤 보정하세요.');
+  if(connecting||busy||trial)return message('연결이나 기록이 끝난 뒤 보정하세요.');
   if(kind==='lift'&&!restFrames.length)return message('기준 자세부터 저장하세요.');
   busy=true;calibrationEpoch++;capture=new RawCalibrationCapture({kind,finger:$('finger').value,start:performance.now()});
   capture.hand_side=$('handSide').value;lockCapture(true);lastCaptureUI=0;
   message(kind==='rest'?'준비 시간에 손가락을 편하게 내려놓으세요. 수집이 시작되면 자세를 유지하세요.':'준비 시간에 선택 손가락만 들어 올리세요. 반복 탭하지 말고 들린 자세를 유지하세요.');
   updateCapture(performance.now());
 }
-function lockCapture(locked){for(const id of ['rest','lift','handSide','finger','reset','record','recordQuick','rgbRecord','tapMode','importCaptureModel'])$(id).disabled=locked;$('cancelCalibration').disabled=!locked;}
+function lockCapture(locked){cameraLocked=locked;if(locked)cancelSearch();cameraControls();for(const id of ['rest','lift','handSide','finger','reset','record','recordQuick','rgbRecord','paired','person','session','setup','scenario','movingFinger','plannedActions','mirrorToggle','flipToggle','liveSkin','skin','tapMode','importCaptureModel'])$(id).disabled=locked;$('cancelCalibration').disabled=!locked;}
 function cancelCapture(){calibrationEpoch++;capture=null;busy=false;lockCapture(false);$('calibrationProgress').textContent='보정을 취소했습니다. 기존에 저장한 기준·보정은 유지됩니다.';}
 function updateCapture(t){
   if(!capture)return;const s=capture.status(t);
@@ -224,25 +286,25 @@ function dorsalPatch(points){
   k.setTransform(m00,m10,m01,m11,24-m00*o[0]-m01*o[1],44-m10*o[0]-m11*o[1]);
   k.drawImage(video,0,0);return c.toDataURL('image/jpeg',.8);
 }
-function loop(){
-  if(!stream)return;
-  const t=performance.now();
-  const decoded=video.getVideoPlaybackQuality?.().totalVideoFrames;
-  const frameKey=decoded>0?decoded:video.currentTime;
-  if(video.readyState>=2&&video.videoWidth>0&&frameKey!==lastVideo){
-    lastVideo=frameKey;lastFrameAt=t;frameCount++;$('cameraPlaceholder').hidden=true;
+function processFrame(t,source){
+    if(!stream)return;
+    lastFrameAt=t;frameCount++;$('cameraPlaceholder').hidden=true;
     if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}
     ctx.clearRect(0,0,canvas.width,canvas.height);
     let snapshot=null;
     try{
       // 추적과 저장이 같은 프레임을 쓰도록 먼저 고정한다.
-      if(rgb)snapshot=new VideoFrame(video);
+      if(rgb){
+        try{snapshot=new VideoFrame(video);}
+        catch(error){if(!trial)throw error;trial.processing_errors.push({t_ms:t-trial.started_ms,error:error.message});}
+      }
       let result={handedness:[],worldLandmarks:[],landmarks:[]};
       if(tracker){
         try{result=tracker.detectForVideo(snapshot??video,t);}
         catch(error){const failed=tracker;tracker=null;trackerError=error;try{failed.close();}catch{}setStatusText('trackerState',`처리 실패 (${error.message}) · 영상은 유지됩니다. 다시 시도하세요.`);}
       }
       const {world,points,tracking}=selectHandInput(result,$('handSide').value,{ready:!!tracker,error:trackerError});
+      if(points)lastHand=t;
       if(!capture&&!busy&&!trial?.stopping)pythonClient.offer({t_ms:t,world_landmarks:world,landmarks:points,tracking},trial&&!trial.stopping?trial:null);
       if(points)skinObserver.offer(()=>dorsalPatch(points),t,trial&&!trial.stopping?trial:null);
       else if(skinObserver.enabled){skinObserver.reset();$('skinSignals').textContent='선택한 손이 보이지 않습니다. 손등을 보여주세요.';}
@@ -256,79 +318,147 @@ function loop(){
       }
       if(tracker&&t-lastTrackerRender>=250){lastTrackerRender=t;setStatusText('trackerState',points?`${$('handSide').value==='Right'?'오른손':'왼손'} 감지 · ${result.landmarks.length}개 손 관측`:
         `준비 완료 · ${$('handSide').value==='Right'?'오른손':'왼손'}이 보이지 않습니다. 반대 손이면 추적할 손을 바꾸세요.`);}
-      if(rgb&&snapshot)recordRgb(t,frameKey,snapshot,world,points,tracking);
+      const rgbRow=rgb?recordRgb(t,source,snapshot,world,points,tracking):null;
       if(capture)capture.observe(t,world,points);
       if(capture)$('signals').textContent='Python 보정 입력 수집 중';
       if(trial&&!trial.stopping){
         const relative=t-trial.started_ms;
-        trial.frames.push({t_ms:relative,world_landmarks:world,landmarks:points,tracking,cue_phase:recordingCue(relative).phase,skin_patch:trial.capture_skin&&points?dorsalPatch(points):null});
-        message(`${recordingCue(relative).text} · 후보 ${trial.predictions.length}회`);
+        trial.frames.push({...source,frame_id:rgbRow?.frame_id,t_ms:relative,world_landmarks:world,landmarks:points,tracking,cue_phase:recordingCue(relative).phase,skin_patch:trial.capture_skin&&points?dorsalPatch(points):null});
+        message(`${recordingCue(relative).text} · ${names[trial.selected_finger]} 후보 ${selectedCount(trial)}회`);
         if(relative>=RECORDING_PROTOCOL.total_ms)stopTrial();
       }
     }catch(error){if(trial){trial.processing_errors.push({t_ms:t-trial.started_ms,error:error.message});trial.frames.push({t_ms:t-trial.started_ms,world_landmarks:null,skin_patch:null});}message(`프레임 처리 보류: ${error.message}`);}
     finally{snapshot?.close();}
-  }
+}
+function loop(){
+  if(!stream)return;
+  const t=performance.now();
+  videoClock.poll(t);
   // Preparation/progress and timeout also advance if video frames stop.
   updateCapture(t);
   if(trial&&t-trial.started_ms>=RECORDING_PROTOCOL.total_ms+500)stopTrial();
-  if(rgb&&t-rgb.startedMs>=RECORDING_PROTOCOL.total_ms)void stopRgb();
+  if(rgb&&!trial&&t-rgb.startedMs>=RECORDING_PROTOCOL.total_ms)void stopRgb();
   updateVideoStatus(t);
   raf=requestAnimationFrame(loop);
 }
 function recordRgb(t,sourceFrame,snapshot,world,points,tracking){
   const {frame_width,frame_height}=rgb.meta;
-  if(snapshot.displayWidth!==frame_width||snapshot.displayHeight!==frame_height){message('영상 해상도가 바뀌어 RGB 수집을 끝냅니다.');void stopRgb();return;}
-  rgb.add(t,{source_frame:sourceFrame,landmarks:points,world_landmarks:world,tracking},()=>rgbEncoder.encode(snapshot));
-  message(`RGB 수집 · ${recordingCue(t-rgb.startedMs).text} · ${rgb.rows.length}프레임`);
+  const valid=snapshot&&snapshot.displayWidth===frame_width&&snapshot.displayHeight===frame_height;
+  const row=rgb.add(t,{...sourceFrame,landmarks:points,world_landmarks:world,tracking},
+    ()=>valid?rgbEncoder.encode(snapshot):Promise.reject(Error('영상 프레임 누락 또는 해상도 변경')));
+  if(!trial)message(`RGB 수집 · ${recordingCue(t-rgb.startedMs).text} · ${rgb.rows.length}프레임`);
+  return row;
+}
+function readTrialSettings(recording){
+  const track=stream.getVideoTracks()[0],settings=track.getSettings();
+  const plan=trialPlan($('scenario').value,$('finger').value,$('movingFinger').value,
+    $('actionsField').hidden?null:$('plannedActions').valueAsNumber);
+  return {schema_version:1,...plan,recording,hand_side:$('handSide').value,
+    calibrated_fingers:Object.keys(models),detector_mode:activeMode,engine_revision:pythonClient.engineRevision,
+    preview_mirror:$('mirror').checked,preview_flip:$('flip').checked,
+    camera:track.label,width:video.videoWidth,height:video.videoHeight,
+    camera_fps:settings.frameRate??null,preview_fps_at_start:previewFps,
+    skin_patch:$('skin').checked,live_skin:skinObserver.enabled};
+}
+function validSettings(){
+  if(!$('actionsField').hidden&&(!$('plannedActions').value||!$('plannedActions').checkValidity())){
+    message('계획 동작 수를 1~999 사이의 정수로 입력하세요.');return false;
+  }
+  return true;
+}
+function makeRgb(trial_id,startedMs,testSettings=readTrialSettings('rgb_only')){
+    const recorder=new RgbRecorder({trialId:trial_id,startedMs,meta:{test_settings:testSettings,created_at:new Date().toISOString(),person_id:$('person').value,session_id:$('session').value,setup_id:$('setup').value,
+      clock_id:`browser-${performance.timeOrigin}`,scenario:$('scenario').value,selected_finger:$('finger').value,hand_side:$('handSide').value,
+      frame_width:video.videoWidth,frame_height:video.videoHeight,camera:stream.getVideoTracks()[0]?.label??null,tracker:'mediapipe-tasks-vision@0.10.14 hand_landmarker/float16/1',
+      collector:'rgb-recorder-v2',frame_clock:videoClock.native?'video_callback':'playback_fallback',recording_protocol:{...RECORDING_PROTOCOL},calibration:structuredClone(models),detector_mode:activeMode}});
+    rgbEncoder=new JpegEncoder();return recorder;
 }
 async function startRgb(){
-  if(busy||trial||rgb)return message('현재 보정·기록이 끝난 뒤 수집하세요.');
+  if(connecting||busy||trial||rgb)return message('현재 보정·기록이 끝난 뒤 수집하세요.');
   if(rgbUnsaved)return saveRgb(rgbUnsaved);
+  if(!validSettings())return;
   if(!stream||!tracker||!video.videoWidth)return message('카메라와 손 추적을 먼저 준비하세요.');
   busy=true;lockCapture(true);$('cancelCalibration').disabled=true;const source=stream;
   try{
     const {trial_id}=await rgbAPI('',{});
     if(stream!==source)throw Error('카메라 연결이 바뀌었습니다.');
     const startedMs=performance.now();
-    rgb=new RgbRecorder({trialId:trial_id,startedMs,meta:{created_at:new Date().toISOString(),person_id:$('person').value,session_id:$('session').value,setup_id:$('setup').value,
-      clock_id:`browser-${performance.timeOrigin}`,scenario:$('scenario').value,selected_finger:$('finger').value,hand_side:$('handSide').value,
-      frame_width:video.videoWidth,frame_height:video.videoHeight,camera:stream.getVideoTracks()[0]?.label??null,tracker:'mediapipe-tasks-vision@0.10.14 hand_landmarker/float16/1',
-      collector:'rgb-recorder-v1',recording_protocol:{...RECORDING_PROTOCOL},calibration:structuredClone(models),detector_mode:activeMode}});
-    rgbEncoder=new JpegEncoder();$('rgbStop').disabled=false;$('rgbState').textContent='수집 중';
+    rgb=makeRgb(trial_id,startedMs);$('rgbStop').disabled=false;$('rgbState').textContent='수집 중';
   }catch(error){busy=false;lockCapture(false);message(`RGB 수집을 시작하지 못했습니다: ${error.message}`);}
 }
 async function stopRgb(){
+  if(trial)return stopTrial();
   const active=rgb;if(!active)return;rgb=null;busy=true;lockCapture(true);$('cancelCalibration').disabled=true;$('rgbStop').disabled=true;
   await saveRgb(active);
 }
 async function saveRgb(active){
-  if(!active.rows.length){rgbUnsaved=null;rgbEncoder?.close();busy=false;lockCapture(false);$('rgbState').textContent='수집한 프레임이 없습니다. 영상 상태를 확인하고 다시 시작하세요.';return;}
-  $('rgbState').textContent='저장 중 · 페이지를 닫지 마세요.';
+  const paired=!!active.meta.rule_result;
+  const status=text=>{
+    $('rgbState').textContent=text;
+    if(paired)$('pairedState').textContent=text;
+  };
+  if(!active.rows.length){rgbUnsaved=null;rgbEncoder?.close();busy=false;lockCapture(false);status('수집한 프레임이 없습니다. 영상 상태를 확인하고 다시 시작하세요.');return;}
+  busy=true;lockCapture(true);$('cancelCalibration').disabled=true;$('pairedRetry').hidden=true;
+  rgbSaving=true;status('저장 중 · 페이지를 닫지 마세요.');
   try{
     const r=await active.save();rgbUnsaved=null;
     const gaps=active.rows.slice(1).map((row,i)=>row.t_ms-active.rows[i].t_ms);
-    $('rgbState').textContent=`저장 완료 ${r.trial_id} · ${r.frames}프레임 · 이미지 누락 ${r.missing_images} · 좌표 누락 ${r.missing_landmarks} · ${(1000*gaps.length/(active.rows.at(-1).t_ms-active.rows[0].t_ms||1)).toFixed(0)}FPS · 최대 간격 ${Math.max(0,...gaps).toFixed(0)}ms`;
-    message('RGB와 좌표를 저장했습니다. 라벨링 화면에서 엄지·약지 구간을 표시하세요.');
-  }catch(error){rgbUnsaved=active;$('rgbState').textContent=`저장 실패 · 수집 버튼을 누르면 다시 저장합니다: ${error.message}`;}
-  finally{rgbEncoder?.close();busy=false;lockCapture(false);}
+    const skipped=active.rows.slice(1).reduce((n,row)=>n+row.presentation_gap,0);
+    status(`${r.missing_images?'부분 저장':'저장 완료'} ${r.trial_id} · 영상 콜백 공백 ${active.meta.frame_clock==='video_callback'?skipped:'측정 불가'} · 재전송 ${active.retries}회 · ${r.frames}프레임 · 이미지 누락 ${r.missing_images} · 좌표 누락 ${r.missing_landmarks} · ${(1000*gaps.length/(active.rows.at(-1).t_ms-active.rows[0].t_ms||1)).toFixed(0)}FPS · 최대 간격 ${Math.max(0,...gaps).toFixed(0)}ms`);
+    if(paired){
+      const rule=active.meta.rule_result;
+      message(`${r.missing_images?"이미지 누락 · 부분 저장":"동시 저장 완료"} · Python 전송 제외 ${rule.dropped_transport_frames}프레임 · 처리 오류 ${rule.processing_errors.length}건`);
+    }else message(r.missing_images?'일부 이미지가 누락됐습니다. 저장 상태를 확인하세요.':'RGB와 좌표를 저장했습니다. 라벨링 화면에서 엄지·약지 구간을 표시하세요.');
+  }catch(error){rgbUnsaved=active;$('pairedRetry').hidden=!paired;status(`저장 실패 · 페이지를 닫지 말고 저장을 재시도하세요. ${error.message}`);}
+  finally{rgbSaving=false;rgbEncoder?.close();busy=false;lockCapture(false);}
 }
-async function startTrial(){
+async function startTrial(withRgb=false){
+  if(!validSettings())return;
+  if(withRgb&&rgbUnsaved)return message('수집 탭에서 이전 RGB 저장을 먼저 재시도하세요.');
+  if(withRgb&&!models[$('finger').value])return message('동시 기록 전에 선택 손가락을 보정하세요.');
+  if(withRgb&&(!globalThis.VideoFrame||!globalThis.Worker||!video.videoWidth))
+    return message('영상 수신 및 VideoFrame을 지원하는 브라우저인지 확인하세요.');
   if(!stream||!tracker)return message('먼저 카메라를 연결하세요.');
-  if(!Object.keys(models).length&&!skinObserver.enabled)return message('Python에서 최소 한 손가락을 보정하거나 손등 관찰을 켜세요.');
-  if(busy||trial)return;
-  busy=true;lockCapture(true);const token=calibrationEpoch;
-  try{if(!await restartDetector()||token!==calibrationEpoch)return;skinObserver.reset();trial={person_id:$('person').value,session_id:$('session').value,scenario:$('scenario').value,selected_finger:$('finger').value,hand_side:$('handSide').value,
-    started_ms:performance.now(),duration_ms:null,recording_protocol:{...RECORDING_PROTOCOL},practice_window_ms:{start:RECORDING_PROTOCOL.prepare_ms,end:RECORDING_PROTOCOL.prepare_ms+RECORDING_PROTOCOL.play_ms},capture_skin:$('skin').checked,live_skin:skinObserver.enabled,skin_observations:[],calibration:structuredClone(models),algorithm:'python_tip_angles_v1',engine_revision:pythonClient.engineRevision,detector_mode:$('tapMode').value,frames:[],predictions:[],processing_errors:[],truth:null};
+  if(!models[$('finger').value]&&!skinObserver.enabled)return message('선택한 손가락을 보정하거나 손등 관찰을 켜세요.');
+  if(connecting||busy||trial||capture||rgb)return;
+  busy=true;lockCapture(true);$('cancelCalibration').disabled=true;const token=calibrationEpoch;
+  try{if(!await restartDetector()||token!==calibrationEpoch)return;skinObserver.reset();
+    const trialId=withRgb?(await rgbAPI('',{})).trial_id:undefined;
+    if(token!==calibrationEpoch||!stream)return;
+    const settings=readTrialSettings(withRgb?'paired':'tap_only');
+    const start=performance.now();
+    if(withRgb){
+      rgb=makeRgb(trialId,start,settings);
+      $('pairedState').textContent='동시 기록 중 · RGB와 좌표를 수집합니다.';
+      $('pairedStop').hidden=false;
+    }else $('pairedState').textContent='';
+    trial={test_settings:settings,trial_id:trialId,setup_id:$('setup').value,person_id:$('person').value,session_id:$('session').value,scenario:$('scenario').value,selected_finger:$('finger').value,hand_side:$('handSide').value,
+    started_ms:start,duration_ms:null,recording_protocol:{...RECORDING_PROTOCOL},practice_window_ms:{start:RECORDING_PROTOCOL.prepare_ms,end:RECORDING_PROTOCOL.prepare_ms+RECORDING_PROTOCOL.play_ms},capture_skin:$('skin').checked,live_skin:skinObserver.enabled,skin_observations:[],calibration:structuredClone(models),algorithm:'python_tip_angles_v1',engine_revision:pythonClient.engineRevision,detector_mode:$('tapMode').value,frames:[],predictions:[],processing_errors:[],truth:null};
   }catch(error){message(`Python 기록 준비 실패: ${error.message}`);}
-  finally{if(token===calibrationEpoch){busy=false;lockCapture(false);$('record').disabled=!!trial;$('recordQuick').disabled=!!trial;}}
+  finally{if(token===calibrationEpoch){busy=false;lockCapture(!!trial);$('cancelCalibration').disabled=true;}}
 }
 async function stopTrial(){
   if(!trial||trial.stopping)return;const active=trial;active.stopping=true;active.duration_ms=performance.now()-active.started_ms;
+  const paired=active.trial_id?rgb:null;
+  if(paired){rgb=null;$('pairedStop').hidden=true;}
   try{await pythonClient.drain();}catch(error){active.processing_errors.push({error:error.message});}
-  if(trial!==active)return;active.dropped_transport_frames=pythonClient.dropped;trials.push(active);trial=null;$('record').disabled=false;$('recordQuick').disabled=false;$('trials').textContent=`저장한 시행: ${trials.length}`;message('연주 기록을 완료했습니다. 준비·연주·마무리 좌표를 모두 보존했습니다. JSON을 저장하세요.');
+  if(trial!==active)return;active.dropped_transport_frames=pythonClient.dropped;
+  const {start,end}=active.practice_window_ms;
+  active.selected_result={candidate_count:selectedCount(active),complete:active.duration_ms>=end,
+    window_frames:active.frames.filter(f=>f.t_ms>=start&&f.t_ms<end).length};
+  trials.push(active);
+  if(document.dispatchEvent)document.dispatchEvent(new CustomEvent('tap-complete',{detail:active}));
+  trial=null;lockCapture(false);$('trials').textContent=`저장한 시행: ${trials.length}`;
+  message('연주 기록을 완료했습니다. 고정 기록 JSON을 내려받을 수 있습니다.');
+  if(paired){
+    // Store predictions separately from independent training labels.
+    const {frames,calibration,skin_observations,...rule}=active;
+    paired.meta.rule_result={...rule,contact_verified:false};
+    await saveRgb(paired);
+  }
 }
 async function exportData(){
-  if(trial){await stopTrial();while(trial)await new Promise(r=>setTimeout(r,20));}if(!trials.length)return message('저장할 시행이 없습니다.');
+  if(trial)return message('기록 완료 후 JSON을 저장하세요.');if(!trials.length)return message('저장할 시행이 없습니다.');
   const payload={schema_version:2,kind:'pthoven_python_tap_capture',evidence_type:'real_landmark_capture',created_at:new Date().toISOString(),engine:'python',algorithm:'python_tip_angles_v1',contact_verified:false,trials};
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='pthoven-python-tap-capture.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -369,7 +499,7 @@ $('exportRecent').onclick=async()=>{
   catch(error){message(error.message);}
 };
 $('connect').onclick=()=>connect();$('disconnect').onclick=()=>{stopCamera();message('카메라 연결을 종료했습니다.');};
-$('camera').onchange=()=>connect();$('refreshCameras').onclick=refreshCameraList;$('useIPhone').onclick=connectIPhone;$('retryTracker').onclick=()=>loadTracker();
+$('camera').onchange=()=>connect();$('refreshCameras').onclick=()=>{if(!scan)scanText('');return updateInventory();};$('useIPhone').onclick=connectIPhone;$('retryTracker').onclick=()=>loadTracker();
 $('mirror').onchange=applyOrientation;$('flip').onchange=applyOrientation;
 $('mirrorToggle').onclick=()=>{$('mirror').checked=!$('mirror').checked;applyOrientation();};
 $('flipToggle').onclick=()=>{$('flip').checked=!$('flip').checked;applyOrientation();};
@@ -398,13 +528,39 @@ $('importCalibration').onchange=async event=>{
   }catch(error){message(`진단 재분석 보류: ${error.message}`);}
 };
 $('rgbRecord').onclick=startRgb;$('rgbStop').onclick=stopRgb;
-$('recordQuick').onclick=startTrial;$('exportTrial').onclick=exportData;
-$('handSide').onchange=reset;$('record').onclick=startTrial;$('stop').onclick=stopTrial;$('export').onclick=exportData;
+$('paired').onclick=()=>startTrial(true);
+$('pairedStop').onclick=stopTrial;
+$('pairedRetry').onclick=()=>{if(rgbUnsaved&&!busy&&!trial)void saveRgb(rgbUnsaved);};
+$('recordQuick').onclick=()=>startTrial();$('exportTrial').onclick=exportData;
+$('handSide').onchange=reset;$('record').onclick=()=>startTrial();$('stop').onclick=stopTrial;$('export').onclick=exportData;
 $('liveSkin').onchange=()=>{if(trial)stopTrial();skinObserver.enable($('liveSkin').checked);skinHistory=[];drawSkinTrend();$('skinPreview').hidden=true;$('skinSignals').textContent=skinObserver.enabled?'선택한 손의 손등을 카메라에 보여주세요.':'관찰 꺼짐';};
 window.addEventListener('beforeunload',stopCamera);
-navigator.mediaDevices?.addEventListener?.('devicechange',()=>void refreshCameraList());
-applyOrientation();void refreshCameraList();
+navigator.mediaDevices?.addEventListener?.('devicechange',scheduleInventory);
+document.addEventListener?.('visibilitychange',scheduleInventory);
+window.addEventListener('focus',scheduleInventory);
+window.addEventListener('pageshow',scheduleInventory);
+applyOrientation();void updateInventory();
 drawSkinTrend();
 if(new URLSearchParams(location.search).get('mode')==='skin'){$('liveSkin').checked=true;$('liveSkin').onchange();$('skinCard').scrollIntoView({block:'start'});}
 
 void tapAPI('status').then(d=>{$('pythonState').textContent=`Python 엔진 준비 · ${d.engine_revision??d.algorithm}`;}).catch(e=>{$('pythonState').textContent=`Python 엔진 연결 필요: ${e.message}`;});
+
+// A game borrows the live Python detector. It never records an RGB training trial.
+export const playInput={
+  status(){
+    if(!stream)return '먼저 카메라를 연결하세요.';
+    if(!tracker)return '손 추적이 준비될 때까지 기다려 주세요.';
+    if(!Object.keys(models).length)return '손 보정에서 기준 자세와 들림을 저장하세요.';
+    if(!pythonClient.session)return 'Python 판정 연결을 확인하세요.';
+    if(performance.now()-lastHand>650)return '선택한 손을 카메라에 보여 주세요.';
+    return '';
+  },
+  acquire(camera){
+    if(gameLocked||busy||trial||capture||rgb||connecting||cameraLocked)return '진행 중인 기록이나 연결이 끝난 후 시작하세요.';
+    const error=camera&&this.status();
+    if(error)return error;
+    gameLocked=true;lockCapture(true);$('cancelCalibration').disabled=true;return '';
+  },
+  release(){if(gameLocked){gameLocked=false;lockCapture(false);}},
+  calibrated(){return Object.keys(models).map(k=>names[k]).join(' · ');}
+};
