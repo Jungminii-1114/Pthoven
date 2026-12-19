@@ -232,10 +232,12 @@ python analysis/examples/run_b07_example.py
 
 실행 시 단계별 진단과 저장 여부가 콘솔에 표시된다. 실행 오류 또는 보고서 데이터 누락은 오류 메시지와 종료 코드로 확인할 수 있다.
 
-| 사례 | JSON | Markdown | HTML |
-|---|---|---|---|
-| Clean | [clean_report.json](report_outputs/clean_report.json) | [clean_report.md](report_outputs/clean_report.md) | [clean_report.html](report_outputs/clean_report.html) |
-| Mixed | [mixed_report.json](report_outputs/mixed_report.json) | [mixed_report.md](report_outputs/mixed_report.md) | [mixed_report.html](report_outputs/mixed_report.html) |
+| 사례 | JSON | Markdown | HTML | PDF 미리보기 |
+|---|---|---|---|---|
+| Clean | [JSON](report_outputs/clean_report.json) | [Markdown](report_outputs/clean_report.md) | [HTML](report_outputs/clean_report.html) | [PDF](report_outputs/clean_report.pdf) |
+| Mixed | [JSON](report_outputs/mixed_report.json) | [Markdown](report_outputs/mixed_report.md) | [HTML](report_outputs/mixed_report.html) | [PDF](report_outputs/mixed_report.pdf) |
+
+PDF는 HTML 보고서의 화면 구성을 확인하기 위한 미리보기 자료다. GitHub에서 바로 열람할 수 있으며, 접기 및 펼치기 기능을 포함한 전체 화면은 HTML 파일을 내려받아 브라우저에서 확인할 수 있다.
 
 출력은 모두 `analysis/examples/report_outputs/`에 생성된다. JSON에는 반환된 `VerifiedReport`의 전체 계약이 보존된다. GitHub에서는 Markdown 링크를 열어 보고서 본문을 읽을 수 있다. HTML은 로컬 파일을 브라우저에서 열면 되며 서버나 외부 라이브러리가 필요 없다. 두 형식 모두 B-07이 반환한 `rendered_sections`를 표시한다.
 
