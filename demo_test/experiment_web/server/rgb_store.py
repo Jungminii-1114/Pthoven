@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-LABEL_FINGERS = ("thumb", "ring")
+LABEL_FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 LABELS = ("tap_attempt", "non_tap", "unknown")
 _ID = re.compile(r"[0-9A-Za-z_-]{1,40}")
 

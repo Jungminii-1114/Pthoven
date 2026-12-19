@@ -85,7 +85,7 @@ class RgbStoreTests(unittest.TestCase):
     def test_invalid_labels_are_rejected(self):
         trial_id = self.trial()
         ok = {"finger": "ring", "label": "non_tap", "first_frame_id": 0, "last_frame_id": 2}
-        for change in ({"finger": "index"}, {"label": "contact"}, {"last_frame_id": 4}, {"first_frame_id": True},
+        for change in ({"finger": "palm"}, {"label": "contact"}, {"last_frame_id": 4}, {"first_frame_id": True},
                        {"first_frame_id": 3}, {"label": "tap_attempt", "last_frame_id": 1}):
             with self.subTest(change=change):
                 self.label(trial_id, [{**ok, **change}], expect=400)

@@ -54,6 +54,7 @@ python -m pthoven_tap.tapnet rule "$RGB" --reviewer r01 --validation s02 --test 
 - `overall`은 보정이 없는 손가락의 타건도 놓친 것으로 셉니다. `calibrated_only`와 `calibrated_trials`로 보정 실패와 검출 실패를 구분합니다.
 - 후보 시각은 손끝 복귀 프레임입니다. 확정까지의 시간은 `decision_latency_median_ms`로 따로 봅니다.
 - `coverage`는 규칙 엔진의 유효 관측 비율이며 TapNet 시간창의 판정 가능 비율과 정의가 다릅니다.
+- 라벨, `audit`, `rule`은 다섯 손가락(엄지·검지·중지·약지·소지)을 다룹니다. 검지·중지 기록도 라벨링해 규칙 엔진을 채점할 수 있습니다. `train`과 `replay`의 모델 출력은 지금처럼 엄지·약지 두 개입니다. 다른 손가락 라벨은 학습에서 읽지 않습니다.
 
 ## 4. 라벨 없는 재생
 

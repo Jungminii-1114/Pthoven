@@ -6,7 +6,7 @@ button,input,select{font:inherit;color:inherit;background:#263247;border:1px sol
 #view{display:block;width:100%;max-height:62vh;object-fit:contain;background:#090d15;border-radius:10px}#seek{width:100%;padding:0}
 .track{width:100%;height:34px;border-radius:6px;cursor:pointer}.finger[data-active=true]{border-color:#ffd097}ul{margin:6px 0;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap}li button{font-size:12px;padding:5px 8px}#message{color:#ffe1b0;min-height:1.6em}
 </style></head><body><main>
-<h1>엄지·약지 타건 영상 라벨링</h1>
+<h1>손가락별 타건 영상 라벨링</h1>
 <p>RGB 영상에서 <strong>손끝이 내려와 멈추는 순간</strong>을 타건 시도로 표시합니다. 책상 접촉은 확인하지 않습니다. 애매하거나 가려진 구간은 판정 불가로 두고, 표시하지 않은 프레임은 검토하지 않은 것으로 남습니다.</p>
 <div class="card row"><label>검토자 ID <input id="reviewer" value="r01" maxlength="40" size="8"></label><label>시행 <select id="trial"></select></label><button id="load">불러오기</button><button id="refresh">목록 새로고침</button><button id="save" class="primary" disabled>라벨 저장</button><a href="/tap-lab.html">← Tap Lab</a></div>
 <p id="message" role="status"></p>
@@ -14,6 +14,6 @@ button,input,select{font:inherit;color:inherit;background:#263247;border:1px sol
 <p id="info" role="status">시행을 불러오세요.</p>
 <input id="seek" type="range" min="0" max="0" value="0" aria-label="프레임 이동">
 <div class="row"><button id="prev">← 이전</button><button id="play">재생</button><button id="next">다음 →</button><label>속도 <select id="speed"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select></label><label><input id="overlay" type="checkbox"> 손 좌표 겹쳐 보기 (확인용)</label></div>
-<small>단축키: ←/→ 1프레임 · Shift+←/→ 10프레임 · 스페이스 재생 · 1 엄지 · 2 약지 · S 구간 시작 · T 타건 시도 · N 비타건 · U 판정 불가. 시작을 정하지 않으면 현재 프레임 하나만 표시합니다.</small>
+<small>단축키: ←/→ 1프레임 · Shift+←/→ 10프레임 · 스페이스 재생 · 1 엄지 · 2 검지 · 3 중지 · 4 약지 · 5 소지 · S 구간 시작 · T 타건 시도 · N 비타건 · U 판정 불가. 시작을 정하지 않으면 현재 프레임 하나만 표시합니다.</small>
 <div id="fingers"></div>
 </main><script type="module" src="/label-lab.mjs"></script></body></html>

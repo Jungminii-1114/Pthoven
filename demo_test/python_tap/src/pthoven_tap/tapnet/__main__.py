@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import FINGERS, VERSION
+from . import FINGERS, LABEL_FINGERS, VERSION
 from .data import read_trial, split, summary
 
 
@@ -50,7 +50,9 @@ def main():
             trials, issues = [], []
             for path in paths:
                 try:
-                    trials.append(read_trial(path, args.reviewer))
+                    # TapNet trains on its own two fingers; audit and rule see all five.
+                    fingers = FINGERS if args.command == "train" else LABEL_FINGERS
+                    trials.append(read_trial(path, args.reviewer, fingers))
                 except (ValueError, TypeError, KeyError, OSError) as exc:
                     issues.append(f"{path}: {exc}")
             if args.command == "audit":

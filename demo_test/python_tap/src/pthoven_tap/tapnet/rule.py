@@ -4,7 +4,7 @@ from dataclasses import replace
 import numpy as np
 
 from .. import ENGINE_REVISION, PoseTapDetector
-from . import FINGERS
+from . import LABEL_FINGERS
 from .data import summary
 from .scoring import metrics, score
 
@@ -12,12 +12,12 @@ from .scoring import metrics, score
 def replay_rule(trial, raw, mode):
     """Replay one trial from a fresh detector. An uncalibrated finger stays silent."""
     saved = raw.get("calibration") or {}
-    detector = PoseTapDetector({f: saved[f] for f in FINGERS if f in saved}, mode=mode)
+    detector = PoseTapDetector({f: saved[f] for f in trial.fingers if f in saved}, mode=mode)
     usable = np.zeros_like(trial.seq.usable)
     found = []
     for i, row in enumerate(raw["frames"]):
         result = detector.update(row["t_ms"], row.get("world_landmarks"), row.get("landmarks"))
-        for f, name in enumerate(FINGERS):
+        for f, name in enumerate(trial.fingers):
             usable[i, f] = bool(result["signals"].get(name, {}).get("valid"))
         found.extend(result["events"])
     frame_at = {t: i for i, t in enumerate(trial.seq.times)}
@@ -31,7 +31,7 @@ def score_rule(rows):
     """rows: (trial, candidates, calibrated fingers). Calibration failures count as misses in overall."""
     result = score([(t, c) for t, c, _ in rows])
     result["calibrated_only"], result["calibrated_trials"], result["decision_latency_median_ms"] = {}, {}, {}
-    for name in FINGERS:
+    for name in (rows[0][0].fingers if rows else LABEL_FINGERS):
         own = [(t, c) for t, c, models in rows if name in models]
         delays = [e["decision_latency_ms"] for _, c in own for e in c if e["finger"] == name]
         result["calibrated_trials"][name] = {"calibrated": len(own), "total": len(rows)}

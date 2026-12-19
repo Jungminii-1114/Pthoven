@@ -387,3 +387,17 @@
 `test_rest_below_reference_is_not_rejected`를 추가했다. `|점수|` 조건을 다시 넣으면 실패하는 것을 확인했다. 저속 처리와 엄지 회전 검사는 `vision/tests/test_rule_p0.py`에 있다.
 
 실제 카메라, 125ms 간격 반복 타건, 시작 직후 첫 음, 길이 적응 오염은 이 변경으로 확인하거나 해결하지 않았다.
+
+## 13. 라벨과 규칙 채점을 다섯 손가락으로 확장 (2026-12-19)
+
+라벨 도구와 `tapnet audit`·`tapnet rule`이 다섯 손가락을 다룬다. 엔진 판정은 바꾸지 않아 `ENGINE_REVISION`은 그대로다.
+
+- **왜**: 저장된 RGB 동시 기록 16시행은 모두 검지·중지다. 라벨 도구가 엄지·약지만 받아서 이 기록에 정답을 달 수 없었다. 그래서 규칙 엔진의 검지·중지 성능을 숫자로 잴 수 없었다.
+- **무엇을**:
+  - `experiment_web/web/label-intervals.mjs`의 `LABEL_FINGERS`와 `server/rgb_store.py`의 `LABEL_FINGERS`를 다섯 손가락으로 넓혔다. Label Lab 단축키는 1~5다.
+  - `tapnet/__init__.py`에 `LABEL_FINGERS`를 추가했다. `FINGERS`(엄지·약지)는 TapNet 모델 출력으로 남겼다.
+  - `read_trial()`에 `fingers` 인자를 추가했다. `audit`·`rule`은 다섯 손가락, `train`은 엄지·약지로 읽는다. 다른 손가락의 라벨은 건너뛴다. 목록에 없는 손가락 이름은 거부한다.
+  - `features.encode()`가 같은 손가락 목록으로 관측 가능 여부를 계산한다. 특징 99채널은 그대로다.
+- **기각한 대안**: TapNet 모델 출력을 다섯 개로 넓히는 것. 모델 구조와 저장 형식이 바뀌고, 검지·중지는 규칙 엔진을 기준선으로 쓰기로 한 설계와 맞지 않는다.
+- **검증**: Python Tap 94개, TapNet(torch 포함) 14개, Tap Lab Python 26개, Tap Lab JS 97개 통과. 새 테스트 `test_index_labels_are_scored_but_not_used_for_training`은 검지 라벨만 있는 합성 시행에서 검지 2회를 오검출 없이 채점하고, 라벨이 없는 엄지는 비타건으로 세지 않으며, 학습용으로 읽으면 검지 라벨이 빠지는 것을 확인한다. 실측 라벨로는 아직 실행하지 않았다.
+

@@ -72,7 +72,8 @@ class Sequence:
         return np.ascontiguousarray(batch.transpose(0, 2, 1), dtype=np.float32)
 
 
-def encode(trial):
+def encode(trial, fingers=None):
+    targets = TARGETS if fingers is None else [list(FINGERS).index(f) for f in fingers]
     rows = trial["frames"]
     size = np.array([trial["frame_width"], trial["frame_height"]], dtype=float)
     times = np.array([r["t_ms"] for r in rows], dtype=float)
@@ -125,7 +126,7 @@ def encode(trial):
     grid = np.searchsorted(times, bins, side="right") - 1
     grid[(grid < 0) | (segments[grid] != segments[:, None])] = -1
     last = grid[:, -10:]  # 0..150 ms inclusive
-    target_ok = flags[:, TARGETS, 0]
+    target_ok = flags[:, targets, 0]
     present = np.pad(target_ok, ((0, 1), (0, 0)))[last]
     distinct = np.diff(last, axis=1, prepend=-1) > 0
     usable = target_ok & (present.sum(axis=1) >= 8) & ((present & distinct[..., None]).sum(axis=1) >= 3)

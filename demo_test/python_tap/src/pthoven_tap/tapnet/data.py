@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import FINGERS
+from . import FINGERS, LABEL_FINGERS
 from .features import STEP_MS, Sequence, encode
 
 UNREVIEWED, UNKNOWN, NEGATIVE, POSITIVE = -2, -1, 0, 1
@@ -20,9 +20,10 @@ class Trial:
     labels: np.ndarray
     taps: list
     mask: np.ndarray
+    fingers: tuple = FINGERS
 
 
-def read_trial(path: Path, reviewer: str | None = None):
+def read_trial(path: Path, reviewer: str | None = None, fingers: tuple = FINGERS):
     raw = path.read_bytes()
     trial = json.loads(raw)
     if (trial.get("kind") != "pthoven_rgb_trial" or trial.get("schema_version") != 1
@@ -32,7 +33,7 @@ def read_trial(path: Path, reviewer: str | None = None):
     if not all(isinstance(v, str) and v.strip() == v and v for v in meta.values()):
         raise ValueError(f"{path}: missing or padded ID")
     meta["sha256"] = sha256(raw).hexdigest()
-    seq = encode(trial)
+    seq = encode(trial, fingers)
     frames = trial["frames"]
     # Changing session metadata or the clock origin must not turn one replay
     # into independent evidence. Hash only the observation stream, not labels.
@@ -42,8 +43,8 @@ def read_trial(path: Path, reviewer: str | None = None):
         stream, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
     saved = np.array([r["image_saved"] is True for r in frames])
     meta["missing_images"] = int((~saved).sum())
-    labels = np.full((len(frames), 2), UNREVIEWED, np.int8)
-    taps = [[], []]
+    labels = np.full((len(frames), len(fingers)), UNREVIEWED, np.int8)
+    taps = [[] for _ in fingers]
     guard = np.zeros_like(labels, bool)
     if reviewer is not None:
         if not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", reviewer):
@@ -59,7 +60,11 @@ def read_trial(path: Path, reviewer: str | None = None):
             raise ValueError(f"{target}: label contract mismatch")
         meta.update(reviewer=reviewer, revision=record["revision"], label_sha256=sha256(payload).hexdigest())
         for item in record["intervals"]:
-            f = FINGERS.index(item["finger"])
+            if item["finger"] not in LABEL_FINGERS:
+                raise ValueError("unknown label finger")
+            if item["finger"] not in fingers:
+                continue  # labelled for another finger set, e.g. index for rule scoring
+            f = fingers.index(item["finger"])
             a, b = item["first_frame_id"], item["last_frame_id"]
             if type(a) is not int or type(b) is not int or not 0 <= a <= b < len(frames):
                 raise ValueError("invalid label frame range")
@@ -77,7 +82,7 @@ def read_trial(path: Path, reviewer: str | None = None):
                 guard[:, f] |= (seq.times >= start - STEP_MS) & (seq.times <= end + STEP_MS)
     labels[(~saved)[:, None] & (labels >= 0)] = UNKNOWN
     mask = seq.usable & ((labels == POSITIVE) | ((labels == NEGATIVE) & ~guard))
-    return Trial(meta, seq, labels, [sorted(events) for events in taps], mask)
+    return Trial(meta, seq, labels, [sorted(events) for events in taps], mask, tuple(fingers))
 
 
 def split(trials, by, validation, test=()):
@@ -109,4 +114,4 @@ def summary(t):
                "negative": int((t.mask[:, f] & (t.labels[:, f] == NEGATIVE)).sum()),
                "unknown": int((t.labels[:, f] == UNKNOWN).sum()),
                "unreviewed": int((t.labels[:, f] == UNREVIEWED).sum())}
-        for f, name in enumerate(FINGERS)}}
+        for f, name in enumerate(t.fingers)}}

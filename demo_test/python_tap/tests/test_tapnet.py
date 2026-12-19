@@ -170,9 +170,9 @@ class InputTests(unittest.TestCase):
 class RuleTests(unittest.TestCase):
     """Rule engine scored through the same labels, split and metrics as TapNet."""
 
-    def taps(self, session, calibrated, offset=0.):
+    def taps(self, session, calibrated, offset=0., stops=None):
         """Thumb and ring lift 2x each; label the frame where the fingertip is back down."""
-        stops, n = {"thumb": (60, 120), "ring": (90, 150)}, 190
+        stops, n = stops or {"thumb": (60, 120), "ring": (90, 150)}, 190
         payload = trial(session, n)
         for i, row in enumerate(payload["frames"]):
             lift = {f: max(0., 1 - abs(i - stop + 10) / 10) for f, ends in stops.items()
@@ -228,6 +228,21 @@ class RuleTests(unittest.TestCase):
         self.assertIsNone(test["calibrated_only"]["ring"])
         self.assertEqual(test["calibrated_trials"]["ring"], {"calibrated": 0, "total": 1})
         self.assertEqual(test["calibrated_only"]["thumb"], test["overall"]["thumb"])
+
+    def test_index_labels_are_scored_but_not_used_for_training(self):
+        # Existing captures are index/middle. Rule scoring must read those labels too.
+        index = {"index": (60, 120)}
+        self.taps("a", ("index",), stops=index)
+        self.taps("b", ("index",), .1, stops=index)
+        report = self.run_rule("--out", self.root.parent / "rule")
+        found = report["validation"]["overall"]["index"]
+        self.assertEqual((found["tp"], found["fp"], found["fn"]), (2, 0, 0), found)
+        # Unlabelled fingers stay unreviewed, not negative.
+        self.assertEqual(report["validation"]["overall"]["thumb"]["reviewed_frames"], 0)
+        path = next(self.root.glob("*/trial.json"))
+        model_view = read_trial(path, "r01")
+        self.assertEqual(model_view.fingers, ("thumb", "ring"))
+        self.assertFalse(model_view.mask.any())
 
 
 @unittest.skipUnless(importlib.util.find_spec("torch"), "optional PyTorch training environment")

@@ -1,4 +1,4 @@
-export const LABEL_FINGERS=Object.freeze({thumb:'엄지',ring:'약지'});
+export const LABEL_FINGERS=Object.freeze({thumb:'엄지',index:'검지',middle:'중지',ring:'약지',pinky:'소지'});
 export const LABELS=Object.freeze({tap_attempt:'타건 시도',non_tap:'비타건',unknown:'판정 불가'});
 // Fingers are independent: only intervals of the same finger may not overlap.
 export function addInterval(intervals,{finger,label,from,to}){

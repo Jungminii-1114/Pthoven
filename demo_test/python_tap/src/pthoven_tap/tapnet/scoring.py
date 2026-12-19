@@ -68,7 +68,8 @@ def match(times, intervals):
 def metrics(pairs):
     """Evaluate within each trial. Do not turn unreviewed time into negatives."""
     result = {}
-    for f, name in enumerate(FINGERS):
+    fingers = pairs[0][0].fingers if pairs else FINGERS
+    for f, name in enumerate(fingers):
         tp = fp = fn = ignored = duplicate = reviewed = usable = negative_fp = 0
         negative_ms = 0.
         errors = []

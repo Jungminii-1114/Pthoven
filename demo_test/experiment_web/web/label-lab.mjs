@@ -128,7 +128,7 @@ document.addEventListener('keydown',e=>{
   const key=e.key.toLowerCase();
   if(key==='arrowleft'||key==='arrowright'){e.preventDefault();step((key==='arrowleft'?-1:1)*(e.shiftKey?10:1));}
   else if(key===' '&&type!=='BUTTON'&&e.target.type!=='checkbox'){e.preventDefault();$('play').click();}
-  else if(key==='1')activate('thumb');else if(key==='2')activate('ring');
+  else if(/^[1-5]$/.test(key))activate(Object.keys(LABEL_FINGERS)[key-1]);
   else if(key==='s')mark();else if(KEYS[key])assign(KEYS[key]);
 });
 renderLabels();void refresh();
