@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>연습 분석 보고서 · Mixed</title>
+
+  <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #f3f6f8;
+        color: #20313c;
+        font: 15px/1.7 system-ui,
+              "Malgun Gothic", sans-serif;
+    }
+
+    main {
+        max-width: 960px;
+        margin: auto;
+        padding: 38px 24px;
+    }
+
+    header {
+        border-radius: 18px;
+        padding: 30px;
+        background: #173f39;
+        color: white;
+    }
+
+    .brand {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .header-caption {
+        color: #c5dcd6;
+        font-size: 13px;
+    }
+
+    h1 {
+        margin: 16px 0 8px;
+        font-size: clamp(23px, 4vw, 32px);
+        line-height: 1.35;
+    }
+
+    h2 {
+        margin: 0 0 18px;
+        font-size: 19px;
+        color: #233e37;
+    }
+
+    h3 {
+        font-size: 15px;
+        margin-top: 24px;
+    }
+
+    section, .panel {
+        margin-top: 20px;
+        background: white;
+        border: 1px solid #e0e6eb;
+        border-radius: 15px;
+        padding: 24px;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .verified {
+        background: #d6f5e8;
+        color: #146c50;
+    }
+
+    .partial {
+        background: #fff0cf;
+        color: #946314;
+    }
+
+    .withheld {
+        background: #ffe0dd;
+        color: #9f3934;
+    }
+
+    .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .metric-card {
+        padding: 20px;
+        border: 1px solid #e1e9e8;
+        border-radius: 12px;
+        background: #f6faf9;
+    }
+
+    .metric-label {
+        color: #526d67;
+        font-size: 14px;
+    }
+
+    .metric-value {
+        margin: 10px 0;
+        color: #175d50;
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 750;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .metric-caption {
+        font-size: 12px;
+        color: #73847f;
+    }
+
+    .chart-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 44px;
+        padding: 12px 0 28px;
+    }
+
+    .donut {
+        display: grid;
+        place-items: center;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .donut-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        width: 140px;
+        height: 140px;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .donut-center strong {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .donut-center span {
+        font-size: 13px;
+        color: #78858c;
+    }
+
+    .legend {
+        min-width: 200px;
+        flex: 1;
+        max-width: 330px;
+    }
+
+    .legend-row {
+        display: grid;
+        grid-template-columns: 14px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        margin: 12px 0;
+    }
+
+    .legend-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+    }
+
+    .bar-list {
+        border-top: 1px solid #e8edef;
+        padding-top: 18px;
+    }
+
+    .bar-row {
+        display: grid;
+        grid-template-columns: 100px 1fr 44px;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0;
+    }
+
+    .bar-track {
+        height: 13px;
+        border-radius: 7px;
+        background: #edf1f4;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 100%;
+        border-radius: 7px;
+    }
+
+    .small {
+        color: #77848c;
+        font-size: 12px;
+        margin-bottom: 0;
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 21px;
+    }
+
+    li + li {
+        margin-top: 8px;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 650;
+        color: #31554b;
+    }
+
+    details[open] summary {
+        margin-bottom: 18px;
+    }
+
+    code {
+        overflow-wrap: anywhere;
+        font-size: 12px;
+    }
+
+    footer {
+        color: #78858c;
+        text-align: center;
+        font-size: 12px;
+        padding: 30px 0 12px;
+    }
+
+    @media (max-width: 600px) {
+
+        main {
+            padding: 18px 12px;
+        }
+
+        header, section, .panel {
+            padding: 18px;
+        }
+
+        .metric-card {
+            padding: 14px;
+        }
+
+        .bar-row {
+            grid-template-columns: 80px 1fr 36px;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .chart-layout {
+            gap: 18px;
+        }
+    }
+
+    @media print {
+
+        body {
+            background: white;
+        }
+
+        main {
+            padding: 0;
+        }
+
+        section, .metric-card {
+            break-inside: avoid;
+        }
+
+        * {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+
+  </style>
+</head>
+
+<body>
+<main>
+
+  <header>
+    <div class="brand">PTHOVEN</div>
+    <div class="header-caption">
+      Practice Analysis Report
+    </div>
+
+    <h1>연습 분석 보고서 · Mixed</h1>
+
+    <div class="header-caption">
+      합성 자료 기반 · 개발용 출력 예제
+    </div>
+
+    <span class="status verified">
+      검증 완료
+    </span>
+  </header>
+
+
+        <section>
+          <h2>주요 연습 지표</h2>
+          <div class="metric-grid">
+
+        <article class="metric-card">
+          <div class="metric-label">음 일치율</div>
+          <div class="metric-value">
+            77.78%
+          </div>
+          <div class="metric-caption">
+            기준 표본 9개 · 제외 1개
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">타이밍 평균 절대 오차</div>
+          <div class="metric-value">
+            49.29 ms
+          </div>
+          <div class="metric-caption">
+            기준 표본 7개 · 제외 3개
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">평가 가능 음표</div>
+          <div class="metric-value">
+            9개
+          </div>
+          <div class="metric-caption">
+            기준 표본 10개 · 제외 1개
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-label">추가 가상 입력</div>
+          <div class="metric-value">
+            1개
+          </div>
+          <div class="metric-caption">
+
+          </div>
+        </article>
+
+          </div>
+        </section>
+
+
+
+        <section>
+          <h2>음표 평가 분포</h2>
+
+          <div class="chart-layout">
+            <div class="donut"
+                 style="background:conic-gradient(#168579 0.000000% 70.000000%, #df7869 70.000000% 80.000000%, #d5a247 80.000000% 90.000000%, #a0a8b3 90.000000% 100.000000%)">
+              <div class="donut-center">
+                <strong>10</strong>
+                <span>기대 음표</span>
+              </div>
+            </div>
+
+            <div class="legend">
+
+            <div class="legend-row">
+              <span class="legend-dot"
+                    style="background:#168579"></span>
+              <span>일치 음표</span>
+              <strong>7개</strong>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-dot"
+                    style="background:#df7869"></span>
+              <span>잘못된 음표</span>
+              <strong>1개</strong>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-dot"
+                    style="background:#d5a247"></span>
+              <span>누락 음표</span>
+              <strong>1개</strong>
+            </div>
+
+            <div class="legend-row">
+              <span class="legend-dot"
+                    style="background:#a0a8b3"></span>
+              <span>관측 불가</span>
+              <strong>1개</strong>
+            </div>
+
+            </div>
+          </div>
+
+          <div class="bar-list">
+
+            <div class="bar-row">
+              <span>일치 음표</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:70.000000%;
+                            background:#168579">
+                </div>
+              </div>
+              <strong>7개</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>잘못된 음표</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:10.000000%;
+                            background:#df7869">
+                </div>
+              </div>
+              <strong>1개</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>누락 음표</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:10.000000%;
+                            background:#d5a247">
+                </div>
+              </div>
+              <strong>1개</strong>
+            </div>
+
+            <div class="bar-row">
+              <span>관측 불가</span>
+              <div class="bar-track">
+                <div class="bar-fill"
+                     style="width:10.000000%;
+                            background:#a0a8b3">
+                </div>
+              </div>
+              <strong>1개</strong>
+            </div>
+
+          </div>
+
+          <p class="small">
+            전체 기대 음표를 기준으로 표시한 분포입니다.
+            음 일치율은 평가 가능한 기대 음표를 기준으로
+            계산합니다. 추가 가상 입력은 별도로 집계합니다.
+          </p>
+        </section>
+
+
+
+            <section>
+              <h2>연습 분석 요약</h2>
+              <ul><li>원본 근거와 일치하는 분석 내용을 정리한 보고서입니다. 합성 자료가 포함되어 있으며 실제 연주 성능을 입증하지 않습니다.</li></ul>
+            </section>
+
+            <details class="panel">
+              <summary>세부 분석 결과</summary>
+              <ul><li>평가 가능 음표 수: 9개.</li><li>평가 제외 음표 수: 1개.</li><li>일치 음표 수: 7개.</li><li>잘못된 음표 수: 1개.</li><li>누락 음표 수: 1개.</li><li>추가 가상 입력 수: 1개.</li><li>관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.</li><li>평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.</li><li>타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.</li><li>유효 타이밍 표본 수: 7개.</li></ul>
+            </details>
+
+            <section>
+              <h2>관측 및 평가의 제한 사항</h2>
+              <ul><li>음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.</li><li>현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.</li><li>카메라 기반 잠정 가상 입력을 분석한 결과입니다.</li><li>관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.</li><li>현재 근거로 보고할 수 있는 비교 수치가 없습니다.</li><li>확인할 수 있는 개입 전후 비교 근거가 없습니다.</li><li>산출 불가 지표는 0으로 대체하지 않았습니다.</li><li>일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.</li><li>원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.</li><li>실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.</li><li>합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.</li><li>현재 근거로 산출할 수 없는 지표가 있습니다.</li></ul>
+            </section>
+
+            <section>
+              <h2>실제 적용된 조치</h2>
+              <ul><li>독립적으로 확인된 실제 조치 근거가 없습니다.</li></ul>
+            </section>
+
+            <section>
+              <h2>개입 전후 비교</h2>
+              <ul><li>검증된 비교 수치가 없습니다.</li></ul>
+            </section>
+
+            <section>
+              <h2>다음 연습 안내</h2>
+              <ul><li>검증된 다음 연습 추천 근거가 없습니다.</li></ul>
+            </section>
+
+
+  <details class="panel">
+    <summary>개발자용 근거 및 검증 정보</summary>
+
+    <p>
+      보고서 ID:
+      <code>b07-example:s-b03-synth-mixed</code>
+    </p>
+
+    <p>
+      세션 ID:
+      <code>s-b03-synth-mixed</code>
+    </p>
+
+    <p>
+      검증 정책:
+      <code>report-policy.v1</code>
+    </p>
+
+    <p>
+      검증된 주장: 22개
+      · 제외된 주장: 0개
+    </p>
+
+    <p>
+      실제 사용자 전달 상태:
+      <code>not_attempted</code>
+    </p>
+
+    <h3>연습 시도</h3>
+    <ul><li><code>a-b03-synth-mixed</code></li></ul>
+
+    <h3>원본 근거 참조</h3>
+    <ul><li><code>synthetic_contract_fixture:a-b03-synth-mixed:snapshot</code></li></ul>
+  </details>
+
+  <details class="panel">
+    <summary>검증된 보고서 원문</summary>
+
+        <h3>연습 분석 요약</h3>
+        <ul><li>원본 근거와 일치하는 분석 내용을 정리한 보고서입니다. 합성 자료가 포함되어 있으며 실제 연주 성능을 입증하지 않습니다.</li></ul>
+
+        <h3>관측된 연습 결과</h3>
+        <ul><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능 음표 수: 9개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 제외 음표 수: 1개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 일치 음표 수: 7개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 잘못된 음표 수: 1개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 누락 음표 수: 1개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 추가 가상 입력 수: 1개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.</li><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 유효 타이밍 표본 수: 7개.</li></ul>
+
+        <h3>관측 및 평가의 제한 사항</h3>
+        <ul><li>[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.</li><li>현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.</li><li>카메라 기반 잠정 가상 입력을 분석한 결과입니다.</li><li>관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.</li><li>현재 근거로 보고할 수 있는 비교 수치가 없습니다.</li><li>확인할 수 있는 개입 전후 비교 근거가 없습니다.</li><li>산출 불가 지표는 0으로 대체하지 않았습니다.</li><li>일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.</li><li>원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.</li><li>실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.</li><li>합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.</li><li>현재 근거로 산출할 수 없는 지표가 있습니다.</li></ul>
+
+        <h3>실제 적용된 조치</h3>
+        <ul><li>독립적으로 확인된 실제 조치 근거가 없습니다.</li></ul>
+
+        <h3>개입 전후 비교</h3>
+        <ul><li>검증된 비교 수치가 없습니다.</li></ul>
+
+        <h3>다음 연습 안내</h3>
+        <ul><li>검증된 다음 연습 추천 근거가 없습니다.</li></ul>
+
+  </details>
+
+  <footer>
+    Pthoven · B-07 연습 분석 보고서<br>
+    합성 자료 기반 개발용 출력 예제
+  </footer>
+
+</main>
+</body>
+</html>

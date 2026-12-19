@@ -216,3 +216,36 @@ JSONL 저장소는 단일 공유 인스턴스 기반으로 사용하며 다중 �
 - [B-07 PRD](../../docs/prd/B-03-B-06-B-07/B-07_PRD.md)
 - [공통 인터페이스](../../docs/prd/B-03-B-06-B-07/INTERFACES.md)
 - [개발 현황](../../docs/prd/B-03-B-06-B-07/STATUS.md)
+
+## 11. B-07 보고서 실행 예제
+
+`run_b07_example.py`는 기존 B-03 Clean·Mixed 합성 스냅샷으로 B-07의 S-18 보고서 초안 생성과 S-19 검증을 실행한다. 두 사례는 별도 세션의 독립 보고서이며 개입 전후 비교에 사용하지 않는다.
+
+`outputs/clean_snapshot.json`과 `outputs/mixed_snapshot.json`을 `PracticeStore`의 `outputs/practice_records.jsonl`에서 조회한 스냅샷과 대조한다. B-07은 같은 저장소에서 스냅샷에 연결된 원본 기록을 읽는다. 실행 상태 조회에는 저장된 세션과 명령 세대에 맞춘 오프라인 합성 상태를 사용한다.
+
+프로젝트 최상위 디렉터리에서 3절의 패키지 설치 후 실행한다.
+
+```powershell
+conda activate pthoven
+python analysis/examples/run_b07_example.py
+```
+
+실행 시 단계별 진단과 저장 여부가 콘솔에 표시된다. 실행 오류 또는 보고서 데이터 누락은 오류 메시지와 종료 코드로 확인할 수 있다.
+
+| 사례 | JSON | Markdown | HTML |
+|---|---|---|---|
+| Clean | [clean_report.json](report_outputs/clean_report.json) | [clean_report.md](report_outputs/clean_report.md) | [clean_report.html](report_outputs/clean_report.html) |
+| Mixed | [mixed_report.json](report_outputs/mixed_report.json) | [mixed_report.md](report_outputs/mixed_report.md) | [mixed_report.html](report_outputs/mixed_report.html) |
+
+출력은 모두 `analysis/examples/report_outputs/`에 생성된다. JSON에는 반환된 `VerifiedReport`의 전체 계약이 보존된다. GitHub에서는 Markdown 링크를 열어 보고서 본문을 읽을 수 있다. HTML은 로컬 파일을 브라우저에서 열면 되며 서버나 외부 라이브러리가 필요 없다. 두 형식 모두 B-07이 반환한 `rendered_sections`를 표시한다.
+
+[report_records.jsonl](report_outputs/report_records.jsonl)은 B-07 전용 `ReportStore`다. 동일한 입력으로 재실행하면 기존 레코드를 재사용한다.
+
+| 사례 | status | outcome | 검증된 주장 | 제외된 주장 | delivery_state |
+|---|---|---|---:|---:|---|
+| Clean | `success` | `verified` | 21 | 0 | `not_attempted` |
+| Mixed | `success` | `verified` | 22 | 0 | `not_attempted` |
+
+두 사례의 초안 결과는 `draft_ready`였으며, 재실행 시 모두 `IDENTICAL_REPORT_EXISTS`를 반환했다. Mixed 보고서는 관측 불가 음표와 연주 누락을 구분하며, 두 보고서는 음 길이 오차를 산출 불가로 표시한다. 음 일치율은 평가 가능 음표 범위의 합성 관측 지표다.
+
+검증 범위는 저장된 합성 근거의 조회, B-07의 주장 검증, 별도 저장 및 파일 출력이다. 물리적 접촉은 확인되지 않았으며 실제 사용자 전달은 시도하지 않았다. 코칭 추천, 명령 적용, 개입 효과를 확인하려면 실제 B-04/B-05 실행 기록 연동이 필요하다. HTML은 오프라인 개발용 출력 예제다.
