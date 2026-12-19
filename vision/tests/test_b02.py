@@ -57,7 +57,8 @@ class B02SessionTests(unittest.TestCase):
             cap = self.engine.start_capture(self.sid, CaptureRequest(command_epoch=self.s.epoch, phase='lift', finger=f))['data']['capture_id']
             for _ in range(12): self.send(1, capture=cap, finger=f)
             self.assertEqual(self.engine.finish_capture(self.sid, cap, self.s.epoch)['outcome'], 'calibrated')
-        for _ in range(4): self.send()
+        # 검출기 정지 확인(5관측·160ms) 뒤 준비 유지(80ms·3관측)까지 기다린다.
+        for _ in range(10): self.send()
         self.assertEqual(self.engine.ready(self.sid, self.s.epoch)['outcome'], 'ready_for_observation')
 
     def start(self):
@@ -95,6 +96,20 @@ class B02SessionTests(unittest.TestCase):
             row = self.s.run.buffer.at(p['t_ms'])
             self.assertEqual(row['frame_id'], p['candidate_frame_id'])
         self.assertEqual(len({p['event_id'] for p in proposals}), 5)
+
+    def test_ready_accepts_a_stable_rest_away_from_the_calibration_rest(self):
+        # 2026-12-19 실측: 손가락이 보정 때와 조금 다른 자리에 멈추면 고정 ±0.2 판정이 계속 막았다.
+        # 준비 확인은 B-02 검출기처럼 지금 멈춘 자리를 기준으로 본다.
+        self.calibrate()
+        q = None
+        for _ in range(12):   # 실측처럼 들림 반대쪽으로 조금 더 나간 자리(손끝 점수 약 -0.23)
+            q = self.send(-.3)['data']['quality']
+        self.assertLess(q['per_finger']['index']['tip']['score'], -.2)   # 예전 고정 ±0.2 기준이면 막히는 자리
+        self.assertEqual(self.engine.ready(self.sid, self.s.epoch)['outcome'], 'ready_for_observation')
+        self.assertEqual(self.s.readiness()['rest_states'], {'index': 'ready'})
+        # 그 자리에서 다시 들면 준비가 풀린다.
+        self.send(1.)
+        self.assertEqual(self.s.rest_states, {'index': 'active'})
 
     def test_static_and_jittered_rest_never_emit(self):
         self.calibrate(); self.start()

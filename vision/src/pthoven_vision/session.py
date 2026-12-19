@@ -20,7 +20,8 @@ from .policy import Policy
 from .pose import PoseError, fit_template, assess_pose, validate_rest
 from .geometry import build_geometry
 from .quality import QualityTimeline
-from .b02 import InputRun
+from .b02 import InputRun, DETECTOR_MODE
+from pthoven_tap import PoseTapDetector
 from . import scoring
 
 
@@ -87,6 +88,8 @@ class Session:
         self.ready_since = None
         self.ready_count = 0
         self.resume_ready = False  # Only an explicitly confirmed session may auto-recover.
+        # 입력 준비의 정지 판정은 B-02 검출기와 같은 상대 기준 기계로 한다(2026-12-19).
+        self.rest_probe, self.rest_probe_key, self.rest_states = None, None, {}
         self.track_id = None
         self.track_center = None
         self.created = now()
@@ -123,7 +126,9 @@ class Session:
         return {"blockers": list(dict.fromkeys(reasons)), "missing_fingers": missing,
                 "rest_ms": self.last_t_ms - self.ready_since if self.ready_since is not None else 0,
                 "required_ms": self.policy.ready_stable_ms, "observations": self.ready_count,
-                "required_observations": self.policy.ready_observations, "recovering": self.resume_ready}
+                "required_observations": self.policy.ready_observations, "recovering": self.resume_ready,
+                # Per finger: the B-02 detector's rest state (acquiring/recovering/active/ready).
+                "rest_states": dict(self.rest_states)}
 
     def context(self):
         return {"schema_version": "b01.v1", "session_id": self.session_id,
@@ -421,9 +426,36 @@ class B01:
                 if any(structural.values()):
                     s.last_valid_received = s.now()
             all_valid = bool(raw) and all(v.get("valid", False) for v in per_finger.values()) and bool(per_finger)
-            neutral = all_valid and all(abs(v.get("tip", {}).get("score", 99)) <= s.policy.release and
-                                       abs(v.get("angles", {}).get("score", 99)) <= s.policy.release for v in per_finger.values())
             running = s.phase == "running" and s.run is not None
+            # Rest is judged like the B-02 detector: a stable pose near where the finger
+            # now rests, not a fixed ±release window around the calibration rest.
+            # all_valid still requires the pose to fit the calibration.
+            active = s.request.active_fingers
+            if running or gap or not set(active) <= set(s.templates):
+                s.rest_probe_key, s.rest_states = None, {}
+            elif raw:
+                key = (s.calibration_version, s.epoch)
+                if s.rest_probe_key != key:
+                    s.rest_probe = PoseTapDetector({f: copy.deepcopy(s.templates[f]) for f in active}, mode=DETECTOR_MODE)
+                    s.rest_probe_key = key
+                try:
+                    signals = s.rest_probe.update(frame.t_ms, raw["world_landmarks"], raw["landmarks"])["signals"]
+                except ValueError:
+                    s.rest_probe_key, signals = None, {}
+                o = s.rest_probe.options
+                s.rest_states = {}
+                for f in active:
+                    ref = signals.get(f, {}).get("decision", {}).get("reference", {})
+                    state = ref.get("state", "acquiring")
+                    # The detector filters features, so a one-frame lift can vanish there.
+                    # The unfiltered frame must also be resting (one-sided, as the detector's own rule).
+                    p = per_finger.get(f, {})
+                    if state == "ready" and not (p.get("valid") and ref.get("tip") is not None
+                            and p["tip"]["score"] - ref["tip"] <= o.release
+                            and p["angles"]["score"] - ref["angles"] <= o.angle_release):
+                        state = "active"
+                    s.rest_states[f] = state
+            neutral = all_valid and bool(s.rest_states) and all(v == "ready" for v in s.rest_states.values())
             if not running and neutral and not gap and tracker_state == "ready":
                 s.ready_since = frame.t_ms if s.ready_since is None else s.ready_since
                 s.ready_count += 1

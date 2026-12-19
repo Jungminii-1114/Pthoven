@@ -136,3 +136,20 @@ test("채점 결과는 서버 판정을 그대로 문장으로 옮긴다", () =>
   assert.equal(view.summary, "채점(잠정) · 맞음 1 · 다른 건반 1 · 누락 1 · 추가 입력 0 · 확인 불가 1 / 기대 음 4개 · 평균 40ms 빠름");
   assert.deepEqual([...view.notes.map((n) => n.text)], ["파 · 맞음 (40ms 빠름)", "미 · 다른 건반 (레)", "레 · 누락", "도 · 확인 불가"]);
 });
+
+test("describeRestGap shows each finger's rest state from the server", () => {
+  const gap = load().describeRestGap({
+    index: { valid: true, tip: { score: -0.24 }, angles: { score: 0.05 } },
+    middle: { valid: true, tip: { score: 0.9 }, angles: { score: 0.8 } },
+    ring: { valid: false, reasons: ["extreme_finger_scale"] },
+    pinky: { valid: true },
+  }, { index: "ready", middle: "active", pinky: "acquiring" });
+  assert.equal(gap.ok, false);
+  assert.deepEqual([...gap.rows.map((r) => r.text)], [
+    "검지 기준 자세 확인",
+    "중지 들림 중 · 내려놓으세요",
+    "약지 자세 인식 안 됨 · 손가락 길이 비율 이상(굽힘·기울임)",
+    "소지 정지 확인 중 · 내려놓고 움직이지 마세요"]);
+  assert.equal(load().describeRestGap({ index: { valid: true } }, { index: "ready" }).ok, true);
+  assert.equal(load().describeRestGap({}, {}).ok, false);
+});

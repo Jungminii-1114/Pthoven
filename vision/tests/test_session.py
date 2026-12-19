@@ -47,7 +47,7 @@ class SessionTests(unittest.TestCase):
     def test_complete_b01_waits_for_neutral_and_freshness(self):
         self.calibrated()
         self.assertEqual(self.engine.ready(self.sid,self.s.epoch)['outcome'],'hold_required')
-        for _ in range(4):self.send()
+        for _ in range(10):self.send()  # 검출기 정지 확인 + 준비 유지
         ready=self.engine.ready(self.sid,self.s.epoch)
         self.assertEqual(ready['outcome'],'ready_for_observation')
         self.assertIn('index',ready['data']['calibration']['per_finger_templates'])

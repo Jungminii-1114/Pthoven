@@ -79,7 +79,7 @@ class RuleRegressionTests(unittest.TestCase):
         self.assertEqual(game["groups"], lab["groups"])
         self.assertAlmostEqual(assess_pose(lift[0], game, {})["angles"]["score"], 1)
         self.assertTrue(replay_export(export)["results"]["thumb"]["same_model_parameters"])
-        for _ in range(6):
+        for _ in range(10):  # 검출기 정지 확인 + 준비 유지
             f.send(hands=rotate_thumb(f, 0))
         f.engine.ready(f.sid, f.s.epoch)
         f.start()
@@ -112,7 +112,7 @@ class RuleRegressionTests(unittest.TestCase):
         self.assertEqual(f.engine.start_input(f.sid, f.s.epoch)["outcome"], "hold_required")
         f.send()
         self.assertEqual(f.s.device["input"], "blocked")
-        for _ in range(5):
+        for _ in range(9):  # 검출기 정지 재확인 + 준비 유지
             f.send()
         self.assertEqual(f.s.device["input"], "ready")
         f.start()
@@ -169,7 +169,7 @@ class RuleRegressionTests(unittest.TestCase):
         for _ in range(6):
             f.send(hands=hands)
         self.assertEqual(f.engine.ready(f.sid, f.s.epoch)["outcome"], "hold_required")
-        for _ in range(6):
+        for _ in range(10):  # 검출기 정지 확인(5관측·160ms) + 준비 유지
             f.send()
         self.assertEqual(f.engine.start_input(f.sid, f.s.epoch)["outcome"], "hold_required")
         self.assertEqual(f.engine.ready(f.sid, f.s.epoch)["outcome"], "ready_for_observation")

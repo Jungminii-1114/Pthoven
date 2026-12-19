@@ -972,6 +972,14 @@
     $("metric-latency").textContent = state.latency == null ? "—" : `${Math.round(state.latency)}ms`;
     const handCount = state.observed?.hands?.length;
     $("quality-status").textContent = state.camera === "stalled" ? "새 영상 프레임 없음 · 관측 보류" : state.quality ? `${state.quality.quality_state || state.quality.state || "품질 응답"} · ${reasonText(state.quality.reason_codes || state.quality.reasons) || "사유 없음"}` : handCount === 0 ? "손 없음 · 추론 실패와 구분되는 정상 빈 관측" : "선택 손 관측 대기";
+    const restGap = $("rest-gap"), gapLib = globalThis.PthovenPractice;
+    const showGap = calibrated && state.session?.lifecycle_phase !== "running" && state.quality?.per_finger && gapLib;
+    restGap.hidden = !showGap;
+    if (showGap) {
+      const gap = gapLib.describeRestGap(state.quality.per_finger, state.session.readiness?.rest_states);
+      restGap.textContent = gap.rows.map((r) => r.text).join(" / ");
+      restGap.classList.toggle("good", gap.ok);
+    }
     if (state.session?.lifecycle_phase === "running" && state.quality?.unavailable_fingers?.length) {
       $("quality-status").textContent += " · 관측 보류 " + state.quality.unavailable_fingers.map(f => FINGERS[f]).join(", ");
     }

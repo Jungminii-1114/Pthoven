@@ -6,3 +6,4 @@
 .keyboard-guide span.hit{background:#5fd3a6aa;color:#062418;font-weight:700;transition:background .05s}.keyboard-guide.withheld{border-color:#f0b48fcc}.input-card .diagnostic-grid{margin-top:12px}
 .practice-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.practice-card select{width:100%}.practice-card .quality-status{margin:10px 0}.practice-credit{margin-top:10px;font-size:10px;overflow-wrap:anywhere}
 .practice-score{margin:8px 0 12px;padding-left:28px;font-size:13px;line-height:1.7}.practice-score .missed,.practice-score .wrong{color:#b3261e}.practice-score .unknown{color:#6b7280}
+.rest-gap,#rest-gap{color:#a0522d;font-size:12px;height:auto}#rest-gap.good{color:#2f7d4f}

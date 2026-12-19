@@ -68,6 +68,38 @@
     return notes.find((note) => note.endMs > nowMs) || null;
   }
 
+  const POSE_REASONS = {
+    angles_outside_calibration: "관절 각도가 보정 범위 밖",
+    extreme_finger_scale: "손가락 길이 비율 이상(굽힘·기울임)",
+    local_bone_distortion: "마디 비율 왜곡",
+  };
+  const FINGER_NAMES = { thumb: "엄지", index: "검지", middle: "중지", ring: "약지", pinky: "소지" };
+
+  const REST_STATES = {
+    ready: "기준 자세 확인",
+    acquiring: "정지 확인 중 · 내려놓고 움직이지 마세요",
+    recovering: "정지 다시 확인 중 · 내려놓고 움직이지 마세요",
+    active: "들림 중 · 내려놓으세요",
+  };
+
+  /**
+   * 입력 준비 확인용: 손가락별로 쉬는 자세가 확인됐는지 보여 준다.
+   * 판정은 서버(B-02 검출기와 같은 상대 기준)가 하고 여기서는 문장만 만든다.
+   * perFinger는 프레임 품질(보정과 맞는지), restStates는 서버의 정지 상태다.
+   */
+  function describeRestGap(perFinger, restStates) {
+    const rows = Object.entries(perFinger || {}).map(([finger, p]) => {
+      const name = FINGER_NAMES[finger] || finger;
+      if (!p?.valid) {
+        const why = (p?.reasons || p?.reason_codes || []).map((r) => POSE_REASONS[r] || r).join(", ");
+        return { finger, ok: false, text: `${name} 자세 인식 안 됨${why ? " · " + why : ""}` };
+      }
+      const state = restStates?.[finger] || "acquiring";
+      return { finger, ok: state === "ready", text: `${name} ${REST_STATES[state] || state}` };
+    });
+    return { ok: rows.length > 0 && rows.every((r) => r.ok), rows };
+  }
+
   /** B-03 채점 결과를 화면 문장으로 바꾼다. 판정은 서버가 한 그대로 쓴다. */
   function describeScore(score) {
     const c = score.counts, name = (key) => SOLFEGE[key] || "—";
@@ -216,5 +248,5 @@
     return { start, stop, noteInput, snapshot, exportRun, draw, get run() { return run; } };
   }
 
-  root.PthovenPractice = { KEY_ORDER, SOLFEGE, FALL_MS, BPM_RANGE, validateChart, schedule, layout, activeNotes, countdown, nextNote, describeScore, createGuide };
+  root.PthovenPractice = { KEY_ORDER, SOLFEGE, FALL_MS, BPM_RANGE, validateChart, schedule, layout, activeNotes, countdown, nextNote, describeScore, describeRestGap, createGuide };
 })(globalThis);
