@@ -1,0 +1,5 @@
+# Preserve shared execution artifacts and their manifest checksums on Windows.
+analysis/examples/** text eol=lf
+vision/examples/outputs/** text eol=lf
+vision/examples/outputs/*.zip binary
+vision/docs/validation/** text eol=lf

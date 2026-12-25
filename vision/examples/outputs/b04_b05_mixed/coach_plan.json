@@ -1,0 +1,114 @@
+{
+  "decision_id": "coach-mixed-observable-error-pair-20261224",
+  "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+  "evidence_refs": [
+    "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+    "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+    "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+    "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc"
+  ],
+  "action": "intervene",
+  "proposal_refs": [
+    "proposal-20ca8ab9429349e4bc28332cdbe1d136"
+  ],
+  "rationale": {
+    "observation": "전체 평가 가능 9개 중 7개가 일치했다. 정렬에서 인덱스 4는 기대 E4에 G4 가상 입력이 연결됐고 인덱스 5는 NO_ACCEPTED_INPUT이다. 두 음표는 모두 평가 가능하며 해당 15000~17000ms 창에는 관측 불가 구간이 없다. 인덱스 7의 unknown과 전체 400ms 추적 공백은 별도로 보존한다.",
+    "hypothesis": "관측이 가능한 인접 두 음표를 좁혀 반복하면 입력 연결을 더 명확히 확인할 수 있다. 한 번의 합성 시도로 연주 능력, 신체 원인, 반복 오류나 템포 과다를 확정할 수 없다.",
+    "reason": "관측 공백이 있는 음표를 오류 연습에 포함하지 않고 인덱스 4~5만 다음 구간부터 다시 확인하도록 제안한다. 템포 60BPM과 힌트 1은 유지해 구간만 바꾼다. 이는 추가 확인을 위한 잠정 계획이며, 짧아진 구간의 성과를 원래 전체 구간 7/9와 직접 비교해 개선 효과로 해석하지 않는다."
+  },
+  "review_criteria": [
+    {
+      "criterion_id": "pair-coverage",
+      "metric_name": "evaluable_note_count",
+      "operator": "after_at_least",
+      "threshold": 2,
+      "required": true
+    },
+    {
+      "criterion_id": "pair-observation",
+      "metric_name": "unknown_note_count",
+      "operator": "after_at_most",
+      "threshold": 0,
+      "required": true
+    },
+    {
+      "criterion_id": "pair-matching",
+      "metric_name": "matched_note_ratio",
+      "operator": "after_at_least",
+      "threshold": 1,
+      "required": true
+    }
+  ],
+  "user_message": "5번째 음표는 기대 E4에 G4 입력이 연결됐고 6번째 음표는 유효 입력이 없었습니다. 다음 구간부터 이 두 음표만 같은 60BPM으로 다시 확인하겠습니다. 8번째 음표의 관측 불가는 연주 실수로 세지 않았습니다.",
+  "claims": [
+    {
+      "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "field": "matched_note_count",
+      "value": 7,
+      "unit": "count"
+    },
+    {
+      "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "field": "evaluable_note_count",
+      "value": 9,
+      "unit": "count"
+    },
+    {
+      "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "field": "unknown_note_count",
+      "value": 1,
+      "unit": "count"
+    },
+    {
+      "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "field": "duration_mae_ms",
+      "value": null,
+      "unit": "ms"
+    },
+    {
+      "evidence_ref": "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+      "field": "range",
+      "value": {
+        "start_index": 4,
+        "end_index": 5
+      },
+      "unit": null
+    },
+    {
+      "evidence_ref": "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+      "field": "wrong_count",
+      "value": 1,
+      "unit": null
+    },
+    {
+      "evidence_ref": "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+      "field": "missed_count",
+      "value": 1,
+      "unit": null
+    },
+    {
+      "evidence_ref": "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+      "field": "evaluable_count",
+      "value": 2,
+      "unit": null
+    },
+    {
+      "evidence_ref": "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+      "field": "unknown_count",
+      "value": 0,
+      "unit": null
+    },
+    {
+      "evidence_ref": "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+      "field": "unknown_intervals",
+      "value": [],
+      "unit": null
+    },
+    {
+      "evidence_ref": "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+      "field": "returned_count",
+      "value": 0,
+      "unit": null
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "intervention_id": "intervention-eb011c47f4864f2cb8d15b1041602436",
+  "command_ref": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+  "requested_values": [
+    {
+      "operation": "set_practice_range",
+      "arguments": {
+        "start_index": 4,
+        "end_index": 5,
+        "reason": "유효 관측이 확보된 5~6번째 음표에서 잘못된 가상 입력과 입력 누락이 각각 확인되어 이 두 음표만 같은 60BPM으로 재확인한다. 8번째 음표의 관측 불가는 연주 오류로 취급하지 않는다."
+      }
+    }
+  ],
+  "actual_values": {
+    "bpm": 60,
+    "start_index": 4,
+    "end_index": 5,
+    "hint_level": 1,
+    "config_version": 2,
+    "phase": "running"
+  },
+  "lifecycle": "confirmed_applied",
+  "effective_attempt_ref": "a-b03-synth-mixed:session-test-next",
+  "reconciliation_reason": "APPLIED",
+  "actual_versions": {
+    "config_version": 2,
+    "calibration_version": 1,
+    "geometry_version": 1,
+    "command_epoch": 1
+  },
+  "applied_at_ms": 22100.0
+}

@@ -1,0 +1,35 @@
+{
+  "tool_calls": [
+    {
+      "tool_call_id": "inspect-current-settings",
+      "name": "get_practice_state",
+      "arguments": {}
+    },
+    {
+      "tool_call_id": "locate-errors-and-unknowns",
+      "name": "get_segment_evidence",
+      "arguments": {
+        "attempt_id": "a-b03-synth-mixed",
+        "start_index": 0,
+        "end_index": 9
+      }
+    },
+    {
+      "tool_call_id": "inspect-tracking-window",
+      "name": "get_tracking_summary",
+      "arguments": {
+        "attempt_id": "a-b03-synth-mixed",
+        "start_ms": 10000,
+        "end_ms": 22000
+      }
+    },
+    {
+      "tool_call_id": "check-repeat-evidence",
+      "name": "get_attempt_history",
+      "arguments": {
+        "limit": 5,
+        "scope": "same_range"
+      }
+    }
+  ]
+}

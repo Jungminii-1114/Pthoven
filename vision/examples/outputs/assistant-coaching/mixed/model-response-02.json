@@ -1,0 +1,22 @@
+{
+  "tool_calls": [
+    {
+      "tool_call_id": "inspect-error-pair",
+      "name": "get_segment_evidence",
+      "arguments": {
+        "attempt_id": "a-b03-synth-mixed",
+        "start_index": 4,
+        "end_index": 5
+      }
+    },
+    {
+      "tool_call_id": "check-error-pair-coverage",
+      "name": "get_tracking_summary",
+      "arguments": {
+        "attempt_id": "a-b03-synth-mixed",
+        "start_ms": 15000,
+        "end_ms": 17000
+      }
+    }
+  ]
+}

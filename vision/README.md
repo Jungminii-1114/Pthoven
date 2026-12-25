@@ -124,6 +124,15 @@ node --test tests/test_web.mjs tests/test_practice.mjs tests/test_practice_comma
 
 ## B-04·B-05 코칭과 명령 실행
 
+DH의 Clean·Mixed 스냅샷을 B4에서 읽는 어댑터와 실행 예제는
+[DH 스냅샷 연동 안내](docs/dh-snapshot-integration.md)에 정리했다.
+JSON·JSONL 원본, 관측 제한, 지표별 근거를 보존하며 별도 analysis 패키지 설치 없이 실행한다.
+T-01~T-04의 실제 저장소 reader 등록과 B6 재평가 사건의 SQLite 중복 억제는
+[저장소 도구·재평가 수신 안내](docs/coaching-store-and-reassessment.md)를 참고한다.
+DH 원본으로 S-09~S-15를 실행한 결과와 B6 인계 시 필요한 계약 조정은
+[2026-12-24 노드 검증·팀 인계](docs/validation/2026-12-24/README.md)에 기록했다.
+`PYTHONPATH=vision/src` 환경에서 `python vision/examples/verify_dh_nodes.py`로 JSON·로그·보고서를 다시 생성할 수 있다.
+
 [B-04](../docs/plan/02-big-nodes/B-04.md), [B-05](../docs/plan/02-big-nodes/B-05.md), S-09~S-15와 [명령 계약](../docs/plan/05-contracts/command-protocol.md)의 실행 코드를 제공한다. 기존 Small Node 문서와 실행 순서를 유지하며, 모든 진입점은 `status`, `data`, `diagnostics`, `outcome`을 반환한다.
 
 | 계약 | 구현 |

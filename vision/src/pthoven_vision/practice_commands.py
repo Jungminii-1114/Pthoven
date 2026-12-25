@@ -13,6 +13,7 @@ import threading
 import time
 from dataclasses import dataclass
 from typing import Callable
+from pydantic import ValidationError
 
 from .contracts import result
 from .coaching import ContractViolation, done, failed, dump, uid
@@ -342,7 +343,12 @@ def reconcile_intervention(request, context):
 
 def run_b05(validated_plan, context, *, observation=None):
     """Issue now, reconcile on ACK or deadline. Never interpret waiting as failure."""
-    plan = ValidatedPlan.model_validate(validated_plan)
+    try:
+        plan = ValidatedPlan.model_validate(validated_plan)
+    except ValidationError:
+        d = node_diagnostics('validate_plan')
+        failed(d, 'validate_plan', 'INVALID_VALIDATED_PLAN')
+        return result(None, 'invalid_plan', status='error', diagnostics=d)
     if not plan.change_set:
         return result(None, 'no_change')
     issued = issue_practice_command(plan, context)

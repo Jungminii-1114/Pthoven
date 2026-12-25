@@ -1,0 +1,167 @@
+{
+  "duplicate": {
+    "status": "success",
+    "data": null,
+    "diagnostics": {
+      "validate_trigger_scope": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "deduplicate_trigger": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "prioritize_quality_and_user_intent": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "reserve_coaching_budget": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      }
+    },
+    "outcome": "suppressed_duplicate"
+  },
+  "stale_result": {
+    "status": "error",
+    "data": null,
+    "diagnostics": {
+      "call_text_model": {
+        "status": "failed",
+        "error_code": "STALE_CONTROL_CONTEXT",
+        "reason": "STALE_CONTROL_CONTEXT",
+        "retryable": false
+      },
+      "dispatch_read_or_stage_action": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "update_bounded_context": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "finalize_coach_plan": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      }
+    },
+    "outcome": "model_unavailable"
+  },
+  "query_results": [
+    {
+      "name": "get_segment_evidence",
+      "arguments": {
+        "attempt_id": "a-b03-synth-clean",
+        "start_index": 0,
+        "end_index": 9
+      },
+      "result": {
+        "status": "error",
+        "data": null,
+        "diagnostics": {
+          "validate_query": {
+            "status": "success"
+          },
+          "read_snapshot_store": {
+            "status": "failed",
+            "error_code": "ATTEMPT_SCOPE_VIOLATION",
+            "retryable": false
+          }
+        },
+        "outcome": "query_rejected"
+      }
+    },
+    {
+      "name": "get_segment_evidence",
+      "arguments": {
+        "attempt_id": "a-b03-synth-mixed",
+        "start_index": 9,
+        "end_index": 0
+      },
+      "result": {
+        "status": "error",
+        "data": null,
+        "diagnostics": {
+          "validate_query": {
+            "status": "success"
+          },
+          "read_snapshot_store": {
+            "status": "failed",
+            "error_code": "INVALID_SCORE_RANGE",
+            "retryable": false
+          }
+        },
+        "outcome": "query_rejected"
+      }
+    },
+    {
+      "name": "get_tracking_summary",
+      "arguments": {
+        "attempt_id": "a-b03-synth-mixed",
+        "start_ms": 0,
+        "end_ms": 22000
+      },
+      "result": {
+        "status": "error",
+        "data": null,
+        "diagnostics": {
+          "validate_query": {
+            "status": "success"
+          },
+          "read_snapshot_store": {
+            "status": "failed",
+            "error_code": "INVALID_TIME_RANGE",
+            "retryable": false
+          }
+        },
+        "outcome": "query_rejected"
+      }
+    }
+  ],
+  "synthetic_invalid_event": {
+    "schema_version": "reassessment-event.v1",
+    "event_id": "invalid-self-baseline-mixed",
+    "event_type": "intervention_review_deferred",
+    "session_id": "s-b03-synth-mixed",
+    "command_epoch": 1,
+    "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+    "baseline_snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+    "state_version": 1,
+    "intervention_ref": "synthetic-test-only",
+    "comparison_ref": "synthetic-test-only",
+    "source": "B-06",
+    "target": "B-04",
+    "reason_codes": [
+      "INVALID_BASELINE_TEST"
+    ],
+    "evidence_refs": [],
+    "requires_agent_review": true,
+    "automatic_action_allowed": false
+  },
+  "reassessment": {
+    "status": "error",
+    "data": null,
+    "diagnostics": {
+      "receive_reassessment": {
+        "status": "failed",
+        "error_code": "STALE_REVIEW_EVENT",
+        "retryable": false
+      }
+    },
+    "outcome": "review_rejected"
+  }
+}

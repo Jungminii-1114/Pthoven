@@ -1,0 +1,76 @@
+{
+  "schema_version": "b04-b05-handoff-manifest.v1",
+  "source_execution_sha256": "95e5b0bf3c7975495d75f98fdc3a4b5ed0727c29f62edff47366fb9815b2621b",
+  "result_types": {
+    "coach_plan.json": "CoachPlan",
+    "validated_plan.json": "ValidatedPlan",
+    "command_ticket.json": "CommandTicket",
+    "application_ack.json": "ApplicationAck",
+    "intervention_record.json": "InterventionRecord"
+  },
+  "verification": {
+    "contract_validation_passed": true,
+    "identity_links_passed": true,
+    "evidence_refs_resolved": true,
+    "claims_match_evidence": true,
+    "outputs_preserved": true,
+    "dh_B06_B07_execution_performed": false
+  },
+  "files": [
+    {
+      "path": "application_ack.json",
+      "sha256": "9a006189788e90bbb80771c8547b932bc38b9735543d1d338949ba7530e6e0ce",
+      "bytes": 577
+    },
+    {
+      "path": "application_results.json",
+      "sha256": "68462d2ce0be611aa7b445c10bcb4996d139ac353e5e496a88ecc956707a2630",
+      "bytes": 6575
+    },
+    {
+      "path": "baseline_snapshot.json",
+      "sha256": "046effc7382c6b7b2ef4541b7ce006b0341d50ade6d84a728a794683437358d2",
+      "bytes": 20019
+    },
+    {
+      "path": "coach_plan.json",
+      "sha256": "abf9ea06fd4735c7dd182a7bdc13f817e8717ef12e52e1f89a1070d963bc412d",
+      "bytes": 4426
+    },
+    {
+      "path": "command_ticket.json",
+      "sha256": "58443b721ff54e78118cd7b07aa72f52f1a36fe496b5a9fbd75da8e628be9b26",
+      "bytes": 1515
+    },
+    {
+      "path": "evidence_index.json",
+      "sha256": "65e47cf7235620a1bdf7980364c2e86f3e3778ca5553b1597aeba14fb79e5fcc",
+      "bytes": 87853
+    },
+    {
+      "path": "execution_context.json",
+      "sha256": "478a448ad96b7d079179cc3ed21ee4b195b1ea44ff484098515e8007771d96a5",
+      "bytes": 3619
+    },
+    {
+      "path": "intervention_record.json",
+      "sha256": "f50e6784633c054b3a1382f7f90bc114e1ae131e2b7b5074e16f7001d26a9909",
+      "bytes": 1012
+    },
+    {
+      "path": "mixed_execution.json",
+      "sha256": "d7ef6fbbadbd3e9405a92cbb19a2b358955ade60f2c422abba425153d56645bf",
+      "bytes": 134687
+    },
+    {
+      "path": "next_attempt_config.json",
+      "sha256": "6bf429ce0cbd853a7aec7a2beaebc1ac254161680991f27df1d090b3fe14a85e",
+      "bytes": 118
+    },
+    {
+      "path": "validated_plan.json",
+      "sha256": "08647b9a355a3aee221f580aa5cbd047f364adcef566cc38ae7f4ad4692e4e8b",
+      "bytes": 1534
+    }
+  ]
+}

@@ -4,4 +4,18 @@ __pycache__/
 *.pyc
 *.egg-info/
 outputs/
+# Version the shared DH experiment JSON; keep runtime databases excluded.
+!examples/outputs/
+examples/outputs/*
+!examples/outputs/assistant-coaching/
+!examples/outputs/assistant-coaching/clean/
+!examples/outputs/assistant-coaching/mixed/
+examples/outputs/assistant-coaching/*/*
+!examples/outputs/assistant-coaching/clean/*.json
+!examples/outputs/assistant-coaching/mixed/*.json
+!examples/outputs/b04_b05_mixed/
+examples/outputs/b04_b05_mixed/*
+!examples/outputs/b04_b05_mixed/*.json
+!examples/outputs/b04_b05_mixed/README.md
+!examples/outputs/b04_b05_mixed.zip
 .DS_Store

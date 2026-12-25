@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: S-09..S-15 round trip uses the real Python ticket and reconciles the browser ACK
+ok 1 - S-09..S-15 round trip uses the real Python ticket and reconciles the browser ACK
+  ---
+  duration_ms: 209.737
+  type: 'test'
+  ...
+# Subtest: waits for the promised boundary and preserves the original expiry on redelivery
+ok 2 - waits for the promised boundary and preserves the original expiry on redelivery
+  ---
+  duration_ms: 1.1112
+  type: 'test'
+  ...
+# Subtest: duplicates, including after restart, return the original ACK with no second application
+ok 3 - duplicates, including after restart, return the original ACK with no second application
+  ---
+  duration_ms: 3.2885
+  type: 'test'
+  ...
+# Subtest: one invalid setting rejects the whole change_set without partial UI mutation
+ok 4 - one invalid setting rejects the whole change_set without partial UI mutation
+  ---
+  duration_ms: 1.5891
+  type: 'test'
+  ...
+# Subtest: manual stop invalidates the old epoch and wins over agent commands
+ok 5 - manual stop invalidates the old epoch and wins over agent commands
+  ---
+  duration_ms: 0.9573
+  type: 'test'
+  ...
+# Subtest: reconnect, foreign session, changed calibration and clock are rejected
+ok 6 - reconnect, foreign session, changed calibration and clock are rejected
+  ---
+  duration_ms: 2.6764
+  type: 'test'
+  ...
+# Subtest: a crash during the UI commit is unknown and cannot be replayed after restart
+ok 7 - a crash during the UI commit is unknown and cannot be replayed after restart
+  ---
+  duration_ms: 1.4757
+  type: 'test'
+  ...
+# Subtest: malformed commands and storage failures are NodeResult errors
+ok 8 - malformed commands and storage failures are NodeResult errors
+  ---
+  duration_ms: 1.3437
+  type: 'test'
+  ...
+# Subtest: ACK loss is resolved by a read-only command-specific probe
+ok 9 - ACK loss is resolved by a read-only command-specific probe
+  ---
+  duration_ms: 0.8253
+  type: 'test'
+  ...
+# Subtest: same command ID with modified payload is never re-applied
+ok 10 - same command ID with modified payload is never re-applied
+  ---
+  duration_ms: 0.8997
+  type: 'test'
+  ...
+# Subtest: resume requires real user intent and valid observation; reason text is insufficient
+ok 11 - resume requires real user intent and valid observation; reason text is insufficient
+  ---
+  duration_ms: 1.4561
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 530.0184

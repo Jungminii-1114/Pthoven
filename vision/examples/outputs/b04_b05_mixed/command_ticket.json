@@ -1,0 +1,41 @@
+{
+  "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+  "decision_id": "coach-mixed-observable-error-pair-20261224",
+  "session_id": "s-b03-synth-mixed",
+  "attempt_ref": "a-b03-synth-mixed",
+  "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+  "clock_id": "browser-b03-synth-mixed",
+  "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+  "proposal_refs": [
+    "proposal-20ca8ab9429349e4bc28332cdbe1d136"
+  ],
+  "change_set": [
+    {
+      "proposal_id": "proposal-20ca8ab9429349e4bc28332cdbe1d136",
+      "context_id": "context-9616840a604d4efd8c582ac2beba8fa1",
+      "tool_call_id": "focus-observable-error-pair",
+      "operation": "set_practice_range",
+      "arguments": {
+        "start_index": 4,
+        "end_index": 5,
+        "reason": "유효 관측이 확보된 5~6번째 음표에서 잘못된 가상 입력과 입력 누락이 각각 확인되어 이 두 음표만 같은 60BPM으로 재확인한다. 8번째 음표의 관측 불가는 연주 오류로 취급하지 않는다."
+      },
+      "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "lifecycle": "selected",
+      "actual_setting_changed": false
+    }
+  ],
+  "expected_versions": {
+    "config_version": 1,
+    "calibration_version": 1,
+    "geometry_version": 1,
+    "command_epoch": 1
+  },
+  "expected_phase": "running",
+  "command_epoch": 1,
+  "apply_at": "next_segment",
+  "issued_at": 1516828.0,
+  "expires_at": 1517703.0,
+  "deadline": 1517028.0,
+  "lifecycle": "queued"
+}

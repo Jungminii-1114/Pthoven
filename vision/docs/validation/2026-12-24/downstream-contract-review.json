@@ -1,0 +1,62 @@
+{
+  "method": "static comparison of DH annotated fields with saved execution JSON; not DH model validation",
+  "source_commit": "e26d23f06323bd013f97289ca2be8e9ad6890dcf",
+  "source_path": "analysis/src/pthoven_analysis/intervention.py",
+  "intervention_evidence_fields": [
+    "intervention_id",
+    "command_ref",
+    "session_id",
+    "baseline_snapshot_ref",
+    "lifecycle",
+    "effective_attempt_ref",
+    "actual_config",
+    "actual_config_ref",
+    "applied_at_ms",
+    "applied_clock_id",
+    "review_declaration_ref",
+    "reconciliation_reason",
+    "evidence_refs"
+  ],
+  "raw_intervention_record_fields": [
+    "actual_values",
+    "actual_versions",
+    "applied_at_ms",
+    "command_ref",
+    "effective_attempt_ref",
+    "intervention_id",
+    "lifecycle",
+    "reconciliation_reason",
+    "requested_values"
+  ],
+  "missing_intervention_evidence_fields": [
+    "actual_config",
+    "actual_config_ref",
+    "applied_clock_id",
+    "baseline_snapshot_ref",
+    "evidence_refs",
+    "review_declaration_ref",
+    "session_id"
+  ],
+  "extra_intervention_record_fields": [
+    "actual_values",
+    "actual_versions",
+    "requested_values"
+  ],
+  "review_criterion_fields": [
+    "criterion_id",
+    "metric_name",
+    "operator",
+    "threshold",
+    "required"
+  ],
+  "example_plan_review_criteria": [
+    {
+      "metric": "evaluable_note_count",
+      "next_attempt": true
+    }
+  ],
+  "review_criteria_need_adapter": true,
+  "validated_plan_preserves_review_criteria": false,
+  "positive_B06_comparison_data_available": false,
+  "note": "Clean and Mixed are different sessions. No same-session before/after or real B06 events were supplied."
+}
