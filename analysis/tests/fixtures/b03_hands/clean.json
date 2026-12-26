@@ -1,0 +1,188 @@
+{
+  "session_id": "s-b03-synth-clean",
+  "attempt_id": "a-b03-synth-clean",
+  "clock_id": "browser-b03-synth-clean",
+  "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+  "command_epoch": 1,
+  "calibration_version": 1,
+  "geometry_version": 1,
+  "schema_version": "hand-inputs.v1",
+  "alignment_ref": "synthetic_contract_fixture:a-b03-synth-clean:alignment",
+  "session_quality_ref": "quality-a-b03-synth-clean",
+  "config_version": 1,
+  "assignment_version": "synthetic-part.v1",
+  "quality_policy_version": "synthetic-quality.v1",
+  "identity_policy_version": "synthetic-identity.v1",
+  "assignments": [
+    {
+      "note_id": "n001",
+      "expected_hand": "left",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n002",
+      "expected_hand": "right",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n003",
+      "expected_hand": "left",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n004",
+      "expected_hand": "right",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n005",
+      "expected_hand": "left",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n006",
+      "expected_hand": "right",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n007",
+      "expected_hand": "left",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n008",
+      "expected_hand": "right",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n009",
+      "expected_hand": "left",
+      "source": "synthetic"
+    },
+    {
+      "note_id": "n010",
+      "expected_hand": "right",
+      "source": "synthetic"
+    }
+  ],
+  "observations": [
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+      "track_id": "h1",
+      "observed_hand": "left",
+      "evidence_refs": [
+        "synthetic-clean-n001"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+      "track_id": "h1",
+      "observed_hand": "right",
+      "evidence_refs": [
+        "synthetic-clean-n002"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+      "track_id": "h1",
+      "observed_hand": "left",
+      "evidence_refs": [
+        "synthetic-clean-n003"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+      "track_id": "h1",
+      "observed_hand": "right",
+      "evidence_refs": [
+        "synthetic-clean-n004"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+      "track_id": "h1",
+      "observed_hand": "left",
+      "evidence_refs": [
+        "synthetic-clean-n005"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+      "track_id": "h1",
+      "observed_hand": "right",
+      "evidence_refs": [
+        "synthetic-clean-n006"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+      "track_id": "h1",
+      "observed_hand": "left",
+      "evidence_refs": [
+        "synthetic-clean-n007"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+      "track_id": "h1",
+      "observed_hand": "right",
+      "evidence_refs": [
+        "synthetic-clean-n008"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+      "track_id": "h1",
+      "observed_hand": "left",
+      "evidence_refs": [
+        "synthetic-clean-n009"
+      ],
+      "reasons": []
+    },
+    {
+      "event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+      "track_id": "h1",
+      "observed_hand": "right",
+      "evidence_refs": [
+        "synthetic-clean-n010"
+      ],
+      "reasons": []
+    }
+  ],
+  "quality": {
+    "left": {
+      "quality_id": "clean-left",
+      "evidence_refs": [
+        "synthetic-clean-left"
+      ],
+      "usable_intervals": [
+        {
+          "start_ms": 10000,
+          "end_ms": 22000
+        }
+      ],
+      "unknown_intervals": []
+    },
+    "right": {
+      "quality_id": "clean-right",
+      "evidence_refs": [
+        "synthetic-clean-right"
+      ],
+      "usable_intervals": [
+        {
+          "start_ms": 10000,
+          "end_ms": 22000
+        }
+      ],
+      "unknown_intervals": []
+    }
+  }
+}

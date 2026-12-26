@@ -1,6 +1,8 @@
 """S-19: independent report claim verification."""
 
 from __future__ import annotations
+from .report_external import ExternalEvidenceReader
+from .evaluation_links import EvaluationSources
 
 from .contracts import (
     FrozenContract,
@@ -37,6 +39,7 @@ from .report import _make_comparison_claim
 from .contracts import Diagnostic, NodeResult
 
 from .report_contracts import (
+    ReportCompositionRequest,
     ReportRequest,
     ReportVerificationRequest,
     DeliveryContext,
@@ -869,12 +872,10 @@ def _verify_actual_action_claim(
             "ACTION_CLAIM_EVIDENCE_MISSING",
         )
 
-    # B-06 comparison results cannot substitute
-    # for original client application acknowledgements.
-    #
-    # Actual action verification is deferred until
-    # the external intervention and ACK resolvers
-    # are connected.
+    if claim in evidence.external_claims:
+        return finding("supported", "EXTERNAL_ACTION_VERIFIED")
+    if claim.claim_id.startswith("external:"):
+        return finding("unverifiable", "EXTERNAL_ACTION_CHANGED_OR_MISSING")
 
     return finding(
         "unverifiable",
@@ -934,7 +935,11 @@ def verify_action_and_scope_claims(
 
     for claim in draft.claims:
 
-        if claim.claim_type == "conditional_change":
+        if (claim.claim_type == "conditional_change" and claim.section in policy.included_sections
+                and claim in evidence.evaluation_claims):
+            finding = VerificationFinding(claim_id=claim.claim_id, status="supported",
+                reason_codes=("EVALUATION_CHANGE_VERIFIED",), evidence_refs=claim.evidence_refs)
+        elif claim.claim_type == "conditional_change":
 
             finding = _verify_single_comparison_claim(
                 claim,
@@ -1085,6 +1090,20 @@ def review_unsupported_explanations(
                 "EXPLANATION_SECTION_NOT_ALLOWED"
             )
 
+        elif (claim.claim_id.startswith(("external:readiness:", "external:conflict:"))
+              and any(t in draft.claims and t.attempt_ids[0] in claim.attempt_ids
+                      for t in evidence.target_claims)):
+            status = "unverifiable"
+            reasons.append("CONFLICTING_CURRENT_REVIEW_STATUS")
+        elif claim in evidence.evaluation_claims:
+            reasons.append("EVALUATION_EVIDENCE_VERIFIED")
+        elif claim in evidence.target_claims:
+            reasons.append("TARGET_REVIEW_VERIFIED")
+        elif claim in evidence.external_claims:
+            reasons.append("EXTERNAL_SOURCE_VERIFIED")
+        elif claim.claim_id.startswith("external:"):
+            status = "unverifiable"
+            reasons.append("EXTERNAL_SOURCE_CHANGED_OR_MISSING")
         elif claim.claim_type == "uncertainty":
 
             original = expected.get(
@@ -1632,7 +1651,8 @@ def deliver_verified_sections(
         sections.append(
             RenderedSection(
                 section=section_name,
-                title=SECTION_TITLES[section_name],
+                title=("명령 발행 및 적용 상태" if section_name == "actual_actions"
+                       and evidence.external_claims else SECTION_TITLES[section_name]),
                 lines=tuple(lines),
                 claim_ids=tuple(
                     claim.claim_id
@@ -1674,11 +1694,41 @@ def deliver_verified_sections(
 # --------------------------------------------------
 
 
+def recheck_external_claims(
+    report: VerifiedReport,
+    composition: ReportCompositionRequest,
+    practice_store: PracticeStore,
+    external_reader: ExternalEvidenceReader,
+) -> tuple[VerificationFinding, ...]:
+    """Audit a stored report against current sources without replacing history."""
+    request = composition.report_request
+    if (report.session_id != request.session_id or report.report_id != request.report_id
+            or report.attempt_ids != request.attempt_ids
+            or report.policy_version != composition.policy.policy_version):
+        raise ValueError("EXTERNAL_AUDIT_SCOPE_MISMATCH")
+    current = assemble_report_evidence(
+        request, composition.evidence_bundle, practice_store, external_reader=external_reader,
+    )
+    findings = []
+    for claim in report.verified_claims:
+        if not claim.claim_id.startswith("external:"):
+            continue
+        matches = claim in current.external_claims and claim.section in composition.policy.included_sections
+        findings.append(VerificationFinding(
+            claim_id=claim.claim_id, evidence_refs=claim.evidence_refs,
+            status="supported" if matches else "unverifiable",
+            reason_codes=("EXTERNAL_SOURCE_VERIFIED" if matches else "EXTERNAL_SOURCE_CHANGED_OR_MISSING",),
+        ))
+    return tuple(findings)
+
+
 def verify_and_deliver_report(
     request: ReportVerificationRequest,
     context: DeliveryContext,
     practice_store: PracticeStore,
     comparison_store: ComparisonStore | None = None,
+    external_reader: ExternalEvidenceReader | None = None,
+    evaluation_sources: EvaluationSources | None = None,
 ) -> NodeResult[VerifiedReport]:
     """
     Independently resolve original evidence and
@@ -1747,6 +1797,8 @@ def verify_and_deliver_report(
             request.evidence_bundle,
             practice_store,
             comparison_store,
+            external_reader=external_reader,
+            evaluation_sources=evaluation_sources,
         )
 
         numeric_result = verify_numeric_claims(

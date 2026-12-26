@@ -1,0 +1,4128 @@
+{
+  "source": "original handoff / synthetic contract fixtures",
+  "sha256": {
+    "b03-clean.json": "456d039033523f939d1f63242d269ba44ba4ac68fa7231249c325bbcf9956878",
+    "b03-mixed.json": "6acd77029b08da03afd9f7d61e605f136e953d337d07809ab36daa22ddfdbbc5",
+    "expected-checks.json": "b744e2f66d63630b1af38d64b14a903f1fe95733cb038f258c082cb81a298267",
+    "pleyel-rondo-m1-4.json": "f44de6c2a064695200734cc832577f102bc80cbeb6217b2774c7db3fdf2f432d",
+    "README.md": "fbc3ae54e058cdf4276ae8893fc759417b396f8f5d8ebf40e2dd19093a62ab40"
+  },
+  "b03": {
+    "status": "success",
+    "data": {
+      "alignment": {
+        "alignment_id": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "input_source": "camera_pose",
+        "evidence_type": "synthetic_contract_fixture",
+        "actual_config": {
+          "start_index": 0,
+          "end_index": 9,
+          "bpm": 60.0,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1,
+        "alignment_policy_version": "synthetic-fixture-window250.v1",
+        "timing_policy": {
+          "policy_version": "synthetic-fixture-timing.v1",
+          "time_field": "t_ms",
+          "offset_policy": "none",
+          "offset_ms": 0.0
+        },
+        "quality_ref": "quality-a-b03-synth-mixed",
+        "pairs": [
+          {
+            "target": {
+              "note_id": "n001",
+              "note_index": 0,
+              "midi_note": 65,
+              "virtual_key": "F4",
+              "source_measure_id": "m0001",
+              "expected_onset_ms": 10000.0,
+              "expected_offset_ms": 11000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 10020.0,
+              "emitted_ms": 10065.0,
+              "candidate_frame_id": 2,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.4375,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                280.0,
+                75.0
+              ],
+              "virtual_key": "F4",
+              "midi_note": 65,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-1",
+                "obs-s-b03-synth-mixed-2",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-2",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-1"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n002",
+              "note_index": 1,
+              "midi_note": 65,
+              "virtual_key": "F4",
+              "source_measure_id": "m0001",
+              "expected_onset_ms": 11000.0,
+              "expected_offset_ms": 12000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 10900.0,
+              "emitted_ms": 10945.0,
+              "candidate_frame_id": 20,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.4375,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                280.0,
+                75.0
+              ],
+              "virtual_key": "F4",
+              "midi_note": 65,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-2",
+                "obs-s-b03-synth-mixed-20",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-20",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-2"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n003",
+              "note_index": 2,
+              "midi_note": 65,
+              "virtual_key": "F4",
+              "source_measure_id": "m0001",
+              "expected_onset_ms": 12000.0,
+              "expected_offset_ms": 13000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 12140.0,
+              "emitted_ms": 12185.0,
+              "candidate_frame_id": 45,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.4375,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                280.0,
+                75.0
+              ],
+              "virtual_key": "F4",
+              "midi_note": 65,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-3",
+                "obs-s-b03-synth-mixed-45",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-45",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-3"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n004",
+              "note_index": 3,
+              "midi_note": 65,
+              "virtual_key": "F4",
+              "source_measure_id": "m0002",
+              "expected_onset_ms": 13000.0,
+              "expected_offset_ms": 15000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 13000.0,
+              "emitted_ms": 13045.0,
+              "candidate_frame_id": 63,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.4375,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                280.0,
+                75.0
+              ],
+              "virtual_key": "F4",
+              "midi_note": 65,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-4",
+                "obs-s-b03-synth-mixed-63",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-4"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n005",
+              "note_index": 4,
+              "midi_note": 64,
+              "virtual_key": "E4",
+              "source_measure_id": "m0002",
+              "expected_onset_ms": 15000.0,
+              "expected_offset_ms": 16000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 15035.0,
+              "emitted_ms": 15080.0,
+              "candidate_frame_id": 104,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.5625,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                360.0,
+                75.0
+              ],
+              "virtual_key": "G4",
+              "midi_note": 67,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-6",
+                "obs-s-b03-synth-mixed-104",
+                "geometry-1"
+              ]
+            },
+            "classification": "wrong",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-6"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n006",
+              "note_index": 5,
+              "midi_note": 62,
+              "virtual_key": "D4",
+              "source_measure_id": "m0003",
+              "expected_onset_ms": 16000.0,
+              "expected_offset_ms": 17000.0
+            },
+            "event": null,
+            "classification": "missed",
+            "reason_codes": [
+              "NO_ACCEPTED_INPUT"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n007",
+              "note_index": 6,
+              "midi_note": 62,
+              "virtual_key": "D4",
+              "source_measure_id": "m0003",
+              "expected_onset_ms": 17000.0,
+              "expected_offset_ms": 18000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 17010.0,
+              "emitted_ms": 17055.0,
+              "candidate_frame_id": 145,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.1875,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                120.0,
+                75.0
+              ],
+              "virtual_key": "D4",
+              "midi_note": 62,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-7",
+                "obs-s-b03-synth-mixed-145",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-145",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-7"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n008",
+              "note_index": 7,
+              "midi_note": 62,
+              "virtual_key": "D4",
+              "source_measure_id": "m0003",
+              "expected_onset_ms": 18000.0,
+              "expected_offset_ms": 19000.0
+            },
+            "event": null,
+            "classification": "unknown",
+            "reason_codes": [
+              "INSUFFICIENT_OBSERVATION_COVERAGE",
+              "TARGET_NOT_EVALUABLE",
+              "TRACKING_GAP",
+              "UNKNOWN_INTERVAL"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n009",
+              "note_index": 8,
+              "midi_note": 62,
+              "virtual_key": "D4",
+              "source_measure_id": "m0004",
+              "expected_onset_ms": 19000.0,
+              "expected_offset_ms": 21000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-8",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 19045.0,
+              "emitted_ms": 19090.0,
+              "candidate_frame_id": 186,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.1875,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                120.0,
+                75.0
+              ],
+              "virtual_key": "D4",
+              "midi_note": 62,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-8",
+                "obs-s-b03-synth-mixed-186",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-186",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ]
+          },
+          {
+            "target": {
+              "note_id": "n010",
+              "note_index": 9,
+              "midi_note": 60,
+              "virtual_key": "C4",
+              "source_measure_id": "m0004",
+              "expected_onset_ms": 21000.0,
+              "expected_offset_ms": 22000.0
+            },
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 20970.0,
+              "emitted_ms": 21015.0,
+              "candidate_frame_id": 226,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.0625,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                40.0,
+                75.0
+              ],
+              "virtual_key": "C4",
+              "midi_note": 60,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-10",
+                "obs-s-b03-synth-mixed-226",
+                "geometry-1"
+              ]
+            },
+            "classification": "matched",
+            "reason_codes": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-226",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-10"
+            ]
+          },
+          {
+            "target": null,
+            "event": {
+              "schema_version": "virtual-input.v1",
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-5",
+              "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-5",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_id": "a-b03-synth-mixed",
+              "clock_id": "browser-b03-synth-mixed",
+              "t_ms": 14350.0,
+              "emitted_ms": 14395.0,
+              "candidate_frame_id": 90,
+              "source": "camera_pose",
+              "track_id": "h1",
+              "finger": "index",
+              "kind": "pose_tap_candidate",
+              "contact_verified": false,
+              "calibration_version": 1,
+              "geometry_version": 1,
+              "config_version": 1,
+              "command_epoch": 1,
+              "model_ref": "synthetic-hand-model",
+              "policy_version": "b02-policy.v1",
+              "image_xy_normalized": [
+                0.5625,
+                0.4861111111111111
+              ],
+              "key_space_xy": [
+                360.0,
+                75.0
+              ],
+              "virtual_key": "G4",
+              "midi_note": 67,
+              "input_status": "accepted_provisional",
+              "quality_flags": [],
+              "evidence_refs": [
+                "tap-s-b03-synth-mixed-e1-h1-index-5",
+                "obs-s-b03-synth-mixed-90",
+                "geometry-1"
+              ]
+            },
+            "classification": "extra",
+            "reason_codes": [
+              "NO_EXPECTED_TARGET"
+            ],
+            "evidence_refs": [
+              "evt-s-b03-synth-mixed-e1-h1-index-5",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-90",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-5"
+            ]
+          }
+        ],
+        "matched": 7,
+        "wrong": 1,
+        "extra": 1,
+        "missed": 1,
+        "unknown": 1,
+        "evaluable_count": 9,
+        "excluded_count": 1,
+        "timing_samples": [
+          {
+            "note_id": "n001",
+            "note_index": 0,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-1",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 10000.0,
+            "observed_onset_ms": 10020.0,
+            "emitted_ms": 10065.0,
+            "signed_error_ms": 20.0,
+            "absolute_error_ms": 20.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-2",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-1"
+            ]
+          },
+          {
+            "note_id": "n002",
+            "note_index": 1,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 11000.0,
+            "observed_onset_ms": 10900.0,
+            "emitted_ms": 10945.0,
+            "signed_error_ms": -100.0,
+            "absolute_error_ms": 100.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-20",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-2"
+            ]
+          },
+          {
+            "note_id": "n003",
+            "note_index": 2,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 12000.0,
+            "observed_onset_ms": 12140.0,
+            "emitted_ms": 12185.0,
+            "signed_error_ms": 140.0,
+            "absolute_error_ms": 140.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-45",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-3"
+            ]
+          },
+          {
+            "note_id": "n004",
+            "note_index": 3,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 13000.0,
+            "observed_onset_ms": 13000.0,
+            "emitted_ms": 13045.0,
+            "signed_error_ms": 0.0,
+            "absolute_error_ms": 0.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-4"
+            ]
+          },
+          {
+            "note_id": "n007",
+            "note_index": 6,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 17000.0,
+            "observed_onset_ms": 17010.0,
+            "emitted_ms": 17055.0,
+            "signed_error_ms": 10.0,
+            "absolute_error_ms": 10.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-145",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-7"
+            ]
+          },
+          {
+            "note_id": "n009",
+            "note_index": 8,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 19000.0,
+            "observed_onset_ms": 19045.0,
+            "emitted_ms": 19090.0,
+            "signed_error_ms": 45.0,
+            "absolute_error_ms": 45.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-186",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ]
+          },
+          {
+            "note_id": "n010",
+            "note_index": 9,
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-10",
+            "clock_id": "browser-b03-synth-mixed",
+            "input_source": "camera_pose",
+            "expected_onset_ms": 21000.0,
+            "observed_onset_ms": 20970.0,
+            "emitted_ms": 21015.0,
+            "signed_error_ms": -30.0,
+            "absolute_error_ms": 30.0,
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-226",
+              "quality-a-b03-synth-mixed",
+              "tap-s-b03-synth-mixed-e1-h1-index-10"
+            ]
+          }
+        ],
+        "timing_available": true,
+        "timing_unavailable_reason": null,
+        "deferred_events": [
+          {
+            "schema_version": "virtual-input.v1",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-9",
+            "candidate_id": "tap-s-b03-synth-mixed-e1-h1-index-9",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_id": "a-b03-synth-mixed",
+            "clock_id": "browser-b03-synth-mixed",
+            "t_ms": 19750.0,
+            "emitted_ms": 19795.0,
+            "candidate_frame_id": 201,
+            "source": "camera_pose",
+            "track_id": "h1",
+            "finger": "index",
+            "kind": "pose_tap_candidate",
+            "contact_verified": false,
+            "calibration_version": 1,
+            "geometry_version": 1,
+            "config_version": 1,
+            "command_epoch": 1,
+            "model_ref": "synthetic-hand-model",
+            "policy_version": "b02-policy.v1",
+            "image_xy_normalized": [
+              0.125,
+              0.4861111111111111
+            ],
+            "key_space_xy": [
+              80.0,
+              75.0
+            ],
+            "virtual_key": null,
+            "midi_note": null,
+            "input_status": "withheld",
+            "quality_flags": [
+              "KEY_BOUNDARY"
+            ],
+            "evidence_refs": [
+              "tap-s-b03-synth-mixed-e1-h1-index-9",
+              "obs-s-b03-synth-mixed-201",
+              "geometry-1"
+            ]
+          }
+        ],
+        "contact_verified": false,
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-1",
+          "evt-s-b03-synth-mixed-e1-h1-index-10",
+          "evt-s-b03-synth-mixed-e1-h1-index-2",
+          "evt-s-b03-synth-mixed-e1-h1-index-3",
+          "evt-s-b03-synth-mixed-e1-h1-index-4",
+          "evt-s-b03-synth-mixed-e1-h1-index-5",
+          "evt-s-b03-synth-mixed-e1-h1-index-6",
+          "evt-s-b03-synth-mixed-e1-h1-index-7",
+          "evt-s-b03-synth-mixed-e1-h1-index-8",
+          "evt-s-b03-synth-mixed-e1-h1-index-9",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-104",
+          "obs-s-b03-synth-mixed-145",
+          "obs-s-b03-synth-mixed-186",
+          "obs-s-b03-synth-mixed-2",
+          "obs-s-b03-synth-mixed-20",
+          "obs-s-b03-synth-mixed-201",
+          "obs-s-b03-synth-mixed-226",
+          "obs-s-b03-synth-mixed-45",
+          "obs-s-b03-synth-mixed-63",
+          "obs-s-b03-synth-mixed-90",
+          "quality-a-b03-synth-mixed",
+          "tap-s-b03-synth-mixed-e1-h1-index-1",
+          "tap-s-b03-synth-mixed-e1-h1-index-10",
+          "tap-s-b03-synth-mixed-e1-h1-index-2",
+          "tap-s-b03-synth-mixed-e1-h1-index-3",
+          "tap-s-b03-synth-mixed-e1-h1-index-4",
+          "tap-s-b03-synth-mixed-e1-h1-index-5",
+          "tap-s-b03-synth-mixed-e1-h1-index-6",
+          "tap-s-b03-synth-mixed-e1-h1-index-7",
+          "tap-s-b03-synth-mixed-e1-h1-index-8",
+          "tap-s-b03-synth-mixed-e1-h1-index-9"
+        ]
+      },
+      "snapshot": {
+        "schema_version": "practice-snapshot.v1",
+        "snapshot_id": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+        "state_version": 1,
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "input_source": "camera_pose",
+        "evidence_type": "synthetic_contract_fixture",
+        "start_ms": 10000.0,
+        "end_ms": 22000.0,
+        "actual_config": {
+          "start_index": 0,
+          "end_index": 9,
+          "bpm": 60.0,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1,
+        "observation_status": "usable_provisional",
+        "observation_policy_version": "b01-policy.v1",
+        "observation_reason_codes": [
+          "TRACKING_GAP"
+        ],
+        "contact_verified": false,
+        "metrics": {
+          "evaluable_note_count": 9,
+          "excluded_note_count": 1,
+          "matched_note_count": 7,
+          "wrong_note_count": 1,
+          "missed_note_count": 1,
+          "extra_note_count": 1,
+          "unknown_note_count": 1,
+          "matched_note_ratio": 0.7777777777777778,
+          "timing_mae_ms": 49.285714285714285,
+          "timing_sample_count": 7,
+          "duration_mae_ms": null
+        },
+        "denominators": {
+          "expected_note_count": 10,
+          "evaluable_note_count": 9,
+          "excluded_note_count": 1,
+          "timing_sample_count": 7,
+          "duration_sample_count": 0
+        },
+        "formula_version": "practice-metrics.v1",
+        "alignment_policy_version": "synthetic-fixture-window250.v1",
+        "timing_policy": {
+          "policy_version": "synthetic-fixture-timing.v1",
+          "time_field": "t_ms",
+          "offset_policy": "none",
+          "offset_ms": 0.0
+        },
+        "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+        "quality_ref": "quality-a-b03-synth-mixed",
+        "metric_evidence": [
+          {
+            "metric_name": "evaluable_note_count",
+            "value": 9,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 10,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "excluded_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 10,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              7
+            ],
+            "event_ids": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "matched_note_count",
+            "value": 7,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "wrong_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              4
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-6"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-6"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "missed_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              5
+            ],
+            "event_ids": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "extra_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": null,
+            "excluded_count": null,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-5"
+            ],
+            "evidence_refs": [
+              "evt-s-b03-synth-mixed-e1-h1-index-5",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-90",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-5"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "unknown_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 10,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              7
+            ],
+            "event_ids": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "matched_note_ratio",
+            "value": 0.7777777777777778,
+            "unit": "ratio",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "timing_mae_ms",
+            "value": 49.285714285714285,
+            "unit": "ms",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 7,
+            "excluded_count": 3,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "timing_sample_count",
+            "value": 7,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 7,
+            "excluded_count": 3,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "duration_mae_ms",
+            "value": null,
+            "unit": "ms",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 0,
+            "excluded_count": 10,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [],
+            "event_ids": [],
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": "PRESS_RELEASE_NOT_DEFINED"
+          }
+        ],
+        "unavailable_metrics": [
+          {
+            "metric_name": "duration_mae_ms",
+            "reason_code": "PRESS_RELEASE_NOT_DEFINED",
+            "input_source": "camera_pose",
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment"
+            ]
+          }
+        ],
+        "previous_snapshot_ref": null,
+        "intervention_refs": [],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-1",
+          "evt-s-b03-synth-mixed-e1-h1-index-10",
+          "evt-s-b03-synth-mixed-e1-h1-index-2",
+          "evt-s-b03-synth-mixed-e1-h1-index-3",
+          "evt-s-b03-synth-mixed-e1-h1-index-4",
+          "evt-s-b03-synth-mixed-e1-h1-index-5",
+          "evt-s-b03-synth-mixed-e1-h1-index-6",
+          "evt-s-b03-synth-mixed-e1-h1-index-7",
+          "evt-s-b03-synth-mixed-e1-h1-index-8",
+          "evt-s-b03-synth-mixed-e1-h1-index-9",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-104",
+          "obs-s-b03-synth-mixed-145",
+          "obs-s-b03-synth-mixed-186",
+          "obs-s-b03-synth-mixed-2",
+          "obs-s-b03-synth-mixed-20",
+          "obs-s-b03-synth-mixed-201",
+          "obs-s-b03-synth-mixed-226",
+          "obs-s-b03-synth-mixed-45",
+          "obs-s-b03-synth-mixed-63",
+          "obs-s-b03-synth-mixed-90",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+          "tap-s-b03-synth-mixed-e1-h1-index-1",
+          "tap-s-b03-synth-mixed-e1-h1-index-10",
+          "tap-s-b03-synth-mixed-e1-h1-index-2",
+          "tap-s-b03-synth-mixed-e1-h1-index-3",
+          "tap-s-b03-synth-mixed-e1-h1-index-4",
+          "tap-s-b03-synth-mixed-e1-h1-index-5",
+          "tap-s-b03-synth-mixed-e1-h1-index-6",
+          "tap-s-b03-synth-mixed-e1-h1-index-7",
+          "tap-s-b03-synth-mixed-e1-h1-index-8",
+          "tap-s-b03-synth-mixed-e1-h1-index-9"
+        ]
+      },
+      "alignment_outcome": "partially_evaluable",
+      "snapshot_outcome": "snapshot_ready",
+      "newly_stored": true
+    },
+    "diagnostics": {
+      "S-07": {
+        "status": "success",
+        "error_code": null,
+        "reason": "partially_evaluable",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 9
+      },
+      "S-08": {
+        "status": "success",
+        "error_code": null,
+        "reason": "snapshot_ready",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "persist_record": {
+        "status": "success",
+        "error_code": null,
+        "reason": "RECORD_STORED",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "S-07.build_expected_timeline": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 10
+      },
+      "S-07.mask_unobservable_targets": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 9
+      },
+      "S-07.align_virtual_events": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 11
+      },
+      "S-07.extract_valid_timing_pairs": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 7
+      },
+      "S-08.compute_supported_metrics": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 11
+      },
+      "S-08.mark_unavailable_metrics": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "S-08.bind_metric_evidence": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 11
+      },
+      "S-08.freeze_coach_snapshot": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      }
+    },
+    "outcome": "snapshot_ready"
+  },
+  "hands": null,
+  "tempo": {
+    "schema_version": "tempo-evaluation.v1",
+    "formula_version": "tempo-metrics.v1",
+    "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+    "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+    "quality_ref": "quality-a-b03-synth-mixed",
+    "session_id": "s-b03-synth-mixed",
+    "attempt_id": "a-b03-synth-mixed",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "evidence_type": "synthetic_contract_fixture",
+    "contact_verified": false,
+    "policy": {
+      "policy_version": "tempo-policy.v1",
+      "min_bpm_interval_count": 2,
+      "min_stability_interval_count": 3,
+      "recommended_interval_count": 5,
+      "accuracy_penalty": 1.0,
+      "stability_penalty": 1.0
+    },
+    "intervals": [
+      {
+        "start_note_ids": [
+          "n001"
+        ],
+        "end_note_ids": [
+          "n002"
+        ],
+        "start_event_id": "evt-s-b03-synth-mixed-e1-h1-index-1",
+        "end_event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+        "quarter_distance": 1.0,
+        "expected_start_ms": 10000.0,
+        "expected_end_ms": 11000.0,
+        "observed_start_ms": 10020.0,
+        "observed_end_ms": 10900.0,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": 880.0,
+        "normalized_ioi_ratio": 0.88,
+        "local_bpm": 68.18181818181819,
+        "evaluable": true,
+        "reason_codes": [],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-1",
+          "evt-s-b03-synth-mixed-e1-h1-index-2",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-2",
+          "obs-s-b03-synth-mixed-20",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-1",
+          "tap-s-b03-synth-mixed-e1-h1-index-2"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n002"
+        ],
+        "end_note_ids": [
+          "n003"
+        ],
+        "start_event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+        "end_event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+        "quarter_distance": 1.0,
+        "expected_start_ms": 11000.0,
+        "expected_end_ms": 12000.0,
+        "observed_start_ms": 10900.0,
+        "observed_end_ms": 12140.0,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": 1240.0,
+        "normalized_ioi_ratio": 1.24,
+        "local_bpm": 48.38709677419355,
+        "evaluable": true,
+        "reason_codes": [],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-2",
+          "evt-s-b03-synth-mixed-e1-h1-index-3",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-20",
+          "obs-s-b03-synth-mixed-45",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-2",
+          "tap-s-b03-synth-mixed-e1-h1-index-3"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n003"
+        ],
+        "end_note_ids": [
+          "n004"
+        ],
+        "start_event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+        "end_event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+        "quarter_distance": 1.0,
+        "expected_start_ms": 12000.0,
+        "expected_end_ms": 13000.0,
+        "observed_start_ms": 12140.0,
+        "observed_end_ms": 13000.0,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": 860.0,
+        "normalized_ioi_ratio": 0.86,
+        "local_bpm": 69.76744186046511,
+        "evaluable": true,
+        "reason_codes": [],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-3",
+          "evt-s-b03-synth-mixed-e1-h1-index-4",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-45",
+          "obs-s-b03-synth-mixed-63",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-3",
+          "tap-s-b03-synth-mixed-e1-h1-index-4"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n004"
+        ],
+        "end_note_ids": [
+          "n005"
+        ],
+        "start_event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+        "end_event_id": null,
+        "quarter_distance": 2.0,
+        "expected_start_ms": 13000.0,
+        "expected_end_ms": 15000.0,
+        "observed_start_ms": 13000.0,
+        "observed_end_ms": null,
+        "expected_ioi_ms": 2000.0,
+        "observed_ioi_ms": null,
+        "normalized_ioi_ratio": null,
+        "local_bpm": null,
+        "evaluable": false,
+        "reason_codes": [
+          "EXTRA_EVENT_IN_INTERVAL",
+          "WRONG_PITCH_ENDPOINT"
+        ],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-4",
+          "evt-s-b03-synth-mixed-e1-h1-index-5",
+          "evt-s-b03-synth-mixed-e1-h1-index-6",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-104",
+          "obs-s-b03-synth-mixed-63",
+          "obs-s-b03-synth-mixed-90",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-4",
+          "tap-s-b03-synth-mixed-e1-h1-index-5",
+          "tap-s-b03-synth-mixed-e1-h1-index-6"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n005"
+        ],
+        "end_note_ids": [
+          "n006"
+        ],
+        "start_event_id": null,
+        "end_event_id": null,
+        "quarter_distance": 1.0,
+        "expected_start_ms": 15000.0,
+        "expected_end_ms": 16000.0,
+        "observed_start_ms": null,
+        "observed_end_ms": null,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": null,
+        "normalized_ioi_ratio": null,
+        "local_bpm": null,
+        "evaluable": false,
+        "reason_codes": [
+          "MISSED_ENDPOINT",
+          "WRONG_PITCH_ENDPOINT"
+        ],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-6",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-104",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-6"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n006"
+        ],
+        "end_note_ids": [
+          "n007"
+        ],
+        "start_event_id": null,
+        "end_event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+        "quarter_distance": 1.0,
+        "expected_start_ms": 16000.0,
+        "expected_end_ms": 17000.0,
+        "observed_start_ms": null,
+        "observed_end_ms": 17010.0,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": null,
+        "normalized_ioi_ratio": null,
+        "local_bpm": null,
+        "evaluable": false,
+        "reason_codes": [
+          "MISSED_ENDPOINT"
+        ],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-7",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-145",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-7"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n007"
+        ],
+        "end_note_ids": [
+          "n008"
+        ],
+        "start_event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+        "end_event_id": null,
+        "quarter_distance": 1.0,
+        "expected_start_ms": 17000.0,
+        "expected_end_ms": 18000.0,
+        "observed_start_ms": 17010.0,
+        "observed_end_ms": null,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": null,
+        "normalized_ioi_ratio": null,
+        "local_bpm": null,
+        "evaluable": false,
+        "reason_codes": [
+          "INSUFFICIENT_OBSERVATION_COVERAGE",
+          "TARGET_NOT_EVALUABLE",
+          "TRACKING_GAP",
+          "UNKNOWN_INTERVAL",
+          "UNOBSERVABLE_ENDPOINT"
+        ],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-7",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-145",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-7"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n008"
+        ],
+        "end_note_ids": [
+          "n009"
+        ],
+        "start_event_id": null,
+        "end_event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+        "quarter_distance": 1.0,
+        "expected_start_ms": 18000.0,
+        "expected_end_ms": 19000.0,
+        "observed_start_ms": null,
+        "observed_end_ms": 19045.0,
+        "expected_ioi_ms": 1000.0,
+        "observed_ioi_ms": null,
+        "normalized_ioi_ratio": null,
+        "local_bpm": null,
+        "evaluable": false,
+        "reason_codes": [
+          "INSUFFICIENT_INTERVAL_COVERAGE",
+          "INSUFFICIENT_OBSERVATION_COVERAGE",
+          "TARGET_NOT_EVALUABLE",
+          "TRACKING_GAP",
+          "UNKNOWN_INTERVAL",
+          "UNOBSERVABLE_ENDPOINT"
+        ],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-8",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-186",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-8"
+        ]
+      },
+      {
+        "start_note_ids": [
+          "n009"
+        ],
+        "end_note_ids": [
+          "n010"
+        ],
+        "start_event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+        "end_event_id": "evt-s-b03-synth-mixed-e1-h1-index-10",
+        "quarter_distance": 2.0,
+        "expected_start_ms": 19000.0,
+        "expected_end_ms": 21000.0,
+        "observed_start_ms": 19045.0,
+        "observed_end_ms": 20970.0,
+        "expected_ioi_ms": 2000.0,
+        "observed_ioi_ms": 1925.0,
+        "normalized_ioi_ratio": null,
+        "local_bpm": null,
+        "evaluable": false,
+        "reason_codes": [
+          "DEFERRED_EVENT_IN_INTERVAL"
+        ],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-10",
+          "evt-s-b03-synth-mixed-e1-h1-index-8",
+          "evt-s-b03-synth-mixed-e1-h1-index-9",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-186",
+          "obs-s-b03-synth-mixed-201",
+          "obs-s-b03-synth-mixed-226",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "tap-s-b03-synth-mixed-e1-h1-index-10",
+          "tap-s-b03-synth-mixed-e1-h1-index-8",
+          "tap-s-b03-synth-mixed-e1-h1-index-9"
+        ]
+      }
+    ],
+    "metrics": {
+      "target_bpm": 60.0,
+      "estimated_bpm": 60.40268456375839,
+      "bpm_delta": 0.4026845637583918,
+      "bpm_absolute_error": 0.4026845637583918,
+      "tempo_error_ratio": 0.006711409395973197,
+      "tempo_accuracy_ratio": 0.9932885906040269,
+      "normalized_ioi_mean": 0.9933333333333333,
+      "normalized_ioi_stddev": 0.1746106780494506,
+      "tempo_cv": 0.17578256179474894,
+      "tempo_stability_ratio": 0.8242174382052511,
+      "total_quarter_distance": 3.0,
+      "total_observed_ms": 2980.0,
+      "expected_onset_group_count": 10,
+      "expected_interval_count": 9,
+      "valid_interval_count": 3,
+      "excluded_interval_count": 6,
+      "longest_valid_run_count": 3,
+      "tempo_coverage_ratio": 0.3333333333333333,
+      "measurement_status": "limited",
+      "reason_codes": [
+        "LOW_INTERVAL_COUNT",
+        "PARTIAL_COVERAGE"
+      ]
+    }
+  },
+  "b06": null,
+  "effect": null,
+  "manifest": {
+    "schema_version": "b04-b05-handoff-manifest.v1",
+    "source_execution_sha256": "14b0d65d5c4785a6b76c665e9d78cff6e9c34eb6d63c79feef81a4246c8a4ebe",
+    "result_types": {
+      "coach_plan.json": "CoachPlan",
+      "validated_plan.json": "ValidatedPlan",
+      "command_ticket.json": "CommandTicket",
+      "application_ack.json": "ApplicationAck",
+      "intervention_record.json": "InterventionRecord"
+    },
+    "verification": {
+      "contract_validation_passed": true,
+      "identity_links_passed": true,
+      "evidence_refs_resolved": true,
+      "claims_match_evidence": true,
+      "outputs_preserved": true,
+      "dh_B06_B07_execution_performed": false
+    },
+    "files": [
+      {
+        "path": "application_ack.json",
+        "sha256": "ea6a7fb97748b1595d32ab991f4191212f86dec85fee5f72d29ae21635c897c1",
+        "bytes": 600
+      },
+      {
+        "path": "application_results.json",
+        "sha256": "88466e1ef2cbbb5eff21258ccdf20a5c38d32729021e481908f92c64201ad643",
+        "bytes": 6821
+      },
+      {
+        "path": "baseline_snapshot.json",
+        "sha256": "dc2015cfaa786481177551abb432d11c5b9ec7fb76673006791840e1d45b3107",
+        "bytes": 20590
+      },
+      {
+        "path": "coach_plan.json",
+        "sha256": "df0ba00431591bba0db235187f883f79e6461a82a33fcc6f2a0b992a6f023dea",
+        "bytes": 4540
+      },
+      {
+        "path": "command_ticket.json",
+        "sha256": "c1e9fa53907239e0696e54cf612fa04e61c18449fbd65d48e6444afe760ade30",
+        "bytes": 1556
+      },
+      {
+        "path": "evidence_index.json",
+        "sha256": "b55eea8076f5b621bf88cfcd0a3d12f428148b67dd8522c13580416fb845adc1",
+        "bytes": 90275
+      },
+      {
+        "path": "execution_context.json",
+        "sha256": "cd07cee4b5d8a4d15dee595fb3a37aa3bb4d6b7fbf401ad6835baeb6486aa292",
+        "bytes": 3708
+      },
+      {
+        "path": "intervention_record.json",
+        "sha256": "1d3e13ee8355a93b2b1d5d16e57034953aed377c6e44df4a7d733296354d5145",
+        "bytes": 1044
+      },
+      {
+        "path": "mixed_execution.json",
+        "sha256": "c952c5df79bf08956223537ce0324fdab4802b6002399e5a44802d4593f1756a",
+        "bytes": 138279
+      },
+      {
+        "path": "next_attempt_config.json",
+        "sha256": "3046fa2bf4043d0be3a8af0e6e54115ddc2709eb94d99c40c4dc02ef245bd368",
+        "bytes": 126
+      },
+      {
+        "path": "validated_plan.json",
+        "sha256": "f64655e0f0291d5205dc64f8b5af85b99e8703e3cbdbd800e6f6e5e61a514acb",
+        "bytes": 1577
+      }
+    ]
+  },
+  "identities": {
+    "context": {
+      "schema_version": "b04-b05-handoff-context.v1",
+      "case": "mixed",
+      "execution_date": "2026-12-24",
+      "exported_at": "2026-12-25T20:08:31.818003+09:00",
+      "source_data_commit": "e26d23f06323bd013f97289ca2be8e9ad6890dcf",
+      "source_execution_file": "vision/examples/outputs/assistant-coaching/mixed/session-result.json",
+      "source_execution_sha256": "14b0d65d5c4785a6b76c665e9d78cff6e9c34eb6d63c79feef81a4246c8a4ebe",
+      "model_profile": {
+        "model_id": "current-chat-assistant",
+        "transport": "manual-json-stdin",
+        "token_accounting": "unavailable; zero is a transport sentinel"
+      },
+      "execution_mode": "Current-chat model responses manually transferred to real B4/B5; real S14 JS with memory client adapters",
+      "session_id": "s-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "baseline_snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "baseline_attempt_ref": "a-b03-synth-mixed",
+      "baseline_actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+      "effective_attempt_ref": "a-b03-synth-mixed:session-test-next",
+      "effective_attempt_is_test_identifier": true,
+      "after_practice_data_available": false,
+      "applied_clock_id": "browser-b03-synth-mixed",
+      "clock_domains": {
+        "issued_at": "coordinator monotonic milliseconds",
+        "expires_at": "coordinator monotonic milliseconds",
+        "deadline": "coordinator monotonic milliseconds",
+        "applied_at_ms": "client clock_id milliseconds; controlled offline test time"
+      },
+      "initial_live": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "final_live": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed:session-test-next",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 4,
+          "end_index": 5,
+          "hint_level": 1,
+          "config_version": 2
+        },
+        "versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "applied_actual_config_ref": null,
+      "review_declaration_ref": null,
+      "downstream_limitations": [
+        "InterventionRecord is a raw S15 result, not the DH InterventionEvidence schema.",
+        "Session/baseline/clock can be joined using CommandTicket and this context.",
+        "No persisted applied actual_config_ref or standalone predeclared review was created by this run.",
+        "CoachPlan.review_criteria is preserved as originally emitted; observation gates may need a separate DH adapter.",
+        "The synthetic next-attempt identifier has no performance snapshot or measurements.",
+        "Do not use Clean as the after-attempt or compute intervention effectiveness from this packet.",
+        "Token usage is unavailable for the manual chat bridge; recorded zero is not measured usage."
+      ]
+    },
+    "command": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+    "intervention": "intervention-eb011c47f4864f2cb8d15b1041602436",
+    "decision": "coach-mixed-observable-error-pair-20261224",
+    "validation": "validation-309a4699951045d488d8955b2a6bf603",
+    "claims_checked": 11,
+    "references_checked": 4,
+    "index_checked": 7,
+    "outcomes": {
+      "waiting": "wait_for_boundary",
+      "applied": "applied",
+      "duplicate": "duplicate_ack",
+      "restored_duplicate": "duplicate_ack"
+    },
+    "commits": 1,
+    "restored_commits": 0,
+    "state_attempt": "a-b03-synth-mixed",
+    "applied_values": {
+      "bpm": 60,
+      "start_index": 4,
+      "end_index": 5,
+      "hint_level": 1,
+      "config_version": 2,
+      "phase": "running"
+    },
+    "applied_at_ms": 22100
+  },
+  "readiness": {
+    "status": "applied_evidence_pending",
+    "blockers": [
+      "ACTUAL_CONFIG_REF_MISSING",
+      "REVIEW_DECLARATION_REF_MISSING",
+      "PREDECLARED_REVIEW_MISSING",
+      "TEST_ATTEMPT_ONLY",
+      "AFTER_PRACTICE_UNAVAILABLE",
+      "FOLLOWUP_SNAPSHOT_REF_MISSING",
+      "COMPARISON_INPUTS_MISSING"
+    ],
+    "adaptation": {
+      "stage": "confirmed_applied",
+      "blockers": [
+        "ACTUAL_CONFIG_REF_MISSING",
+        "REVIEW_DECLARATION_REF_MISSING"
+      ],
+      "conflicts": [],
+      "phase": "running",
+      "fields": {
+        "intervention_id": "intervention-eb011c47f4864f2cb8d15b1041602436",
+        "command_ref": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+        "session_id": "s-b03-synth-mixed",
+        "baseline_snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+        "lifecycle": "confirmed_applied",
+        "effective_attempt_ref": "a-b03-synth-mixed:session-test-next",
+        "actual_config": {
+          "start_index": 4,
+          "end_index": 5,
+          "bpm": 60.0,
+          "hint_level": 1,
+          "config_version": 2
+        },
+        "actual_config_ref": null,
+        "applied_at_ms": 22100.0,
+        "applied_clock_id": "browser-b03-synth-mixed",
+        "review_declaration_ref": null,
+        "reconciliation_reason": "APPLIED",
+        "evidence_refs": [
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+          "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+          "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+          "command-341331c60e2f4bb5977af8ea38c2a5f9",
+          "intervention-eb011c47f4864f2cb8d15b1041602436"
+        ]
+      },
+      "supported": [
+        {
+          "criterion_id": "pair-coverage",
+          "metric_name": "evaluable_note_count",
+          "operator": "after_at_least",
+          "threshold": 2.0,
+          "required": true
+        },
+        {
+          "criterion_id": "pair-observation",
+          "metric_name": "unknown_note_count",
+          "operator": "after_at_most",
+          "threshold": 0.0,
+          "required": true
+        },
+        {
+          "criterion_id": "pair-matching",
+          "metric_name": "matched_note_ratio",
+          "operator": "after_at_least",
+          "threshold": 1.0,
+          "required": true
+        }
+      ],
+      "versions": {
+        "config_version": 2,
+        "command_epoch": 1,
+        "calibration_version": 1,
+        "geometry_version": 1
+      },
+      "baseline": {
+        "schema_version": "practice-snapshot.v1",
+        "snapshot_id": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+        "state_version": 1,
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "input_source": "camera_pose",
+        "evidence_type": "synthetic_contract_fixture",
+        "start_ms": 10000.0,
+        "end_ms": 22000.0,
+        "actual_config": {
+          "start_index": 0,
+          "end_index": 9,
+          "bpm": 60.0,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1,
+        "observation_status": "usable_provisional",
+        "observation_policy_version": "b01-policy.v1",
+        "observation_reason_codes": [
+          "TRACKING_GAP"
+        ],
+        "contact_verified": false,
+        "metrics": {
+          "evaluable_note_count": 9,
+          "excluded_note_count": 1,
+          "matched_note_count": 7,
+          "wrong_note_count": 1,
+          "missed_note_count": 1,
+          "extra_note_count": 1,
+          "unknown_note_count": 1,
+          "matched_note_ratio": 0.7777777777777778,
+          "timing_mae_ms": 49.285714285714285,
+          "timing_sample_count": 7,
+          "duration_mae_ms": null
+        },
+        "denominators": {
+          "expected_note_count": 10,
+          "evaluable_note_count": 9,
+          "excluded_note_count": 1,
+          "timing_sample_count": 7,
+          "duration_sample_count": 0
+        },
+        "formula_version": "practice-metrics.v1",
+        "alignment_policy_version": "synthetic-fixture-window250.v1",
+        "timing_policy": {
+          "policy_version": "synthetic-fixture-timing.v1",
+          "time_field": "t_ms",
+          "offset_policy": "none",
+          "offset_ms": 0.0
+        },
+        "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+        "quality_ref": "quality-a-b03-synth-mixed",
+        "metric_evidence": [
+          {
+            "metric_name": "evaluable_note_count",
+            "value": 9,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 10,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "excluded_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 10,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              7
+            ],
+            "event_ids": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "matched_note_count",
+            "value": 7,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "wrong_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              4
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-6"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-6"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "missed_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              5
+            ],
+            "event_ids": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "extra_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": null,
+            "excluded_count": null,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-5"
+            ],
+            "evidence_refs": [
+              "evt-s-b03-synth-mixed-e1-h1-index-5",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-90",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-5"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "unknown_note_count",
+            "value": 1,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 10,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              7
+            ],
+            "event_ids": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "matched_note_ratio",
+            "value": 0.7777777777777778,
+            "unit": "ratio",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 9,
+            "excluded_count": 1,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "timing_mae_ms",
+            "value": 49.285714285714285,
+            "unit": "ms",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 7,
+            "excluded_count": 3,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "timing_sample_count",
+            "value": 7,
+            "unit": "count",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 7,
+            "excluded_count": 3,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              8,
+              9
+            ],
+            "event_ids": [
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "obs-s-b03-synth-mixed-145",
+              "obs-s-b03-synth-mixed-186",
+              "obs-s-b03-synth-mixed-2",
+              "obs-s-b03-synth-mixed-20",
+              "obs-s-b03-synth-mixed-226",
+              "obs-s-b03-synth-mixed-45",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+              "tap-s-b03-synth-mixed-e1-h1-index-1",
+              "tap-s-b03-synth-mixed-e1-h1-index-10",
+              "tap-s-b03-synth-mixed-e1-h1-index-2",
+              "tap-s-b03-synth-mixed-e1-h1-index-3",
+              "tap-s-b03-synth-mixed-e1-h1-index-4",
+              "tap-s-b03-synth-mixed-e1-h1-index-6",
+              "tap-s-b03-synth-mixed-e1-h1-index-7",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ],
+            "unavailable_reason": null
+          },
+          {
+            "metric_name": "duration_mae_ms",
+            "value": null,
+            "unit": "ms",
+            "formula_version": "practice-metrics.v1",
+            "input_source": "camera_pose",
+            "denominator": 0,
+            "excluded_count": 10,
+            "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "quality_ref": "quality-a-b03-synth-mixed",
+            "actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+            "note_indices": [],
+            "event_ids": [],
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:config:1"
+            ],
+            "unavailable_reason": "PRESS_RELEASE_NOT_DEFINED"
+          }
+        ],
+        "unavailable_metrics": [
+          {
+            "metric_name": "duration_mae_ms",
+            "reason_code": "PRESS_RELEASE_NOT_DEFINED",
+            "input_source": "camera_pose",
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment"
+            ]
+          }
+        ],
+        "previous_snapshot_ref": null,
+        "intervention_refs": [],
+        "evidence_refs": [
+          "coverage-a-b03-synth-mixed",
+          "evt-s-b03-synth-mixed-e1-h1-index-1",
+          "evt-s-b03-synth-mixed-e1-h1-index-10",
+          "evt-s-b03-synth-mixed-e1-h1-index-2",
+          "evt-s-b03-synth-mixed-e1-h1-index-3",
+          "evt-s-b03-synth-mixed-e1-h1-index-4",
+          "evt-s-b03-synth-mixed-e1-h1-index-5",
+          "evt-s-b03-synth-mixed-e1-h1-index-6",
+          "evt-s-b03-synth-mixed-e1-h1-index-7",
+          "evt-s-b03-synth-mixed-e1-h1-index-8",
+          "evt-s-b03-synth-mixed-e1-h1-index-9",
+          "geometry-1",
+          "obs-s-b03-synth-mixed-104",
+          "obs-s-b03-synth-mixed-145",
+          "obs-s-b03-synth-mixed-186",
+          "obs-s-b03-synth-mixed-2",
+          "obs-s-b03-synth-mixed-20",
+          "obs-s-b03-synth-mixed-201",
+          "obs-s-b03-synth-mixed-226",
+          "obs-s-b03-synth-mixed-45",
+          "obs-s-b03-synth-mixed-63",
+          "obs-s-b03-synth-mixed-90",
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+          "tap-s-b03-synth-mixed-e1-h1-index-1",
+          "tap-s-b03-synth-mixed-e1-h1-index-10",
+          "tap-s-b03-synth-mixed-e1-h1-index-2",
+          "tap-s-b03-synth-mixed-e1-h1-index-3",
+          "tap-s-b03-synth-mixed-e1-h1-index-4",
+          "tap-s-b03-synth-mixed-e1-h1-index-5",
+          "tap-s-b03-synth-mixed-e1-h1-index-6",
+          "tap-s-b03-synth-mixed-e1-h1-index-7",
+          "tap-s-b03-synth-mixed-e1-h1-index-8",
+          "tap-s-b03-synth-mixed-e1-h1-index-9"
+        ]
+      },
+      "test_attempt": true,
+      "after_available": false
+    },
+    "request": null
+  },
+  "handoff_sha256": {
+    "application_ack.json": "ea6a7fb97748b1595d32ab991f4191212f86dec85fee5f72d29ae21635c897c1",
+    "application_results.json": "88466e1ef2cbbb5eff21258ccdf20a5c38d32729021e481908f92c64201ad643",
+    "baseline_snapshot.json": "dc2015cfaa786481177551abb432d11c5b9ec7fb76673006791840e1d45b3107",
+    "coach_plan.json": "df0ba00431591bba0db235187f883f79e6461a82a33fcc6f2a0b992a6f023dea",
+    "command_ticket.json": "c1e9fa53907239e0696e54cf612fa04e61c18449fbd65d48e6444afe760ade30",
+    "evidence_index.json": "b55eea8076f5b621bf88cfcd0a3d12f428148b67dd8522c13580416fb845adc1",
+    "execution_context.json": "cd07cee4b5d8a4d15dee595fb3a37aa3bb4d6b7fbf401ad6835baeb6486aa292",
+    "intervention_record.json": "1d3e13ee8355a93b2b1d5d16e57034953aed377c6e44df4a7d733296354d5145",
+    "manifest.json": "4a266a7ce6984359cbade2518ce19137ec80a37a02e67e07c95e9144ce8c9006",
+    "mixed_execution.json": "c952c5df79bf08956223537ce0324fdab4802b6002399e5a44802d4593f1756a",
+    "next_attempt_config.json": "3046fa2bf4043d0be3a8af0e6e54115ddc2709eb94d99c40c4dc02ef245bd368",
+    "README.md": "6ba93195f38d0c6717a7780423da1ff151f54d2c1cbdac2b266c1693d1b75aea",
+    "validated_plan.json": "f64655e0f0291d5205dc64f8b5af85b99e8703e3cbdbd800e6f6e5e61a514acb"
+  },
+  "b07": {
+    "request": {
+      "composition": {
+        "report_request": {
+          "report_id": "final-mixed",
+          "session_id": "s-b03-synth-mixed",
+          "attempt_ids": [
+            "a-b03-synth-mixed"
+          ],
+          "purpose": "offline-validation"
+        },
+        "evidence_bundle": {
+          "schema_version": "report-evidence-bundle.v1",
+          "session_id": "s-b03-synth-mixed",
+          "attempt_ids": [
+            "a-b03-synth-mixed"
+          ],
+          "references": [
+            {
+              "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "evidence_kind": "practice_snapshot",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "evidence_kind": "hand_evaluation",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "evidence_kind": "tempo_evaluation",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "coach-mixed-observable-error-pair-20261224",
+              "evidence_kind": "coach_plan",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "validation-309a4699951045d488d8955b2a6bf603",
+              "evidence_kind": "validated_plan",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+              "evidence_kind": "command_ticket",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+              "evidence_kind": "application_ack",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "intervention-eb011c47f4864f2cb8d15b1041602436",
+              "evidence_kind": "intervention_record",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "evidence_kind": "execution_context",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            },
+            {
+              "evidence_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "evidence_kind": "evidence_index",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ]
+            }
+          ]
+        },
+        "policy": {
+          "policy_version": "final-offline.v1",
+          "included_sections": [
+            "summary",
+            "observations",
+            "uncertainties",
+            "actual_actions",
+            "changes",
+            "next_practice"
+          ],
+          "language": "ko",
+          "generation_mode": "template",
+          "require_evidence_refs": true,
+          "allow_unverified_contact_claims": false,
+          "allow_unverified_ability_claims": false,
+          "allow_unverified_causal_claims": false
+        }
+      }
+    },
+    "api": {
+      "status": "success",
+      "data": {
+        "report": {
+          "schema_version": "verified-report.v1",
+          "report_id": "final-mixed",
+          "session_id": "s-b03-synth-mixed",
+          "attempt_ids": [
+            "a-b03-synth-mixed"
+          ],
+          "policy_version": "final-offline.v1",
+          "verified_claims": [
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:evaluable_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능 음표 수: 9개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "evaluable_note_count",
+              "value": 9.0,
+              "unit": "count",
+              "denominator": 10,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:excluded_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 제외 음표 수: 1개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "excluded_note_count",
+              "value": 1.0,
+              "unit": "count",
+              "denominator": 10,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 일치 음표 수: 7개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "matched_note_count",
+              "value": 7.0,
+              "unit": "count",
+              "denominator": 9,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:wrong_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 잘못된 음표 수: 1개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "wrong_note_count",
+              "value": 1.0,
+              "unit": "count",
+              "denominator": 9,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:missed_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 누락 음표 수: 1개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "missed_note_count",
+              "value": 1.0,
+              "unit": "count",
+              "denominator": 9,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:extra_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 추가 가상 입력 수: 1개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "extra_note_count",
+              "value": 1.0,
+              "unit": "count",
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:unknown_note_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "unknown_note_count",
+              "value": 1.0,
+              "unit": "count",
+              "denominator": 10,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_ratio",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "matched_note_ratio",
+              "value": 0.7777777777777778,
+              "unit": "ratio",
+              "denominator": 9,
+              "excluded_count": 1,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_mae_ms",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "timing_mae_ms",
+              "value": 49.285714285714285,
+              "unit": "ms",
+              "denominator": 7,
+              "excluded_count": 3,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_sample_count",
+              "claim_type": "numeric_fact",
+              "section": "observations",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 유효 타이밍 표본 수: 7개.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "timing_sample_count",
+              "value": 7.0,
+              "unit": "count",
+              "denominator": 7,
+              "excluded_count": 3,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:duration_mae_ms",
+              "claim_type": "numeric_fact",
+              "section": "uncertainties",
+              "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": "duration_mae_ms",
+              "value": null,
+              "unit": "ms",
+              "denominator": 0,
+              "excluded_count": 10,
+              "unavailable_reason": "PRESS_RELEASE_NOT_DEFINED"
+            },
+            {
+              "claim_id": "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:CAMERA_PROVISIONAL_INPUT",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "카메라 기반 잠정 가상 입력을 분석한 결과입니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:NO_NUMERIC_COMPARISON_FACTS",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "현재 근거로 보고할 수 있는 비교 수치가 없습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:NO_RESOLVED_COMPARISON_EVIDENCE",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "확인할 수 있는 개입 전후 비교 근거가 없습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "산출 불가 지표는 0으로 대체하지 않았습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:OBSERVATION_EXCLUSIONS_PRESENT",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:REPORT_EVIDENCE_INCOMPLETE",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "보고서 작성에 필요한 일부 근거를 확인할 수 없습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:SYNTHETIC_REPORT_ONLY",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "limitation:UNAVAILABLE_METRICS_PRESENT",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "현재 근거로 산출할 수 없는 지표가 있습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "missing-evidence:1",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "손별 지표 미측정. 손별 평가 원본이나 연결 근거를 확인할 수 없습니다. 근거 종류: hand_evaluation. 참조: synthetic_contract_fixture:a-b03-synth-mixed:snapshot. 사유: HAND_EVALUATION_MISSING.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "external:issued:07df2ccc275e6bbe8e175f415d5c4528a8c7893bdfc3c6153552c14ca1fd39e6",
+              "claim_type": "actual_action",
+              "section": "actual_actions",
+              "statement": "B-05가 연습 명령을 발행했습니다. 발행 시점의 상태는 적용 대기입니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "external:focus:976ec4615dc3b4319d1a87984c6f62bc12a1b0e92d7a63d035c99eb547c9918b",
+              "claim_type": "observation",
+              "section": "observations",
+              "statement": "코치는 관측이 가능한 5~6번째 음표를 집중 연습 대상으로 선정했습니다. 5번째 E4 대신 G4 입력, 6번째 D4 입력 누락이 확인됐습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+                "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+                "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "quality-a-b03-synth-mixed"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "external:applied:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+              "claim_type": "actual_action",
+              "section": "actual_actions",
+              "statement": "명령 적용이 확인됐습니다. 변경 전 60 BPM, 1~10번째 음표, 힌트 1단계(v1), 변경 후 60 BPM, 5~6번째 음표, 힌트 1단계(v2)입니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "external:readiness:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "B-06 재평가 상태는 적용 근거 보완 대기입니다. 이 인계 자료에서 개입 효과는 미측정입니다. 후속 연주 기록이 없습니다. 다음 시도 ID는 시험용입니다. 적용 설정의 저장 참조가 없습니다. 사전 선언 참조가 없습니다. 사전 선언 원본을 확인하지 못했습니다. 후속 연습 스냅샷이 연결되지 않았습니다. 비교 실행 정보는 제공되지 않았습니다.",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "evaluation:tempo:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+              "claim_type": "observation",
+              "section": "observations",
+              "statement": "시도 a-b03-synth-mixed · 목표 60 BPM. 추정 60.40 BPM, 상대 BPM 오차 0.67%, 템포 정확도 99.33%, 템포 변동계수 0.1758, 템포 안정성 82.42%. 평가 가능 간격 3/9개(33.33%).",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "quality-a-b03-synth-mixed"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            },
+            {
+              "claim_id": "evaluation:tempo-limits:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+              "claim_type": "uncertainty",
+              "section": "uncertainties",
+              "statement": "시도 a-b03-synth-mixed · 일부 간격 또는 적은 표본에서 얻은 값이므로 전체 연주로 일반화할 수 없습니다. LOW_INTERVAL_COUNT, PARTIAL_COVERAGE, DEFERRED_EVENT_IN_INTERVAL, EXTRA_EVENT_IN_INTERVAL, INSUFFICIENT_INTERVAL_COVERAGE, INSUFFICIENT_OBSERVATION_COVERAGE, MISSED_ENDPOINT, TARGET_NOT_EVALUABLE, TRACKING_GAP, UNKNOWN_INTERVAL, UNOBSERVABLE_ENDPOINT, WRONG_PITCH_ENDPOINT",
+              "session_id": "s-b03-synth-mixed",
+              "attempt_ids": [
+                "a-b03-synth-mixed"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "quality-a-b03-synth-mixed"
+              ],
+              "metric_name": null,
+              "value": null,
+              "unit": null,
+              "denominator": null,
+              "excluded_count": null,
+              "unavailable_reason": null
+            }
+          ],
+          "omitted_claims": [],
+          "verification_findings": [
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:evaluable_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:excluded_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:wrong_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:missed_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:extra_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:unknown_note_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_ratio",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_mae_ms",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_sample_count",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:duration_mae_ms",
+              "status": "supported",
+              "reason_codes": [
+                "NUMERIC_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:CAMERA_PROVISIONAL_INPUT",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:NO_NUMERIC_COMPARISON_FACTS",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:NO_RESOLVED_COMPARISON_EVIDENCE",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:OBSERVATION_EXCLUSIONS_PRESENT",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:REPORT_EVIDENCE_INCOMPLETE",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:SYNTHETIC_REPORT_ONLY",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "limitation:UNAVAILABLE_METRICS_PRESENT",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+              ]
+            },
+            {
+              "claim_id": "missing-evidence:1",
+              "status": "supported",
+              "reason_codes": [
+                "LIMITATION_CLAIM_VERIFIED"
+              ],
+              "evidence_refs": []
+            },
+            {
+              "claim_id": "external:issued:07df2ccc275e6bbe8e175f415d5c4528a8c7893bdfc3c6153552c14ca1fd39e6",
+              "status": "supported",
+              "reason_codes": [
+                "EXTERNAL_ACTION_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9"
+              ]
+            },
+            {
+              "claim_id": "external:focus:976ec4615dc3b4319d1a87984c6f62bc12a1b0e92d7a63d035c99eb547c9918b",
+              "status": "supported",
+              "reason_codes": [
+                "EXTERNAL_SOURCE_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+                "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+                "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "quality-a-b03-synth-mixed"
+              ]
+            },
+            {
+              "claim_id": "external:applied:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+              "status": "supported",
+              "reason_codes": [
+                "EXTERNAL_ACTION_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436"
+              ]
+            },
+            {
+              "claim_id": "external:readiness:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+              "status": "supported",
+              "reason_codes": [
+                "EXTERNAL_SOURCE_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "coach-mixed-observable-error-pair-20261224",
+                "validation-309a4699951045d488d8955b2a6bf603",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436"
+              ]
+            },
+            {
+              "claim_id": "evaluation:tempo:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+              "status": "supported",
+              "reason_codes": [
+                "EVALUATION_EVIDENCE_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "quality-a-b03-synth-mixed"
+              ]
+            },
+            {
+              "claim_id": "evaluation:tempo-limits:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+              "status": "supported",
+              "reason_codes": [
+                "EVALUATION_EVIDENCE_VERIFIED"
+              ],
+              "evidence_refs": [
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "quality-a-b03-synth-mixed"
+              ]
+            }
+          ],
+          "rendered_sections": [
+            {
+              "section": "summary",
+              "title": "연습 분석 요약",
+              "lines": [
+                "확인된 근거만 정리한 제한적 보고서입니다. 검증되지 않은 주장은 제외되었습니다. 합성 자료가 포함되어 있으며 실제 연주 성능을 입증하지 않습니다."
+              ],
+              "claim_ids": [],
+              "evidence_refs": [
+                "coach-mixed-observable-error-pair-20261224",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436",
+                "quality-a-b03-synth-mixed",
+                "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+                "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+                "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "validation-309a4699951045d488d8955b2a6bf603"
+              ]
+            },
+            {
+              "section": "observations",
+              "title": "관측된 연습 결과",
+              "lines": [
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능 음표 수: 9개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 제외 음표 수: 1개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 일치 음표 수: 7개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 잘못된 음표 수: 1개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 누락 음표 수: 1개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 추가 가상 입력 수: 1개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.",
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 유효 타이밍 표본 수: 7개.",
+                "코치는 관측이 가능한 5~6번째 음표를 집중 연습 대상으로 선정했습니다. 5번째 E4 대신 G4 입력, 6번째 D4 입력 누락이 확인됐습니다.",
+                "시도 a-b03-synth-mixed · 목표 60 BPM. 추정 60.40 BPM, 상대 BPM 오차 0.67%, 템포 정확도 99.33%, 템포 변동계수 0.1758, 템포 안정성 82.42%. 평가 가능 간격 3/9개(33.33%)."
+              ],
+              "claim_ids": [
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:evaluable_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:excluded_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:wrong_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:missed_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:extra_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:unknown_note_count",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_ratio",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_mae_ms",
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_sample_count",
+                "external:focus:976ec4615dc3b4319d1a87984c6f62bc12a1b0e92d7a63d035c99eb547c9918b",
+                "evaluation:tempo:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973"
+              ],
+              "evidence_refs": [
+                "coach-mixed-observable-error-pair-20261224",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "quality-a-b03-synth-mixed",
+                "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+                "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+                "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "validation-309a4699951045d488d8955b2a6bf603"
+              ]
+            },
+            {
+              "section": "uncertainties",
+              "title": "관측 및 평가의 제한 사항",
+              "lines": [
+                "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+                "현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.",
+                "카메라 기반 잠정 가상 입력을 분석한 결과입니다.",
+                "관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.",
+                "현재 근거로 보고할 수 있는 비교 수치가 없습니다.",
+                "확인할 수 있는 개입 전후 비교 근거가 없습니다.",
+                "산출 불가 지표는 0으로 대체하지 않았습니다.",
+                "일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.",
+                "실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.",
+                "보고서 작성에 필요한 일부 근거를 확인할 수 없습니다.",
+                "합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.",
+                "현재 근거로 산출할 수 없는 지표가 있습니다.",
+                "손별 지표 미측정. 손별 평가 원본이나 연결 근거를 확인할 수 없습니다. 근거 종류: hand_evaluation. 참조: synthetic_contract_fixture:a-b03-synth-mixed:snapshot. 사유: HAND_EVALUATION_MISSING.",
+                "B-06 재평가 상태는 적용 근거 보완 대기입니다. 이 인계 자료에서 개입 효과는 미측정입니다. 후속 연주 기록이 없습니다. 다음 시도 ID는 시험용입니다. 적용 설정의 저장 참조가 없습니다. 사전 선언 참조가 없습니다. 사전 선언 원본을 확인하지 못했습니다. 후속 연습 스냅샷이 연결되지 않았습니다. 비교 실행 정보는 제공되지 않았습니다.",
+                "시도 a-b03-synth-mixed · 일부 간격 또는 적은 표본에서 얻은 값이므로 전체 연주로 일반화할 수 없습니다. LOW_INTERVAL_COUNT, PARTIAL_COVERAGE, DEFERRED_EVENT_IN_INTERVAL, EXTRA_EVENT_IN_INTERVAL, INSUFFICIENT_INTERVAL_COVERAGE, INSUFFICIENT_OBSERVATION_COVERAGE, MISSED_ENDPOINT, TARGET_NOT_EVALUABLE, TRACKING_GAP, UNKNOWN_INTERVAL, UNOBSERVABLE_ENDPOINT, WRONG_PITCH_ENDPOINT"
+              ],
+              "claim_ids": [
+                "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:duration_mae_ms",
+                "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+                "limitation:CAMERA_PROVISIONAL_INPUT",
+                "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+                "limitation:NO_NUMERIC_COMPARISON_FACTS",
+                "limitation:NO_RESOLVED_COMPARISON_EVIDENCE",
+                "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+                "limitation:OBSERVATION_EXCLUSIONS_PRESENT",
+                "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+                "limitation:REPORT_EVIDENCE_INCOMPLETE",
+                "limitation:SYNTHETIC_REPORT_ONLY",
+                "limitation:UNAVAILABLE_METRICS_PRESENT",
+                "missing-evidence:1",
+                "external:readiness:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+                "evaluation:tempo-limits:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973"
+              ],
+              "evidence_refs": [
+                "coach-mixed-observable-error-pair-20261224",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436",
+                "quality-a-b03-synth-mixed",
+                "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "validation-309a4699951045d488d8955b2a6bf603"
+              ]
+            },
+            {
+              "section": "actual_actions",
+              "title": "명령 발행 및 적용 상태",
+              "lines": [
+                "B-05가 연습 명령을 발행했습니다. 발행 시점의 상태는 적용 대기입니다.",
+                "명령 적용이 확인됐습니다. 변경 전 60 BPM, 1~10번째 음표, 힌트 1단계(v1), 변경 후 60 BPM, 5~6번째 음표, 힌트 1단계(v2)입니다."
+              ],
+              "claim_ids": [
+                "external:issued:07df2ccc275e6bbe8e175f415d5c4528a8c7893bdfc3c6153552c14ca1fd39e6",
+                "external:applied:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31"
+              ],
+              "evidence_refs": [
+                "coach-mixed-observable-error-pair-20261224",
+                "command-341331c60e2f4bb5977af8ea38c2a5f9",
+                "intervention-eb011c47f4864f2cb8d15b1041602436",
+                "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+                "validation-309a4699951045d488d8955b2a6bf603"
+              ]
+            },
+            {
+              "section": "changes",
+              "title": "개입 전후 비교",
+              "lines": [
+                "검증된 비교 수치가 없습니다."
+              ],
+              "claim_ids": [],
+              "evidence_refs": []
+            },
+            {
+              "section": "next_practice",
+              "title": "다음 연습 안내",
+              "lines": [
+                "검증된 다음 연습 추천 근거가 없습니다."
+              ],
+              "claim_ids": [],
+              "evidence_refs": []
+            }
+          ],
+          "evidence_refs": [
+            "coach-mixed-observable-error-pair-20261224",
+            "command-341331c60e2f4bb5977af8ea38c2a5f9",
+            "intervention-eb011c47f4864f2cb8d15b1041602436",
+            "quality-a-b03-synth-mixed",
+            "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+            "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+            "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+            "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+            "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+            "validation-309a4699951045d488d8955b2a6bf603"
+          ],
+          "delivery_state": "not_attempted"
+        },
+        "composition_outcome": "limited_report",
+        "verification_outcome": "partially_supported",
+        "newly_stored": true
+      },
+      "diagnostics": {
+        "validate_request": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "before_s18": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "S-18": {
+          "status": "success",
+          "error_code": null,
+          "reason": "limited_report",
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "after_s18": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "S-19": {
+          "status": "success",
+          "error_code": null,
+          "reason": "partially_supported",
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "after_s19": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "before_persist": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "persist_report": {
+          "status": "success",
+          "error_code": null,
+          "reason": "REPORT_STORED",
+          "retryable": false,
+          "duration_ms": null,
+          "count": 1
+        },
+        "before_return": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": null
+        },
+        "S-18.assemble_report_evidence": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 9
+        },
+        "S-18.render_numeric_facts": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 11
+        },
+        "S-18.generate_explanations": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 29
+        },
+        "S-18.separate_facts_and_hypotheses": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 29
+        },
+        "S-19.verify_numeric_claims": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 11
+        },
+        "S-19.verify_action_and_scope_claims": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 2
+        },
+        "S-19.review_unsupported_explanations": {
+          "status": "success",
+          "error_code": null,
+          "reason": null,
+          "retryable": false,
+          "duration_ms": null,
+          "count": 16
+        },
+        "S-19.deliver_verified_sections": {
+          "status": "success",
+          "error_code": null,
+          "reason": "STRUCTURED_REPORT_READY",
+          "retryable": false,
+          "duration_ms": null,
+          "count": 6
+        }
+      },
+      "outcome": "partially_supported"
+    },
+    "persisted_and_reopened": true,
+    "idempotent_retry": true,
+    "external_audit": [
+      {
+        "claim_id": "external:issued:07df2ccc275e6bbe8e175f415d5c4528a8c7893bdfc3c6153552c14ca1fd39e6",
+        "status": "supported",
+        "reason_codes": [
+          "EXTERNAL_SOURCE_VERIFIED"
+        ],
+        "evidence_refs": [
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "coach-mixed-observable-error-pair-20261224",
+          "validation-309a4699951045d488d8955b2a6bf603",
+          "command-341331c60e2f4bb5977af8ea38c2a5f9"
+        ]
+      },
+      {
+        "claim_id": "external:focus:976ec4615dc3b4319d1a87984c6f62bc12a1b0e92d7a63d035c99eb547c9918b",
+        "status": "supported",
+        "reason_codes": [
+          "EXTERNAL_SOURCE_VERIFIED"
+        ],
+        "evidence_refs": [
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "coach-mixed-observable-error-pair-20261224",
+          "validation-309a4699951045d488d8955b2a6bf603",
+          "command-341331c60e2f4bb5977af8ea38c2a5f9",
+          "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+          "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+          "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "quality-a-b03-synth-mixed"
+        ]
+      },
+      {
+        "claim_id": "external:applied:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+        "status": "supported",
+        "reason_codes": [
+          "EXTERNAL_SOURCE_VERIFIED"
+        ],
+        "evidence_refs": [
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "coach-mixed-observable-error-pair-20261224",
+          "validation-309a4699951045d488d8955b2a6bf603",
+          "command-341331c60e2f4bb5977af8ea38c2a5f9",
+          "intervention-eb011c47f4864f2cb8d15b1041602436"
+        ]
+      },
+      {
+        "claim_id": "external:readiness:6da295228c0bb4e7d724013769c73ae892628fb6c138a0326c2d2e96afa1fa31",
+        "status": "supported",
+        "reason_codes": [
+          "EXTERNAL_SOURCE_VERIFIED"
+        ],
+        "evidence_refs": [
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "coach-mixed-observable-error-pair-20261224",
+          "validation-309a4699951045d488d8955b2a6bf603",
+          "command-341331c60e2f4bb5977af8ea38c2a5f9",
+          "intervention-eb011c47f4864f2cb8d15b1041602436"
+        ]
+      }
+    ]
+  }
+}

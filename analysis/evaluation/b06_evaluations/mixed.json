@@ -1,0 +1,1074 @@
+{
+  "source": "original B03 mixed",
+  "hands": null,
+  "tempo": {
+    "target_bpm": 60.0,
+    "estimated_bpm": 60.40268456375839,
+    "bpm_delta": 0.4026845637583918,
+    "bpm_absolute_error": 0.4026845637583918,
+    "tempo_error_ratio": 0.006711409395973197,
+    "tempo_accuracy_ratio": 0.9932885906040269,
+    "normalized_ioi_mean": 0.9933333333333333,
+    "normalized_ioi_stddev": 0.1746106780494506,
+    "tempo_cv": 0.17578256179474894,
+    "tempo_stability_ratio": 0.8242174382052511,
+    "total_quarter_distance": 3.0,
+    "total_observed_ms": 2980.0,
+    "expected_onset_group_count": 10,
+    "expected_interval_count": 9,
+    "valid_interval_count": 3,
+    "excluded_interval_count": 6,
+    "longest_valid_run_count": 3,
+    "tempo_coverage_ratio": 0.3333333333333333,
+    "measurement_status": "limited",
+    "reason_codes": [
+      "LOW_INTERVAL_COUNT",
+      "PARTIAL_COVERAGE"
+    ]
+  },
+  "api": {
+    "status": "success",
+    "data": {
+      "report": {
+        "schema_version": "verified-report.v1",
+        "report_id": "mixed-metrics",
+        "session_id": "s-b03-synth-mixed",
+        "attempt_ids": [
+          "a-b03-synth-mixed"
+        ],
+        "policy_version": "offline.v1",
+        "verified_claims": [
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:evaluable_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능 음표 수: 9개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "evaluable_note_count",
+            "value": 9.0,
+            "unit": "count",
+            "denominator": 10,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:excluded_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 제외 음표 수: 1개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "excluded_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": 10,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 일치 음표 수: 7개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "matched_note_count",
+            "value": 7.0,
+            "unit": "count",
+            "denominator": 9,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:wrong_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 잘못된 음표 수: 1개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "wrong_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": 9,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:missed_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 누락 음표 수: 1개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "missed_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": 9,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:extra_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 추가 가상 입력 수: 1개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "extra_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:unknown_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "unknown_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": 10,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_ratio",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "matched_note_ratio",
+            "value": 0.7777777777777778,
+            "unit": "ratio",
+            "denominator": 9,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_mae_ms",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "timing_mae_ms",
+            "value": 49.285714285714285,
+            "unit": "ms",
+            "denominator": 7,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_sample_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 유효 타이밍 표본 수: 7개.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "timing_sample_count",
+            "value": 7.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:duration_mae_ms",
+            "claim_type": "numeric_fact",
+            "section": "uncertainties",
+            "statement": "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": "duration_mae_ms",
+            "value": null,
+            "unit": "ms",
+            "denominator": 0,
+            "excluded_count": 10,
+            "unavailable_reason": "PRESS_RELEASE_NOT_DEFINED"
+          },
+          {
+            "claim_id": "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:CAMERA_PROVISIONAL_INPUT",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "카메라 기반 잠정 가상 입력을 분석한 결과입니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:NO_NUMERIC_COMPARISON_FACTS",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "현재 근거로 보고할 수 있는 비교 수치가 없습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:NO_RESOLVED_COMPARISON_EVIDENCE",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "확인할 수 있는 개입 전후 비교 근거가 없습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "산출 불가 지표는 0으로 대체하지 않았습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:OBSERVATION_EXCLUSIONS_PRESENT",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:ORIGINAL_APPLICATION_ACK_NOT_RESOLVED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:REPORT_EVIDENCE_INCOMPLETE",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "보고서 작성에 필요한 일부 근거를 확인할 수 없습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:SYNTHETIC_REPORT_ONLY",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:UNAVAILABLE_METRICS_PRESENT",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "현재 근거로 산출할 수 없는 지표가 있습니다.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "missing-evidence:1",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "손별 지표 미측정. 손별 평가 원본이나 연결 근거를 확인할 수 없습니다. 근거 종류: hand_evaluation. 참조: synthetic_contract_fixture:a-b03-synth-mixed:snapshot. 사유: HAND_EVALUATION_MISSING.",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:tempo:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 a-b03-synth-mixed · 목표 60 BPM. 추정 60.40 BPM, 상대 BPM 오차 0.67%, 템포 정확도 99.33%, 템포 변동계수 0.1758, 템포 안정성 82.42%. 평가 가능 간격 3/9개(33.33%).",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "quality-a-b03-synth-mixed"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:tempo-limits:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "시도 a-b03-synth-mixed · 일부 간격 또는 적은 표본에서 얻은 값이므로 전체 연주로 일반화할 수 없습니다. LOW_INTERVAL_COUNT, PARTIAL_COVERAGE, DEFERRED_EVENT_IN_INTERVAL, EXTRA_EVENT_IN_INTERVAL, INSUFFICIENT_INTERVAL_COVERAGE, INSUFFICIENT_OBSERVATION_COVERAGE, MISSED_ENDPOINT, TARGET_NOT_EVALUABLE, TRACKING_GAP, UNKNOWN_INTERVAL, UNOBSERVABLE_ENDPOINT, WRONG_PITCH_ENDPOINT",
+            "session_id": "s-b03-synth-mixed",
+            "attempt_ids": [
+              "a-b03-synth-mixed"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "quality-a-b03-synth-mixed"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          }
+        ],
+        "omitted_claims": [],
+        "verification_findings": [
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:evaluable_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:excluded_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:wrong_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:missed_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:extra_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:unknown_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_ratio",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_mae_ms",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_sample_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:duration_mae_ms",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:CAMERA_PROVISIONAL_INPUT",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:NO_NUMERIC_COMPARISON_FACTS",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:NO_RESOLVED_COMPARISON_EVIDENCE",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:OBSERVATION_EXCLUSIONS_PRESENT",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:ORIGINAL_APPLICATION_ACK_NOT_RESOLVED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:REPORT_EVIDENCE_INCOMPLETE",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:SYNTHETIC_REPORT_ONLY",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "limitation:UNAVAILABLE_METRICS_PRESENT",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "claim_id": "missing-evidence:1",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": []
+          },
+          {
+            "claim_id": "evaluation:tempo:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "quality-a-b03-synth-mixed"
+            ]
+          },
+          {
+            "claim_id": "evaluation:tempo-limits:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "quality-a-b03-synth-mixed"
+            ]
+          }
+        ],
+        "rendered_sections": [
+          {
+            "section": "summary",
+            "title": "연습 분석 요약",
+            "lines": [
+              "확인된 근거만 정리한 제한적 보고서입니다. 검증되지 않은 주장은 제외되었습니다. 합성 자료가 포함되어 있으며 실제 연주 성능을 입증하지 않습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "section": "observations",
+            "title": "관측된 연습 결과",
+            "lines": [
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능 음표 수: 9개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 제외 음표 수: 1개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 일치 음표 수: 7개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 잘못된 음표 수: 1개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 누락 음표 수: 1개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 추가 가상 입력 수: 1개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.",
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 유효 타이밍 표본 수: 7개.",
+              "시도 a-b03-synth-mixed · 목표 60 BPM. 추정 60.40 BPM, 상대 BPM 오차 0.67%, 템포 정확도 99.33%, 템포 변동계수 0.1758, 템포 안정성 82.42%. 평가 가능 간격 3/9개(33.33%)."
+            ],
+            "claim_ids": [
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:evaluable_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:excluded_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:wrong_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:missed_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:extra_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:unknown_note_count",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:matched_note_ratio",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_mae_ms",
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:timing_sample_count",
+              "evaluation:tempo:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973"
+            ],
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "section": "uncertainties",
+            "title": "관측 및 평가의 제한 사항",
+            "lines": [
+              "[합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+              "현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.",
+              "카메라 기반 잠정 가상 입력을 분석한 결과입니다.",
+              "관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.",
+              "현재 근거로 보고할 수 있는 비교 수치가 없습니다.",
+              "확인할 수 있는 개입 전후 비교 근거가 없습니다.",
+              "산출 불가 지표는 0으로 대체하지 않았습니다.",
+              "일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.",
+              "원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.",
+              "실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.",
+              "보고서 작성에 필요한 일부 근거를 확인할 수 없습니다.",
+              "합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.",
+              "현재 근거로 산출할 수 없는 지표가 있습니다.",
+              "손별 지표 미측정. 손별 평가 원본이나 연결 근거를 확인할 수 없습니다. 근거 종류: hand_evaluation. 참조: synthetic_contract_fixture:a-b03-synth-mixed:snapshot. 사유: HAND_EVALUATION_MISSING.",
+              "시도 a-b03-synth-mixed · 일부 간격 또는 적은 표본에서 얻은 값이므로 전체 연주로 일반화할 수 없습니다. LOW_INTERVAL_COUNT, PARTIAL_COVERAGE, DEFERRED_EVENT_IN_INTERVAL, EXTRA_EVENT_IN_INTERVAL, INSUFFICIENT_INTERVAL_COVERAGE, INSUFFICIENT_OBSERVATION_COVERAGE, MISSED_ENDPOINT, TARGET_NOT_EVALUABLE, TRACKING_GAP, UNKNOWN_INTERVAL, UNOBSERVABLE_ENDPOINT, WRONG_PITCH_ENDPOINT"
+            ],
+            "claim_ids": [
+              "practice:synthetic_contract_fixture:a-b03-synth-mixed:snapshot:duration_mae_ms",
+              "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+              "limitation:CAMERA_PROVISIONAL_INPUT",
+              "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+              "limitation:NO_NUMERIC_COMPARISON_FACTS",
+              "limitation:NO_RESOLVED_COMPARISON_EVIDENCE",
+              "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+              "limitation:OBSERVATION_EXCLUSIONS_PRESENT",
+              "limitation:ORIGINAL_APPLICATION_ACK_NOT_RESOLVED",
+              "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+              "limitation:REPORT_EVIDENCE_INCOMPLETE",
+              "limitation:SYNTHETIC_REPORT_ONLY",
+              "limitation:UNAVAILABLE_METRICS_PRESENT",
+              "missing-evidence:1",
+              "evaluation:tempo-limits:2f6ffab75efa72b3f6a447872fb1b417e4b34f4212519e837bc97ac331295973"
+            ],
+            "evidence_refs": [
+              "quality-a-b03-synth-mixed",
+              "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+              "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+            ]
+          },
+          {
+            "section": "actual_actions",
+            "title": "실제 적용된 조치",
+            "lines": [
+              "독립적으로 확인된 실제 조치 근거가 없습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": []
+          },
+          {
+            "section": "changes",
+            "title": "개입 전후 비교",
+            "lines": [
+              "검증된 비교 수치가 없습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": []
+          },
+          {
+            "section": "next_practice",
+            "title": "다음 연습 안내",
+            "lines": [
+              "검증된 다음 연습 추천 근거가 없습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": []
+          }
+        ],
+        "evidence_refs": [
+          "quality-a-b03-synth-mixed",
+          "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot"
+        ],
+        "delivery_state": "not_attempted"
+      },
+      "composition_outcome": "limited_report",
+      "verification_outcome": "partially_supported",
+      "newly_stored": true
+    },
+    "diagnostics": {
+      "validate_request": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "before_s18": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-18": {
+        "status": "success",
+        "error_code": null,
+        "reason": "limited_report",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "after_s18": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-19": {
+        "status": "success",
+        "error_code": null,
+        "reason": "partially_supported",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "after_s19": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "before_persist": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "persist_report": {
+        "status": "success",
+        "error_code": null,
+        "reason": "REPORT_STORED",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "before_return": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-18.assemble_report_evidence": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 2
+      },
+      "S-18.render_numeric_facts": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 11
+      },
+      "S-18.generate_explanations": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 26
+      },
+      "S-18.separate_facts_and_hypotheses": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 26
+      },
+      "S-19.verify_numeric_claims": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 11
+      },
+      "S-19.verify_action_and_scope_claims": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 0
+      },
+      "S-19.review_unsupported_explanations": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 15
+      },
+      "S-19.deliver_verified_sections": {
+        "status": "success",
+        "error_code": null,
+        "reason": "STRUCTURED_REPORT_READY",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 6
+      }
+    },
+    "outcome": "partially_supported"
+  }
+}

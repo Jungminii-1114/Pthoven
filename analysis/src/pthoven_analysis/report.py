@@ -1,6 +1,8 @@
 """S-18: deterministic grounded report composition."""
 
 from __future__ import annotations
+from .report_external import ExternalEvidenceReader
+from .evaluation_links import EvaluationSources
 
 from .contracts import (
     Counter,
@@ -694,7 +696,10 @@ def render_numeric_facts(
             "NO_NUMERIC_PRACTICE_FACTS"
         )
 
-    if not comparison_facts:
+    if not comparison_facts and not any(
+        c.claim_type == "conditional_change" and c.section in policy.included_sections
+        for c in evidence.evaluation_claims
+    ):
 
         caveats.add(
             "NO_NUMERIC_COMPARISON_FACTS"
@@ -1399,9 +1404,10 @@ def _generate_limitation_claims(
 
                 statement=(
 
-                    "요청된 근거를 사용할 수 없습니다. "
-
-                    f"근거 종류: {item.evidence_kind}. "
+                    ("손별 지표 미측정. 손별 평가 원본이나 연결 근거를 확인할 수 없습니다. "
+                     if item.evidence_kind == "hand_evaluation" else
+                     "요청된 근거를 사용할 수 없습니다. ")
+                    + f"근거 종류: {item.evidence_kind}. "
 
                     f"참조: {item.evidence_ref}. "
 
@@ -1503,6 +1509,8 @@ def generate_explanations(
         )
     )
 
+    supplemental = (*evidence.external_claims, *evidence.target_claims, *evidence.evaluation_claims)
+    claims.extend(c for c in supplemental if c.section in policy.included_sections)
     claim_ids = [
 
         claim.claim_id
@@ -1531,7 +1539,9 @@ def generate_explanations(
             *numeric_facts.caveats,
         })),
 
-        evidence_refs=numeric_facts.evidence_refs,
+        evidence_refs=tuple(sorted(set(numeric_facts.evidence_refs).union(
+            ref for claim in supplemental for ref in claim.evidence_refs
+        ))),
     )
 
 
@@ -1824,6 +1834,8 @@ def compose_grounded_report(
     context: ReportContext,
     practice_store: PracticeStore,
     comparison_store: ComparisonStore | None = None,
+    external_reader: ExternalEvidenceReader | None = None,
+    evaluation_sources: EvaluationSources | None = None,
 ) -> NodeResult[ReportDraft]:
     """
     S-18 entry point.
@@ -1880,6 +1892,8 @@ def compose_grounded_report(
             request.evidence_bundle,
             practice_store,
             comparison_store,
+            external_reader=external_reader,
+            evaluation_sources=evaluation_sources,
         )
 
         diagnostics[current_step] = Diagnostic(

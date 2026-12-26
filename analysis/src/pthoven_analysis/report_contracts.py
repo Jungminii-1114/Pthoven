@@ -57,6 +57,15 @@ ClaimUnit = Literal[
 
 
 EvidenceKind = Literal[
+    "hand_evaluation",
+    "tempo_evaluation",
+    "evaluation_comparison",
+    "target_review",
+    "coach_plan",
+    "validated_plan",
+    "command_ticket",
+    "execution_context",
+    "evidence_index",
     "practice_snapshot",
     "alignment_result",
     "quality_assessment",

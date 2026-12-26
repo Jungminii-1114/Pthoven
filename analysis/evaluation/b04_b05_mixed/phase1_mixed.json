@@ -1,0 +1,95 @@
+{
+  "source": "original b04_b05_mixed (synthetic baseline, offline client)",
+  "sha256": {
+    "baseline_snapshot": "dc2015cfaa786481177551abb432d11c5b9ec7fb76673006791840e1d45b3107",
+    "execution_context": "cd07cee4b5d8a4d15dee595fb3a37aa3bb4d6b7fbf401ad6835baeb6486aa292",
+    "coach_plan": "df0ba00431591bba0db235187f883f79e6461a82a33fcc6f2a0b992a6f023dea",
+    "validated_plan": "f64655e0f0291d5205dc64f8b5af85b99e8703e3cbdbd800e6f6e5e61a514acb",
+    "command_ticket": "c1e9fa53907239e0696e54cf612fa04e61c18449fbd65d48e6444afe760ade30",
+    "application_ack": "ea6a7fb97748b1595d32ab991f4191212f86dec85fee5f72d29ae21635c897c1",
+    "intervention_record": "1d3e13ee8355a93b2b1d5d16e57034953aed377c6e44df4a7d733296354d5145"
+  },
+  "readiness": {
+    "status": "applied_evidence_pending",
+    "blockers": [
+      "ACTUAL_CONFIG_REF_MISSING",
+      "REVIEW_DECLARATION_REF_MISSING",
+      "PREDECLARED_REVIEW_MISSING",
+      "TEST_ATTEMPT_ONLY",
+      "AFTER_PRACTICE_UNAVAILABLE",
+      "FOLLOWUP_SNAPSHOT_REF_MISSING",
+      "COMPARISON_INPUTS_MISSING"
+    ],
+    "adaptation": {
+      "stage": "confirmed_applied",
+      "blockers": [
+        "ACTUAL_CONFIG_REF_MISSING",
+        "REVIEW_DECLARATION_REF_MISSING"
+      ],
+      "conflicts": [],
+      "phase": "running",
+      "fields": {
+        "intervention_id": "intervention-eb011c47f4864f2cb8d15b1041602436",
+        "command_ref": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+        "session_id": "s-b03-synth-mixed",
+        "baseline_snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+        "lifecycle": "confirmed_applied",
+        "effective_attempt_ref": "a-b03-synth-mixed:session-test-next",
+        "actual_config": {
+          "start_index": 4,
+          "end_index": 5,
+          "bpm": 60.0,
+          "hint_level": 1,
+          "config_version": 2
+        },
+        "actual_config_ref": null,
+        "applied_at_ms": 22100.0,
+        "applied_clock_id": "browser-b03-synth-mixed",
+        "review_declaration_ref": null,
+        "reconciliation_reason": "APPLIED",
+        "evidence_refs": [
+          "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "read-19d9f98e8ebfe65fd26114f361e779231c00fa3988a151f70303123562bbbdcb",
+          "read-ea8d24682ebfa152b551ec33d0d826f3e2ba48d1c9676f7378461ff9c42defb8",
+          "read-805513084fa2682bb925de13b52937390933119ff9ce9e3861cb7a87176105fc",
+          "command-341331c60e2f4bb5977af8ea38c2a5f9",
+          "intervention-eb011c47f4864f2cb8d15b1041602436"
+        ]
+      },
+      "supported": [
+        {
+          "criterion_id": "pair-coverage",
+          "metric_name": "evaluable_note_count",
+          "operator": "after_at_least",
+          "threshold": 2.0,
+          "required": true
+        },
+        {
+          "criterion_id": "pair-observation",
+          "metric_name": "unknown_note_count",
+          "operator": "after_at_most",
+          "threshold": 0.0,
+          "required": true
+        },
+        {
+          "criterion_id": "pair-matching",
+          "metric_name": "matched_note_ratio",
+          "operator": "after_at_least",
+          "threshold": 1.0,
+          "required": true
+        }
+      ],
+      "versions": {
+        "config_version": 2,
+        "command_epoch": 1,
+        "calibration_version": 1,
+        "geometry_version": 1
+      },
+      "test_attempt": true,
+      "after_available": false
+    },
+    "request": null
+  },
+  "b06_called": false,
+  "result": null
+}

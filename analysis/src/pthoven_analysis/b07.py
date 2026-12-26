@@ -30,6 +30,8 @@ from .report_contracts import (
 )
 
 from .report import compose_grounded_report
+from .report_external import ExternalEvidenceReader
+from .evaluation_links import EvaluationSources
 
 from .report_verification import (
     verify_and_deliver_report,
@@ -122,6 +124,8 @@ def run_b07(
     report_store: ReportStore,
     read_execution_state: ExecutionStateReader,
     comparison_store: ComparisonStore | None = None,
+    external_reader: ExternalEvidenceReader | None = None,
+    evaluation_sources: EvaluationSources | None = None,
 ) -> NodeResult[B07Result]:
     """
     Execute S-18 and S-19 under lifecycle guards.
@@ -226,6 +230,8 @@ def run_b07(
             composition_context,
             practice_store,
             comparison_store,
+            external_reader=external_reader,
+            evaluation_sources=evaluation_sources,
         )
 
         for name, diagnostic in (
@@ -300,6 +306,8 @@ def run_b07(
             delivery_context,
             practice_store,
             comparison_store,
+            external_reader=external_reader,
+            evaluation_sources=evaluation_sources,
         )
 
         for name, diagnostic in (

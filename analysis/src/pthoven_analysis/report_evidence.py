@@ -19,6 +19,10 @@ from .storage import (
 from .comparison_storage import ComparisonStore
 
 from .b06 import B06Result
+from .report_targets import target_claim
+from .evaluation_links import EvaluationSources, verified_evaluation, verify_comparison
+from .report_evaluations import evaluation_claims, change_claims
+from .report_external import ExternalEvidenceReader, KEYS, resolve_external_review
 
 from .snapshot import (
     compute_supported_metrics,
@@ -29,6 +33,7 @@ from .snapshot import (
 from .report_contracts import (
     EvidenceBundle,
     EvidenceKind,
+    ReportClaim,
     ReportEvidenceReference,
     ReportRequest,
 )
@@ -73,6 +78,9 @@ class AssembledReportEvidence(FrozenContract):
     quality_assessments: tuple[QualityAssessment, ...]
 
     comparisons: tuple[B06Result, ...]
+    external_claims: tuple[ReportClaim, ...] = ()
+    target_claims: tuple[ReportClaim, ...] = ()
+    evaluation_claims: tuple[ReportClaim, ...] = ()
 
     resolved_references: tuple[
         ReportEvidenceReference, ...
@@ -336,6 +344,8 @@ def assemble_report_evidence(
     evidence_bundle: EvidenceBundle,
     practice_store: PracticeStore,
     comparison_store: ComparisonStore | None = None,
+    external_reader: ExternalEvidenceReader | None = None,
+    evaluation_sources: EvaluationSources | None = None,
 ) -> AssembledReportEvidence:
     """
     Resolve only explicitly allowed evidence references.
@@ -377,6 +387,9 @@ def assemble_report_evidence(
     quality_by_id = {}
 
     comparisons_by_id = {}
+    targets = []
+    target_sources = []
+    evaluations = []
 
     resolved = []
 
@@ -571,7 +584,27 @@ def assemble_report_evidence(
 
     for reference in references:
 
+        if reference.evidence_kind in ("hand_evaluation", "tempo_evaluation"):
+            snapshot = snapshots_by_id.get(reference.evidence_ref)
+            if snapshot is None or evaluation_sources is None:
+                mark_unavailable(reference, "EVALUATION_SOURCE_NOT_LINKED")
+                continue
+            _validate_reference_scope(reference, session_id=snapshot.session_id,
+                                      attempt_ids=(snapshot.attempt_id,))
+            kind = reference.evidence_kind.split("_")[0]
+            try:
+                saved, _ = verified_evaluation(kind, evaluation_sources, practice_store, snapshot)
+                evaluations.extend(evaluation_claims(kind, saved, snapshot))
+            except (ValueError, StorageError, OSError, KeyError) as exc:
+                code = str(exc)
+                mark_unavailable(reference, code if code.isupper() and len(code) < 80
+                                 else "EVALUATION_NOT_VERIFIED")
+                continue
+            resolved.append(reference)
+            continue
         if reference.evidence_kind not in (
+            "evaluation_comparison",
+            "target_review",
             "comparability_report",
             "intervention_comparison",
         ):
@@ -622,6 +655,28 @@ def assemble_report_evidence(
 
             continue
 
+        if reference.evidence_kind == "evaluation_comparison":
+            if evaluation_sources is None or result.evaluation_comparison is None:
+                mark_unavailable(reference, "EVALUATION_COMPARISON_UNAVAILABLE")
+                continue
+            try:
+                verified = verify_comparison(result, evaluation_sources, practice_store,
+                                             snapshots_by_id, alignments_by_id)
+                evaluations.extend(change_claims(result, verified))
+            except (ValueError, StorageError, OSError):
+                mark_unavailable(reference, "EVALUATION_COMPARISON_NOT_VERIFIED")
+                continue
+        if reference.evidence_kind == "target_review":
+            if result.target_review is None:
+                mark_unavailable(reference, "TARGET_REVIEW_UNAVAILABLE")
+                continue
+            try:
+                targets.append(target_claim(result, snapshots_by_id, alignments_by_id))
+                target_sources.append((reference, result))
+            except ValueError:
+                mark_unavailable(reference, "TARGET_REVIEW_NOT_VERIFIED")
+                continue
+
         comparisons_by_id[
             result.comparison_id
         ] = result
@@ -639,16 +694,63 @@ def assemble_report_evidence(
             )
 
     # --------------------------------------------------
-    # Pass 4: Unsupported external evidence
+    # Pass 4: Optional scoped B-04/B-05 sources
     # --------------------------------------------------
 
     supported_kinds = {
+        "hand_evaluation", "tempo_evaluation", "evaluation_comparison",
+        "target_review",
         "practice_snapshot",
         "alignment_result",
         "quality_assessment",
         "comparability_report",
         "intervention_comparison",
     }
+
+    external_claims = ()
+    linked_application = None
+    external = [r for r in references if r.evidence_kind in KEYS]
+    if external_reader is not None and external:
+        kinds = {r.evidence_kind for r in external}
+        attempts = {r.attempt_ids for r in external}
+        candidates = [s for s in snapshots_by_id.values() if (s.attempt_id,) in attempts]
+        if len(kinds) != len(external) or len(attempts) != 1 or len(candidates) != 1:
+            issues = dict.fromkeys(kinds, "AMBIGUOUS_EXTERNAL_SCOPE")
+        else:
+            baseline = candidates[0]
+            external_claims, issues, linked_application = resolve_external_review(
+                external_reader, external, baseline, alignments_by_id[baseline.alignment_ref],
+                quality_by_id[baseline.quality_ref], practice_store,
+                review_result=target_sources[0][1] if len(target_sources) == 1 else None,
+            )
+        for ref in external:
+            if ref.evidence_kind in issues:
+                mark_unavailable(ref, issues[ref.evidence_kind])
+            else:
+                resolved.append(ref)
+        supported_kinds.update(kinds)
+
+    if external and targets:
+        # One scoped external chain per bundle. Never select by recency.
+        if linked_application is not None:
+            target = targets[0]
+            targets[0] = target.model_copy(update={
+                "statement": "인계 자료만으로는 재평가를 보류했습니다. 현재 " + target.statement,
+                "evidence_refs": tuple(sorted(set(target.evidence_refs + linked_application.evidence_refs))),
+            })
+        else:
+            for ref, _ in target_sources:
+                resolved.remove(ref)
+                mark_unavailable(ref, "EXTERNAL_TARGET_LINK_NOT_VERIFIED")
+            targets.clear()
+    elif targets:
+        # Distinct comparisons cannot both establish the current state of one intervention.
+        ids = [result.target_review.intervention.intervention_id for _, result in target_sources]
+        for (ref, _), key, claim in zip(target_sources, ids, tuple(targets)):
+            if ids.count(key) > 1:
+                resolved.remove(ref)
+                targets.remove(claim)
+                mark_unavailable(ref, "AMBIGUOUS_INTERVENTION_REVIEW")
 
     for reference in references:
 
@@ -703,11 +805,14 @@ def assemble_report_evidence(
 
     # A stored comparison is not an original client ACK.
 
-    caveats.add(
-        "ORIGINAL_APPLICATION_ACK_NOT_RESOLVED"
-    )
+    if not any(c.claim_id.startswith(("external:applied:", "external:rejected:"))
+               for c in external_claims):
+        caveats.add("ORIGINAL_APPLICATION_ACK_NOT_RESOLVED")
 
     return AssembledReportEvidence(
+        evaluation_claims=tuple(evaluations),
+        target_claims=tuple(targets),
+        external_claims=external_claims,
 
         session_id=request.session_id,
 
