@@ -1,0 +1,784 @@
+{
+  "validated_plan": {
+    "validation_id": "validation-29e5c71b178840379fed1ae406e59f52",
+    "plan_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot:smoke",
+    "session_id": "s-b03-synth-mixed",
+    "attempt_ref": "a-b03-synth-mixed",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+    "proposal_refs": [
+      "proposal-a8a2f26a3b254ae8a42d829feb5c308d"
+    ],
+    "change_set": [
+      {
+        "proposal_id": "proposal-a8a2f26a3b254ae8a42d829feb5c308d",
+        "context_id": "context-72121593dd6a4872b9143a82a336faf1",
+        "tool_call_id": "tempo-stage",
+        "operation": "set_tempo",
+        "arguments": {
+          "bpm": 50,
+          "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+        },
+        "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+        "lifecycle": "selected",
+        "actual_setting_changed": false
+      }
+    ],
+    "expected_versions": {
+      "config_version": 1,
+      "calibration_version": 1,
+      "geometry_version": 1,
+      "command_epoch": 1
+    },
+    "expected_phase": "running",
+    "apply_at": "next_segment",
+    "expires_at": 11000.0,
+    "validation_findings": [
+      "schema",
+      "evidence",
+      "projected_config",
+      "control_preconditions"
+    ]
+  },
+  "initial_live": {
+    "session_id": "s-b03-synth-mixed",
+    "attempt_id": "a-b03-synth-mixed",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "phase": "running",
+    "actual_config": {
+      "bpm": 60.0,
+      "start_index": 0,
+      "end_index": 9,
+      "hint_level": 1,
+      "config_version": 1
+    },
+    "versions": {
+      "config_version": 1,
+      "calibration_version": 1,
+      "geometry_version": 1,
+      "command_epoch": 1
+    },
+    "observation_status": "usable_provisional",
+    "calibration_valid": true,
+    "user_resume_requested": false,
+    "finish_authorized": false
+  },
+  "issued": {
+    "status": "success",
+    "data": {
+      "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "decision_id": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot:smoke",
+      "session_id": "s-b03-synth-mixed",
+      "attempt_ref": "a-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "clock_id": "browser-b03-synth-mixed",
+      "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "proposal_refs": [
+        "proposal-a8a2f26a3b254ae8a42d829feb5c308d"
+      ],
+      "change_set": [
+        {
+          "proposal_id": "proposal-a8a2f26a3b254ae8a42d829feb5c308d",
+          "context_id": "context-72121593dd6a4872b9143a82a336faf1",
+          "tool_call_id": "tempo-stage",
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          },
+          "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "lifecycle": "selected",
+          "actual_setting_changed": false
+        }
+      ],
+      "expected_versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "expected_phase": "running",
+      "command_epoch": 1,
+      "apply_at": "next_segment",
+      "issued_at": 10000.0,
+      "expires_at": 11000.0,
+      "deadline": 10200.0,
+      "lifecycle": "queued"
+    },
+    "diagnostics": {
+      "reserve_idempotency_key": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "persist_pending_ticket": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "publish_command_ticket": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "track_ack_deadline": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      }
+    },
+    "outcome": "queued"
+  },
+  "duplicate_ticket": {
+    "status": "success",
+    "data": {
+      "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "decision_id": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot:smoke",
+      "session_id": "s-b03-synth-mixed",
+      "attempt_ref": "a-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "clock_id": "browser-b03-synth-mixed",
+      "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "proposal_refs": [
+        "proposal-a8a2f26a3b254ae8a42d829feb5c308d"
+      ],
+      "change_set": [
+        {
+          "proposal_id": "proposal-a8a2f26a3b254ae8a42d829feb5c308d",
+          "context_id": "context-72121593dd6a4872b9143a82a336faf1",
+          "tool_call_id": "tempo-stage",
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          },
+          "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "lifecycle": "selected",
+          "actual_setting_changed": false
+        }
+      ],
+      "expected_versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "expected_phase": "running",
+      "command_epoch": 1,
+      "apply_at": "next_segment",
+      "issued_at": 10000.0,
+      "expires_at": 11000.0,
+      "deadline": 10200.0,
+      "lifecycle": "queued"
+    },
+    "diagnostics": {
+      "reserve_idempotency_key": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "persist_pending_ticket": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "publish_command_ticket": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "track_ack_deadline": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      }
+    },
+    "outcome": "duplicate_ticket"
+  },
+  "transport": [
+    {
+      "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "decision_id": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot:smoke",
+      "session_id": "s-b03-synth-mixed",
+      "attempt_ref": "a-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "clock_id": "browser-b03-synth-mixed",
+      "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "proposal_refs": [
+        "proposal-a8a2f26a3b254ae8a42d829feb5c308d"
+      ],
+      "change_set": [
+        {
+          "proposal_id": "proposal-a8a2f26a3b254ae8a42d829feb5c308d",
+          "context_id": "context-72121593dd6a4872b9143a82a336faf1",
+          "tool_call_id": "tempo-stage",
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          },
+          "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "lifecycle": "selected",
+          "actual_setting_changed": false
+        }
+      ],
+      "expected_versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "expected_phase": "running",
+      "command_epoch": 1,
+      "apply_at": "next_segment",
+      "issued_at": 10000.0,
+      "expires_at": 11000.0,
+      "deadline": 10200.0,
+      "lifecycle": "queued",
+      "remaining_valid_ms": 1000.0
+    }
+  ],
+  "client_request": {
+    "ticket": {
+      "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "decision_id": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot:smoke",
+      "session_id": "s-b03-synth-mixed",
+      "attempt_ref": "a-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "clock_id": "browser-b03-synth-mixed",
+      "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+      "proposal_refs": [
+        "proposal-a8a2f26a3b254ae8a42d829feb5c308d"
+      ],
+      "change_set": [
+        {
+          "proposal_id": "proposal-a8a2f26a3b254ae8a42d829feb5c308d",
+          "context_id": "context-72121593dd6a4872b9143a82a336faf1",
+          "tool_call_id": "tempo-stage",
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          },
+          "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+          "lifecycle": "selected",
+          "actual_setting_changed": false
+        }
+      ],
+      "expected_versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "expected_phase": "running",
+      "command_epoch": 1,
+      "apply_at": "next_segment",
+      "issued_at": 10000.0,
+      "expires_at": 11000.0,
+      "deadline": 10200.0,
+      "lifecycle": "queued"
+    },
+    "state": {
+      "session_id": "s-b03-synth-mixed",
+      "attempt_id": "a-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "clock_id": "browser-b03-synth-mixed",
+      "phase": "running",
+      "actual_config": {
+        "bpm": 60.0,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 1
+      },
+      "versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "observation_status": "usable_provisional",
+      "calibration_valid": true,
+      "user_resume_requested": false,
+      "finish_authorized": false
+    },
+    "policy": {
+      "policy_version": "offline-smoke-only",
+      "allowed_tools": [
+        "get_practice_state",
+        "get_segment_evidence",
+        "get_tracking_summary",
+        "get_attempt_history",
+        "set_tempo"
+      ],
+      "min_bpm": 30.0,
+      "max_bpm": 120.0,
+      "max_bpm_delta": 0,
+      "note_count": 10,
+      "hint_levels": [
+        0,
+        1,
+        2
+      ],
+      "command_ttl_ms": 1000.0,
+      "ack_timeout_ms": 200.0,
+      "apply_at": "next_segment"
+    },
+    "next_attempt": "a-b03-synth-mixed:offline-next",
+    "client_now_ms": 22100.0,
+    "client_expiry_ms": 23100.0
+  },
+  "client": {
+    "waiting": {
+      "status": "success",
+      "data": null,
+      "diagnostics": {
+        "check_client_preconditions": {
+          "status": "success",
+          "error_code": null,
+          "reason": "completed",
+          "retryable": false
+        },
+        "wait_for_apply_boundary": {
+          "status": "success",
+          "error_code": null,
+          "reason": "waiting",
+          "retryable": false
+        },
+        "apply_atomic_change_set": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "emit_application_ack": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        }
+      },
+      "outcome": "wait_for_boundary"
+    },
+    "applied": {
+      "status": "success",
+      "data": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "result": "rejected",
+        "applied_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null,
+        "reason_code": "BPM_OUT_OF_POLICY",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": null
+      },
+      "diagnostics": {
+        "check_client_preconditions": {
+          "status": "success",
+          "error_code": null,
+          "reason": "completed",
+          "retryable": false
+        },
+        "wait_for_apply_boundary": {
+          "status": "success",
+          "error_code": null,
+          "reason": "completed",
+          "retryable": false
+        },
+        "apply_atomic_change_set": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "emit_application_ack": {
+          "status": "success",
+          "error_code": null,
+          "reason": "completed",
+          "retryable": false
+        }
+      },
+      "outcome": "rejected"
+    },
+    "duplicate": {
+      "status": "success",
+      "data": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "result": "rejected",
+        "applied_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null,
+        "reason_code": "BPM_OUT_OF_POLICY",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": null
+      },
+      "diagnostics": {
+        "check_client_preconditions": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "wait_for_apply_boundary": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "apply_atomic_change_set": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "emit_application_ack": {
+          "status": "success",
+          "error_code": null,
+          "reason": "cached ACK",
+          "retryable": false
+        }
+      },
+      "outcome": "duplicate_ack"
+    },
+    "restored_duplicate": {
+      "status": "success",
+      "data": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "result": "rejected",
+        "applied_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null,
+        "reason_code": "BPM_OUT_OF_POLICY",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": null
+      },
+      "diagnostics": {
+        "check_client_preconditions": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "wait_for_apply_boundary": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "apply_atomic_change_set": {
+          "status": "skipped",
+          "error_code": null,
+          "reason": "not reached",
+          "retryable": false
+        },
+        "emit_application_ack": {
+          "status": "success",
+          "error_code": null,
+          "reason": "cached ACK",
+          "retryable": false
+        }
+      },
+      "outcome": "duplicate_ack"
+    },
+    "commits": 0,
+    "restored_commits": 0,
+    "state": {
+      "session_id": "s-b03-synth-mixed",
+      "attempt_id": "a-b03-synth-mixed",
+      "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+      "clock_id": "browser-b03-synth-mixed",
+      "phase": "running",
+      "actual_config": {
+        "bpm": 60,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 1
+      },
+      "versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "observation_status": "usable_provisional",
+      "calibration_valid": true,
+      "user_resume_requested": false,
+      "finish_authorized": false
+    },
+    "probe": {
+      "session_id": "s-b03-synth-mixed",
+      "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "client_clock_id": "browser-b03-synth-mixed",
+      "command_ack": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "result": "rejected",
+        "applied_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null,
+        "reason_code": "BPM_OUT_OF_POLICY",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": null
+      }
+    }
+  },
+  "missing_ack": {
+    "status": "success",
+    "data": {
+      "intervention_id": "intervention-d7f75591386f47e591352098fed11015",
+      "command_ref": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "requested_values": [
+        {
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          }
+        }
+      ],
+      "actual_values": null,
+      "lifecycle": "reconciliation_required",
+      "effective_attempt_ref": null,
+      "reconciliation_reason": "ACK_MISSING",
+      "actual_versions": null,
+      "applied_at_ms": null
+    },
+    "diagnostics": {
+      "verify_ack_identity": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "reconcile_actual_values": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "finalize_intervention_record": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "schedule_state_probe": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      }
+    },
+    "outcome": "reconciliation_required"
+  },
+  "reconciled": {
+    "status": "success",
+    "data": {
+      "intervention_id": "intervention-d7f75591386f47e591352098fed11015",
+      "command_ref": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "requested_values": [
+        {
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          }
+        }
+      ],
+      "actual_values": {
+        "bpm": 60,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 1,
+        "phase": "running"
+      },
+      "lifecycle": "confirmed_not_applied",
+      "effective_attempt_ref": null,
+      "reconciliation_reason": "BPM_OUT_OF_POLICY",
+      "actual_versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "applied_at_ms": null
+    },
+    "diagnostics": {
+      "verify_ack_identity": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "reconcile_actual_values": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "finalize_intervention_record": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "schedule_state_probe": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      }
+    },
+    "outcome": "intervention_rejected"
+  },
+  "duplicate_ack": {
+    "status": "success",
+    "data": {
+      "intervention_id": "intervention-d7f75591386f47e591352098fed11015",
+      "command_ref": "command-1287fb784f8c46389e9b2cf302e37d38",
+      "requested_values": [
+        {
+          "operation": "set_tempo",
+          "arguments": {
+            "bpm": 50,
+            "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+          }
+        }
+      ],
+      "actual_values": {
+        "bpm": 60,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 1,
+        "phase": "running"
+      },
+      "lifecycle": "confirmed_not_applied",
+      "effective_attempt_ref": null,
+      "reconciliation_reason": "BPM_OUT_OF_POLICY",
+      "actual_versions": {
+        "config_version": 1,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "applied_at_ms": null
+    },
+    "diagnostics": {
+      "verify_ack_identity": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "reconcile_actual_values": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "finalize_intervention_record": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "schedule_state_probe": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      }
+    },
+    "outcome": "intervention_rejected"
+  },
+  "next_attempt_config": null,
+  "final_live": {
+    "session_id": "s-b03-synth-mixed",
+    "attempt_id": "a-b03-synth-mixed",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "phase": "running",
+    "actual_config": {
+      "bpm": 60.0,
+      "start_index": 0,
+      "end_index": 9,
+      "hint_level": 1,
+      "config_version": 1
+    },
+    "versions": {
+      "config_version": 1,
+      "calibration_version": 1,
+      "geometry_version": 1,
+      "command_epoch": 1
+    },
+    "observation_status": "usable_provisional",
+    "calibration_valid": true,
+    "user_resume_requested": false,
+    "finish_authorized": false
+  }
+}

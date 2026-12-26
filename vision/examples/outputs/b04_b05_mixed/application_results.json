@@ -1,0 +1,246 @@
+{
+  "waiting": {
+    "status": "success",
+    "data": null,
+    "diagnostics": {
+      "check_client_preconditions": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "wait_for_apply_boundary": {
+        "status": "success",
+        "error_code": null,
+        "reason": "waiting",
+        "retryable": false
+      },
+      "apply_atomic_change_set": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "emit_application_ack": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      }
+    },
+    "outcome": "wait_for_boundary"
+  },
+  "applied": {
+    "status": "success",
+    "data": {
+      "session_id": "s-b03-synth-mixed",
+      "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+      "result": "applied",
+      "applied_values": {
+        "bpm": 60,
+        "start_index": 4,
+        "end_index": 5,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      },
+      "actual_versions": {
+        "config_version": 2,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "applied_at_ms": 22100,
+      "reason_code": "APPLIED",
+      "client_clock_id": "browser-b03-synth-mixed",
+      "effective_attempt_ref": "a-b03-synth-mixed:session-test-next"
+    },
+    "diagnostics": {
+      "check_client_preconditions": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "wait_for_apply_boundary": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "apply_atomic_change_set": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      },
+      "emit_application_ack": {
+        "status": "success",
+        "error_code": null,
+        "reason": "completed",
+        "retryable": false
+      }
+    },
+    "outcome": "applied"
+  },
+  "duplicate": {
+    "status": "success",
+    "data": {
+      "session_id": "s-b03-synth-mixed",
+      "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+      "result": "applied",
+      "applied_values": {
+        "bpm": 60,
+        "start_index": 4,
+        "end_index": 5,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      },
+      "actual_versions": {
+        "config_version": 2,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "applied_at_ms": 22100,
+      "reason_code": "APPLIED",
+      "client_clock_id": "browser-b03-synth-mixed",
+      "effective_attempt_ref": "a-b03-synth-mixed:session-test-next"
+    },
+    "diagnostics": {
+      "check_client_preconditions": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "wait_for_apply_boundary": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "apply_atomic_change_set": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "emit_application_ack": {
+        "status": "success",
+        "error_code": null,
+        "reason": "cached ACK",
+        "retryable": false
+      }
+    },
+    "outcome": "duplicate_ack"
+  },
+  "restored_duplicate": {
+    "status": "success",
+    "data": {
+      "session_id": "s-b03-synth-mixed",
+      "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+      "result": "applied",
+      "applied_values": {
+        "bpm": 60,
+        "start_index": 4,
+        "end_index": 5,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      },
+      "actual_versions": {
+        "config_version": 2,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "applied_at_ms": 22100,
+      "reason_code": "APPLIED",
+      "client_clock_id": "browser-b03-synth-mixed",
+      "effective_attempt_ref": "a-b03-synth-mixed:session-test-next"
+    },
+    "diagnostics": {
+      "check_client_preconditions": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "wait_for_apply_boundary": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "apply_atomic_change_set": {
+        "status": "skipped",
+        "error_code": null,
+        "reason": "not reached",
+        "retryable": false
+      },
+      "emit_application_ack": {
+        "status": "success",
+        "error_code": null,
+        "reason": "cached ACK",
+        "retryable": false
+      }
+    },
+    "outcome": "duplicate_ack"
+  },
+  "commits": 1,
+  "restored_commits": 0,
+  "state": {
+    "session_id": "s-b03-synth-mixed",
+    "attempt_id": "a-b03-synth-mixed",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "phase": "running",
+    "actual_config": {
+      "bpm": 60,
+      "start_index": 4,
+      "end_index": 5,
+      "hint_level": 1,
+      "config_version": 2
+    },
+    "versions": {
+      "config_version": 2,
+      "calibration_version": 1,
+      "geometry_version": 1,
+      "command_epoch": 1
+    },
+    "observation_status": "usable_provisional",
+    "calibration_valid": true,
+    "user_resume_requested": false,
+    "finish_authorized": false
+  },
+  "probe": {
+    "session_id": "s-b03-synth-mixed",
+    "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+    "client_clock_id": "browser-b03-synth-mixed",
+    "command_ack": {
+      "session_id": "s-b03-synth-mixed",
+      "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+      "result": "applied",
+      "applied_values": {
+        "bpm": 60,
+        "start_index": 4,
+        "end_index": 5,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      },
+      "actual_versions": {
+        "config_version": 2,
+        "calibration_version": 1,
+        "geometry_version": 1,
+        "command_epoch": 1
+      },
+      "applied_at_ms": 22100,
+      "reason_code": "APPLIED",
+      "client_clock_id": "browser-b03-synth-mixed",
+      "effective_attempt_ref": "a-b03-synth-mixed:session-test-next"
+    }
+  }
+}

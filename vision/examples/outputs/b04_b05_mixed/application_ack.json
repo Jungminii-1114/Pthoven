@@ -1,0 +1,23 @@
+{
+  "session_id": "s-b03-synth-mixed",
+  "command_id": "command-341331c60e2f4bb5977af8ea38c2a5f9",
+  "result": "applied",
+  "applied_values": {
+    "bpm": 60,
+    "start_index": 4,
+    "end_index": 5,
+    "hint_level": 1,
+    "config_version": 2,
+    "phase": "running"
+  },
+  "actual_versions": {
+    "config_version": 2,
+    "calibration_version": 1,
+    "geometry_version": 1,
+    "command_epoch": 1
+  },
+  "applied_at_ms": 22100,
+  "reason_code": "APPLIED",
+  "client_clock_id": "browser-b03-synth-mixed",
+  "effective_attempt_ref": "a-b03-synth-mixed:session-test-next"
+}

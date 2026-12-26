@@ -61,6 +61,27 @@ class CoachingTrigger(Contract):
     attempt_id: Text
     clock_id: Text
     t_ms: Number
+    review_ref: Text | None = None
+
+
+class ReassessmentEvent(Contract):
+    """JSON wire contract produced by DH B-06 (reassessment-event.v1)."""
+    schema_version: Literal['reassessment-event.v1']
+    event_id: Text
+    event_type: Literal['intervention_review_ready', 'intervention_review_deferred']
+    session_id: Text
+    command_epoch: Counter
+    snapshot_ref: Text
+    baseline_snapshot_ref: Text
+    state_version: Counter
+    intervention_ref: Text
+    comparison_ref: Text
+    source: Literal['B-06']
+    target: Literal['B-04']
+    reason_codes: list[Text]
+    evidence_refs: list[Text]
+    requires_agent_review: Literal[True]
+    automatic_action_allowed: Literal[False]
 
 
 class RunPolicy(Contract):

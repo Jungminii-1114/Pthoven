@@ -1,0 +1,2388 @@
+{
+  "schema_version": "node-verification.v1",
+  "executed_at": "2026-12-24T22:36:09.671020+09:00",
+  "data_source_commit": "e26d23f06323bd013f97289ca2be8e9ad6890dcf",
+  "checkout_head": "1615b8c0a6a3227b91bd4d0fd9664f0b5723b2a1",
+  "checkout_branch": "SE",
+  "checkout_has_uncommitted_changes": true,
+  "python": "3.12.10",
+  "node": "v24.21.0",
+  "model": "scripted protocol assertions; no external model calls",
+  "control_state": "offline synthetic coordinator state; not measured from a running session",
+  "input_files": [
+    {
+      "path": "analysis/examples/outputs/clean_alignment.json",
+      "bytes": 26668,
+      "sha256": "a2533ed81752fab5158696fb8fd121b9fd8552837b2ebba4eabe74ababd0a477",
+      "matches_DH_source": true
+    },
+    {
+      "path": "analysis/examples/outputs/clean_snapshot.json",
+      "bytes": 21472,
+      "sha256": "4676255c4c54bbb578acabd2dc39000566801feb7ff5442aaa3125e1dd23893e",
+      "matches_DH_source": true
+    },
+    {
+      "path": "analysis/examples/outputs/mixed_alignment.json",
+      "bytes": 24999,
+      "sha256": "1812d974b910f26918cd28a43ddf0b25b57adf449c2119f41171e03d03e35d94",
+      "matches_DH_source": true
+    },
+    {
+      "path": "analysis/examples/outputs/mixed_snapshot.json",
+      "bytes": 20019,
+      "sha256": "046effc7382c6b7b2ef4541b7ce006b0341d50ade6d84a728a794683437358d2",
+      "matches_DH_source": true
+    },
+    {
+      "path": "analysis/examples/outputs/practice_records.jsonl",
+      "bytes": 71534,
+      "sha256": "214696f2e5b1d801d2dc85e8604b621ffa238b00427979087a8bbe986962f6f0",
+      "matches_DH_source": true
+    }
+  ],
+  "code_files": [
+    {
+      "path": "vision/examples/dh_command_client.mjs",
+      "sha256": "237cf9ee5a16ed4c3ab6bb2bc0637ed2b1979b9de0b01c26134207629d50e39b"
+    },
+    {
+      "path": "vision/examples/run_dh_snapshots.py",
+      "sha256": "4795f9fe289c0494743176846f369ea3bf43f238e4f448f82d53500cbdf0697f"
+    },
+    {
+      "path": "vision/examples/verify_dh_nodes.py",
+      "sha256": "4614c81a6131927504547e3d2824166dcf2eded2b4297bbea82dcf7f2b824567"
+    },
+    {
+      "path": "vision/src/pthoven_vision/__init__.py",
+      "sha256": "4dc588ed6ca5539589f6370c3cfa8d6454780f634a1584f9d362ad69e089da6c"
+    },
+    {
+      "path": "vision/src/pthoven_vision/analysis_adapter.py",
+      "sha256": "f3fbfda5081e97e314923e8131c8fbd018777777a1c304fa00dae2cd20693278"
+    },
+    {
+      "path": "vision/src/pthoven_vision/api.py",
+      "sha256": "44f8540dc4bd2c5597276e7ac2b8b8caf8a647a1ba31d6b03968f141e5092ade"
+    },
+    {
+      "path": "vision/src/pthoven_vision/b02.py",
+      "sha256": "255af09bd865de9ee9c8d265d31e76edc26dfe565446c1f71b8807c419e77c2b"
+    },
+    {
+      "path": "vision/src/pthoven_vision/coaching.py",
+      "sha256": "19ea50509c1ff0c24a38d9fb74e08345ed68c16691088f8757c1ef18ae9e9deb"
+    },
+    {
+      "path": "vision/src/pthoven_vision/coaching_contracts.py",
+      "sha256": "8271dcf2827bd669f6406fbee09eda9849ca5e0e7d8bfeb646c6701c003dc541"
+    },
+    {
+      "path": "vision/src/pthoven_vision/contracts.py",
+      "sha256": "9e1b4694807cbf596f5452919313468721c8eead9c3d35a59b853dfa917a4cee"
+    },
+    {
+      "path": "vision/src/pthoven_vision/geometry.py",
+      "sha256": "1c3d52e8c4bf1715fa9907927c6d30d24299b1cbb1e3bc49c26ee701b8513c40"
+    },
+    {
+      "path": "vision/src/pthoven_vision/policy.py",
+      "sha256": "4a72ee2467897725b08d3b2868ebfc593f46709e2f6c5a377469c61ced37f8c0"
+    },
+    {
+      "path": "vision/src/pthoven_vision/pose.py",
+      "sha256": "13ac88fd892c68f8baaaf46f9e25c4a469b969dd833b6cf63d597eabbf370f1f"
+    },
+    {
+      "path": "vision/src/pthoven_vision/practice_commands.py",
+      "sha256": "d5f81dfa3a919838f76733576d71b64ad9556e5050a6c13869500616847716aa"
+    },
+    {
+      "path": "vision/src/pthoven_vision/quality.py",
+      "sha256": "36233375c3fdfe16c6159fd2f84b30c85d9d7ca6dc7de092f616926bb33a0883"
+    },
+    {
+      "path": "vision/src/pthoven_vision/reassessment.py",
+      "sha256": "7be57513eee5fabf4fd9ebf8a3a3981d863ad62a34bef802b5c82791a11e5659"
+    },
+    {
+      "path": "vision/src/pthoven_vision/replay.py",
+      "sha256": "c836d4b67fc29f45a8cdab17fcfc974785753c53f58fa43bdf5190797f1727d7"
+    },
+    {
+      "path": "vision/src/pthoven_vision/session.py",
+      "sha256": "8c6917a6b49822ffb8d78391f895794b508becccff22935b9619d51447f91ee6"
+    },
+    {
+      "path": "vision/src/pthoven_vision/snapshot_store.py",
+      "sha256": "72ca714f6af5fda143c5934ba446e723fe6653f2d88ab92f72cfb7ac2447ea1f"
+    },
+    {
+      "path": "vision/src/pthoven_vision/tools.py",
+      "sha256": "616adde858307e0848335e58da2a6865be39a7b8840712333c150dd36d162e6e"
+    },
+    {
+      "path": "vision/src/pthoven_vision/tracker.py",
+      "sha256": "a022065e30b360e5712c865225c9767692dac77bb8f3b1b94124adfa1a7e3a55"
+    },
+    {
+      "path": "vision/src/pthoven_vision/worker.py",
+      "sha256": "3bf369f2fa1b774b25f396136ad9b6d76936099bc1158112f74e866b1b240526"
+    },
+    {
+      "path": "vision/tests/test_analysis_adapter.py",
+      "sha256": "9cfcb72d0022b32086461c6139d7c073ad5e69650712f335d5602fc9c9405b03"
+    },
+    {
+      "path": "vision/tests/test_api.py",
+      "sha256": "0bddfe973dfcf43148f096f7cb722bbb42e30733f02b6bf776e193edf9699537"
+    },
+    {
+      "path": "vision/tests/test_b02.py",
+      "sha256": "269c424fdcb54e8b15433c594870c673c767be98662ca8b69d5894f17f259e2d"
+    },
+    {
+      "path": "vision/tests/test_coaching.py",
+      "sha256": "e425672b4c66fbd985ade013af9e644e2e2f271001e22153ab1f7e7667d85915"
+    },
+    {
+      "path": "vision/tests/test_coaching_storage.py",
+      "sha256": "8f3612019d6066b733a55b8ca4fdb343a86f4ef96c6ece05c331933b40531289"
+    },
+    {
+      "path": "vision/tests/test_geometry.py",
+      "sha256": "0ceef8e0715902b628a9ce68db5b9b90b2629cad20d7b0aef9f7c914d4e3e50d"
+    },
+    {
+      "path": "vision/tests/test_pose.py",
+      "sha256": "05a927b20eb1860134e51760df07d346a46c0df15de0382ae809450cc4421b21"
+    },
+    {
+      "path": "vision/tests/test_practice_command.mjs",
+      "sha256": "d8ac5aee09808901de4d2e820077ec95a361291aca002d9d6dc17541359d5be0"
+    },
+    {
+      "path": "vision/tests/test_reassessment.py",
+      "sha256": "1ca20dec7f522bbfce45447a09a2e95b1ee0033624f84a2175850e08413c337b"
+    },
+    {
+      "path": "vision/tests/test_session.py",
+      "sha256": "35724912a55d3fa7e3827f5ce17476b60a18786d284574d96f2a22922b63c520"
+    },
+    {
+      "path": "vision/web/practice-command.js",
+      "sha256": "031ad03ede9c46a7ab1e5ed890b103d93cdc33918d7638c696843999f9b0b2dd"
+    }
+  ],
+  "downstream_contract_review": {
+    "method": "static comparison of DH annotated fields with saved execution JSON; not DH model validation",
+    "source_commit": "e26d23f06323bd013f97289ca2be8e9ad6890dcf",
+    "source_path": "analysis/src/pthoven_analysis/intervention.py",
+    "intervention_evidence_fields": [
+      "intervention_id",
+      "command_ref",
+      "session_id",
+      "baseline_snapshot_ref",
+      "lifecycle",
+      "effective_attempt_ref",
+      "actual_config",
+      "actual_config_ref",
+      "applied_at_ms",
+      "applied_clock_id",
+      "review_declaration_ref",
+      "reconciliation_reason",
+      "evidence_refs"
+    ],
+    "raw_intervention_record_fields": [
+      "actual_values",
+      "actual_versions",
+      "applied_at_ms",
+      "command_ref",
+      "effective_attempt_ref",
+      "intervention_id",
+      "lifecycle",
+      "reconciliation_reason",
+      "requested_values"
+    ],
+    "missing_intervention_evidence_fields": [
+      "actual_config",
+      "actual_config_ref",
+      "applied_clock_id",
+      "baseline_snapshot_ref",
+      "evidence_refs",
+      "review_declaration_ref",
+      "session_id"
+    ],
+    "extra_intervention_record_fields": [
+      "actual_values",
+      "actual_versions",
+      "requested_values"
+    ],
+    "review_criterion_fields": [
+      "criterion_id",
+      "metric_name",
+      "operator",
+      "threshold",
+      "required"
+    ],
+    "example_plan_review_criteria": [
+      {
+        "metric": "evaluable_note_count",
+        "next_attempt": true
+      }
+    ],
+    "review_criteria_need_adapter": true,
+    "validated_plan_preserves_review_criteria": false,
+    "positive_B06_comparison_data_available": false,
+    "note": "Clean and Mixed are different sessions. No same-session before/after or real B06 events were supplied."
+  },
+  "regressions": {
+    "python": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "python-tests.log"
+    },
+    "javascript": {
+      "tests": 11,
+      "exit_code": 0,
+      "log": "javascript-tests.log"
+    }
+  },
+  "checks": [
+    {
+      "name": "provenance/analysis/examples/outputs/clean_alignment.json",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "provenance/analysis/examples/outputs/clean_snapshot.json",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "provenance/analysis/examples/outputs/mixed_alignment.json",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "provenance/analysis/examples/outputs/mixed_snapshot.json",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "provenance/analysis/examples/outputs/practice_records.jsonl",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "clean-observe/B04",
+      "passed": true,
+      "expected": "validated",
+      "actual": "validated"
+    },
+    {
+      "name": "clean-observe/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "clean-observe/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "wrong_note_count": 0,
+        "missed_note_count": 0,
+        "extra_note_count": 0,
+        "unknown_note_count": 0,
+        "matched_note_ratio": 1.0,
+        "timing_mae_ms": 0.0,
+        "timing_sample_count": 10,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "wrong_note_count": 0,
+        "missed_note_count": 0,
+        "extra_note_count": 0,
+        "unknown_note_count": 0,
+        "matched_note_ratio": 1.0,
+        "timing_mae_ms": 0.0,
+        "timing_sample_count": 10,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "clean-observe/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "clean-observe/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "clean-observe/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "clean-observe/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "clean-observe/action",
+      "passed": true,
+      "expected": "keep_current",
+      "actual": "keep_current"
+    },
+    {
+      "name": "clean-observe/changes",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "clean-observe/B05-no-change",
+      "passed": true,
+      "expected": "no_change",
+      "actual": "no_change"
+    },
+    {
+      "name": "clean-observe/no-command-published",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "clean-guards/S09-duplicate",
+      "passed": true,
+      "expected": "suppressed_duplicate",
+      "actual": "suppressed_duplicate"
+    },
+    {
+      "name": "clean-guards/no-second-model-run",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "clean-guards/epoch-race",
+      "passed": true,
+      "expected": "model_unavailable",
+      "actual": "model_unavailable"
+    },
+    {
+      "name": "clean-guards/epoch-race-code",
+      "passed": true,
+      "expected": "STALE_CONTROL_CONTEXT",
+      "actual": "STALE_CONTROL_CONTEXT"
+    },
+    {
+      "name": "clean-guards/get_segment_evidence/{'attempt_id': 'a-b03-synth-mixed', 'start_index': 0, 'end_index': 9}",
+      "passed": true,
+      "expected": "query_rejected",
+      "actual": "query_rejected"
+    },
+    {
+      "name": "clean-guards/get_segment_evidence/{'attempt_id': 'a-b03-synth-clean', 'start_index': 9, 'end_index': 0}",
+      "passed": true,
+      "expected": "query_rejected",
+      "actual": "query_rejected"
+    },
+    {
+      "name": "clean-guards/get_tracking_summary/{'attempt_id': 'a-b03-synth-clean', 'start_ms': 0, 'end_ms': 22000}",
+      "passed": true,
+      "expected": "query_rejected",
+      "actual": "query_rejected"
+    },
+    {
+      "name": "clean-guards/invalid-review-baseline",
+      "passed": true,
+      "expected": "review_rejected",
+      "actual": "review_rejected"
+    },
+    {
+      "name": "clean-invalid-null/B04",
+      "passed": true,
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "clean-invalid-null/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "clean-invalid-null/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "wrong_note_count": 0,
+        "missed_note_count": 0,
+        "extra_note_count": 0,
+        "unknown_note_count": 0,
+        "matched_note_ratio": 1.0,
+        "timing_mae_ms": 0.0,
+        "timing_sample_count": 10,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "wrong_note_count": 0,
+        "missed_note_count": 0,
+        "extra_note_count": 0,
+        "unknown_note_count": 0,
+        "matched_note_ratio": 1.0,
+        "timing_mae_ms": 0.0,
+        "timing_sample_count": 10,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "clean-invalid-null/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "clean-invalid-null/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "clean-invalid-null/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "clean-invalid-null/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "clean-invalid-null/S12-error-code",
+      "passed": true,
+      "expected": "CLAIM_VALUE_OR_UNIT_MISMATCH",
+      "actual": "CLAIM_VALUE_OR_UNIT_MISMATCH"
+    },
+    {
+      "name": "clean-stage/B04",
+      "passed": true,
+      "expected": "validated",
+      "actual": "validated"
+    },
+    {
+      "name": "clean-stage/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "clean-stage/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "wrong_note_count": 0,
+        "missed_note_count": 0,
+        "extra_note_count": 0,
+        "unknown_note_count": 0,
+        "matched_note_ratio": 1.0,
+        "timing_mae_ms": 0.0,
+        "timing_sample_count": 10,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 10,
+        "excluded_note_count": 0,
+        "matched_note_count": 10,
+        "wrong_note_count": 0,
+        "missed_note_count": 0,
+        "extra_note_count": 0,
+        "unknown_note_count": 0,
+        "matched_note_ratio": 1.0,
+        "timing_mae_ms": 0.0,
+        "timing_sample_count": 10,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "clean-stage/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "clean-stage/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "clean-stage/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "clean-stage/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "clean-stage/action",
+      "passed": true,
+      "expected": "intervene",
+      "actual": "intervene"
+    },
+    {
+      "name": "clean-stage/changes",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "clean-command-roundtrip/S13",
+      "passed": true,
+      "expected": "queued",
+      "actual": "queued"
+    },
+    {
+      "name": "clean-command-roundtrip/S13-duplicate",
+      "passed": true,
+      "expected": "duplicate_ticket",
+      "actual": "duplicate_ticket"
+    },
+    {
+      "name": "clean-command-roundtrip/one-publication",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "clean-command-roundtrip/S14-boundary",
+      "passed": true,
+      "expected": "wait_for_boundary",
+      "actual": "wait_for_boundary"
+    },
+    {
+      "name": "clean-command-roundtrip/S14",
+      "passed": true,
+      "expected": "applied",
+      "actual": "applied"
+    },
+    {
+      "name": "clean-command-roundtrip/S14-duplicate",
+      "passed": true,
+      "expected": "duplicate_ack",
+      "actual": "duplicate_ack"
+    },
+    {
+      "name": "clean-command-roundtrip/S14-restored-duplicate",
+      "passed": true,
+      "expected": "duplicate_ack",
+      "actual": "duplicate_ack"
+    },
+    {
+      "name": "clean-command-roundtrip/commit-count",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "clean-command-roundtrip/no-recommit-after-restore",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "clean-command-roundtrip/ACK-roundtrip-contract",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-clean",
+        "command_id": "command-0adca86594bf41109796714cac48d2d1",
+        "result": "applied",
+        "applied_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100,
+        "reason_code": "APPLIED",
+        "client_clock_id": "browser-b03-synth-clean",
+        "effective_attempt_ref": "a-b03-synth-clean:offline-next"
+      },
+      "actual": {
+        "session_id": "s-b03-synth-clean",
+        "command_id": "command-0adca86594bf41109796714cac48d2d1",
+        "result": "applied",
+        "applied_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100.0,
+        "reason_code": "APPLIED",
+        "client_clock_id": "browser-b03-synth-clean",
+        "effective_attempt_ref": "a-b03-synth-clean:offline-next"
+      }
+    },
+    {
+      "name": "clean-command-roundtrip/application-after-baseline",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "clean-command-roundtrip/missing-ACK",
+      "passed": true,
+      "expected": "reconciliation_required",
+      "actual": "reconciliation_required"
+    },
+    {
+      "name": "clean-command-roundtrip/no-confirmed-values-without-ACK",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "clean-command-roundtrip/live-unchanged-without-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-clean",
+        "attempt_id": "a-b03-synth-clean",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-clean",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "clean-command-roundtrip/S15",
+      "passed": true,
+      "expected": "intervention_confirmed",
+      "actual": "intervention_confirmed"
+    },
+    {
+      "name": "clean-command-roundtrip/lifecycle",
+      "passed": true,
+      "expected": "confirmed_applied",
+      "actual": "confirmed_applied"
+    },
+    {
+      "name": "clean-command-roundtrip/B06-effective-values",
+      "passed": true,
+      "expected": {
+        "bpm": 50,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      },
+      "actual": {
+        "bpm": 50,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      }
+    },
+    {
+      "name": "clean-command-roundtrip/final-bpm",
+      "passed": true,
+      "expected": 50,
+      "actual": 50.0
+    },
+    {
+      "name": "clean-command-roundtrip/S15-idempotency",
+      "passed": true,
+      "expected": {
+        "intervention_id": "intervention-5f74bd73dafd4fd28aed627800315e21",
+        "command_ref": "command-0adca86594bf41109796714cac48d2d1",
+        "requested_values": [
+          {
+            "operation": "set_tempo",
+            "arguments": {
+              "bpm": 50,
+              "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+            }
+          }
+        ],
+        "actual_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "lifecycle": "confirmed_applied",
+        "effective_attempt_ref": "a-b03-synth-clean:offline-next",
+        "reconciliation_reason": "APPLIED",
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100.0
+      },
+      "actual": {
+        "intervention_id": "intervention-5f74bd73dafd4fd28aed627800315e21",
+        "command_ref": "command-0adca86594bf41109796714cac48d2d1",
+        "requested_values": [
+          {
+            "operation": "set_tempo",
+            "arguments": {
+              "bpm": 50,
+              "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+            }
+          }
+        ],
+        "actual_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "lifecycle": "confirmed_applied",
+        "effective_attempt_ref": "a-b03-synth-clean:offline-next",
+        "reconciliation_reason": "APPLIED",
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100.0
+      }
+    },
+    {
+      "name": "mixed-observe/B04",
+      "passed": true,
+      "expected": "validated",
+      "actual": "validated"
+    },
+    {
+      "name": "mixed-observe/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "mixed-observe/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "mixed-observe/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "mixed-observe/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "mixed-observe/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "mixed-observe/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-observe/action",
+      "passed": true,
+      "expected": "observe_more",
+      "actual": "observe_more"
+    },
+    {
+      "name": "mixed-observe/changes",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "mixed-observe/B05-no-change",
+      "passed": true,
+      "expected": "no_change",
+      "actual": "no_change"
+    },
+    {
+      "name": "mixed-observe/no-command-published",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "mixed-guards/S09-duplicate",
+      "passed": true,
+      "expected": "suppressed_duplicate",
+      "actual": "suppressed_duplicate"
+    },
+    {
+      "name": "mixed-guards/no-second-model-run",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "mixed-guards/epoch-race",
+      "passed": true,
+      "expected": "model_unavailable",
+      "actual": "model_unavailable"
+    },
+    {
+      "name": "mixed-guards/epoch-race-code",
+      "passed": true,
+      "expected": "STALE_CONTROL_CONTEXT",
+      "actual": "STALE_CONTROL_CONTEXT"
+    },
+    {
+      "name": "mixed-guards/get_segment_evidence/{'attempt_id': 'a-b03-synth-clean', 'start_index': 0, 'end_index': 9}",
+      "passed": true,
+      "expected": "query_rejected",
+      "actual": "query_rejected"
+    },
+    {
+      "name": "mixed-guards/get_segment_evidence/{'attempt_id': 'a-b03-synth-mixed', 'start_index': 9, 'end_index': 0}",
+      "passed": true,
+      "expected": "query_rejected",
+      "actual": "query_rejected"
+    },
+    {
+      "name": "mixed-guards/get_tracking_summary/{'attempt_id': 'a-b03-synth-mixed', 'start_ms': 0, 'end_ms': 22000}",
+      "passed": true,
+      "expected": "query_rejected",
+      "actual": "query_rejected"
+    },
+    {
+      "name": "mixed-guards/invalid-review-baseline",
+      "passed": true,
+      "expected": "review_rejected",
+      "actual": "review_rejected"
+    },
+    {
+      "name": "mixed-invalid-null/B04",
+      "passed": true,
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "mixed-invalid-null/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "mixed-invalid-null/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "mixed-invalid-null/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "mixed-invalid-null/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "mixed-invalid-null/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "mixed-invalid-null/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-invalid-null/S12-error-code",
+      "passed": true,
+      "expected": "CLAIM_VALUE_OR_UNIT_MISMATCH",
+      "actual": "CLAIM_VALUE_OR_UNIT_MISMATCH"
+    },
+    {
+      "name": "mixed-stage/B04",
+      "passed": true,
+      "expected": "validated",
+      "actual": "validated"
+    },
+    {
+      "name": "mixed-stage/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "mixed-stage/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "mixed-stage/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "mixed-stage/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "mixed-stage/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "mixed-stage/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-stage/action",
+      "passed": true,
+      "expected": "intervene",
+      "actual": "intervene"
+    },
+    {
+      "name": "mixed-stage/changes",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "mixed-command-roundtrip/S13",
+      "passed": true,
+      "expected": "queued",
+      "actual": "queued"
+    },
+    {
+      "name": "mixed-command-roundtrip/S13-duplicate",
+      "passed": true,
+      "expected": "duplicate_ticket",
+      "actual": "duplicate_ticket"
+    },
+    {
+      "name": "mixed-command-roundtrip/one-publication",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "mixed-command-roundtrip/S14-boundary",
+      "passed": true,
+      "expected": "wait_for_boundary",
+      "actual": "wait_for_boundary"
+    },
+    {
+      "name": "mixed-command-roundtrip/S14",
+      "passed": true,
+      "expected": "applied",
+      "actual": "applied"
+    },
+    {
+      "name": "mixed-command-roundtrip/S14-duplicate",
+      "passed": true,
+      "expected": "duplicate_ack",
+      "actual": "duplicate_ack"
+    },
+    {
+      "name": "mixed-command-roundtrip/S14-restored-duplicate",
+      "passed": true,
+      "expected": "duplicate_ack",
+      "actual": "duplicate_ack"
+    },
+    {
+      "name": "mixed-command-roundtrip/commit-count",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "mixed-command-roundtrip/no-recommit-after-restore",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "mixed-command-roundtrip/ACK-roundtrip-contract",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-b5437e1ed8734f9ab7ed9e19541117b8",
+        "result": "applied",
+        "applied_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100,
+        "reason_code": "APPLIED",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": "a-b03-synth-mixed:offline-next"
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-b5437e1ed8734f9ab7ed9e19541117b8",
+        "result": "applied",
+        "applied_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100.0,
+        "reason_code": "APPLIED",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": "a-b03-synth-mixed:offline-next"
+      }
+    },
+    {
+      "name": "mixed-command-roundtrip/application-after-baseline",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "mixed-command-roundtrip/missing-ACK",
+      "passed": true,
+      "expected": "reconciliation_required",
+      "actual": "reconciliation_required"
+    },
+    {
+      "name": "mixed-command-roundtrip/no-confirmed-values-without-ACK",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-command-roundtrip/live-unchanged-without-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "mixed-command-roundtrip/S15",
+      "passed": true,
+      "expected": "intervention_confirmed",
+      "actual": "intervention_confirmed"
+    },
+    {
+      "name": "mixed-command-roundtrip/lifecycle",
+      "passed": true,
+      "expected": "confirmed_applied",
+      "actual": "confirmed_applied"
+    },
+    {
+      "name": "mixed-command-roundtrip/B06-effective-values",
+      "passed": true,
+      "expected": {
+        "bpm": 50,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      },
+      "actual": {
+        "bpm": 50,
+        "start_index": 0,
+        "end_index": 9,
+        "hint_level": 1,
+        "config_version": 2,
+        "phase": "running"
+      }
+    },
+    {
+      "name": "mixed-command-roundtrip/final-bpm",
+      "passed": true,
+      "expected": 50,
+      "actual": 50.0
+    },
+    {
+      "name": "mixed-command-roundtrip/S15-idempotency",
+      "passed": true,
+      "expected": {
+        "intervention_id": "intervention-b020d495155c4fc4abf185bac1563161",
+        "command_ref": "command-b5437e1ed8734f9ab7ed9e19541117b8",
+        "requested_values": [
+          {
+            "operation": "set_tempo",
+            "arguments": {
+              "bpm": 50,
+              "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+            }
+          }
+        ],
+        "actual_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "lifecycle": "confirmed_applied",
+        "effective_attempt_ref": "a-b03-synth-mixed:offline-next",
+        "reconciliation_reason": "APPLIED",
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100.0
+      },
+      "actual": {
+        "intervention_id": "intervention-b020d495155c4fc4abf185bac1563161",
+        "command_ref": "command-b5437e1ed8734f9ab7ed9e19541117b8",
+        "requested_values": [
+          {
+            "operation": "set_tempo",
+            "arguments": {
+              "bpm": 50,
+              "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+            }
+          }
+        ],
+        "actual_values": {
+          "bpm": 50,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 2,
+          "phase": "running"
+        },
+        "lifecycle": "confirmed_applied",
+        "effective_attempt_ref": "a-b03-synth-mixed:offline-next",
+        "reconciliation_reason": "APPLIED",
+        "actual_versions": {
+          "config_version": 2,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": 22100.0
+      }
+    },
+    {
+      "name": "mixed-stage-for-rejection/B04",
+      "passed": true,
+      "expected": "validated",
+      "actual": "validated"
+    },
+    {
+      "name": "mixed-stage-for-rejection/live-unchanged-before-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "mixed-stage-for-rejection/source-metrics-preserved",
+      "passed": true,
+      "expected": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      },
+      "actual": {
+        "evaluable_note_count": 9,
+        "excluded_note_count": 1,
+        "matched_note_count": 7,
+        "wrong_note_count": 1,
+        "missed_note_count": 1,
+        "extra_note_count": 1,
+        "unknown_note_count": 1,
+        "matched_note_ratio": 0.7777777777777778,
+        "timing_mae_ms": 49.285714285714285,
+        "timing_sample_count": 7,
+        "duration_mae_ms": null
+      }
+    },
+    {
+      "name": "mixed-stage-for-rejection/node-order",
+      "passed": true,
+      "expected": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "actual": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ]
+    },
+    {
+      "name": "mixed-stage-for-rejection/four-real-store-reads",
+      "passed": true,
+      "expected": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ],
+      "actual": [
+        "result_available",
+        "result_available",
+        "result_available",
+        "result_available"
+      ]
+    },
+    {
+      "name": "mixed-stage-for-rejection/separate-session-history",
+      "passed": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "mixed-stage-for-rejection/duration-remains-null",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-stage-for-rejection/action",
+      "passed": true,
+      "expected": "intervene",
+      "actual": "intervene"
+    },
+    {
+      "name": "mixed-stage-for-rejection/changes",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "mixed-client-rejected/S13",
+      "passed": true,
+      "expected": "queued",
+      "actual": "queued"
+    },
+    {
+      "name": "mixed-client-rejected/S13-duplicate",
+      "passed": true,
+      "expected": "duplicate_ticket",
+      "actual": "duplicate_ticket"
+    },
+    {
+      "name": "mixed-client-rejected/one-publication",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "mixed-client-rejected/S14-boundary",
+      "passed": true,
+      "expected": "wait_for_boundary",
+      "actual": "wait_for_boundary"
+    },
+    {
+      "name": "mixed-client-rejected/S14",
+      "passed": true,
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "name": "mixed-client-rejected/S14-duplicate",
+      "passed": true,
+      "expected": "duplicate_ack",
+      "actual": "duplicate_ack"
+    },
+    {
+      "name": "mixed-client-rejected/S14-restored-duplicate",
+      "passed": true,
+      "expected": "duplicate_ack",
+      "actual": "duplicate_ack"
+    },
+    {
+      "name": "mixed-client-rejected/commit-count",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "mixed-client-rejected/no-recommit-after-restore",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "mixed-client-rejected/ACK-roundtrip-contract",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "result": "rejected",
+        "applied_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null,
+        "reason_code": "BPM_OUT_OF_POLICY",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": null
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "command_id": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "result": "rejected",
+        "applied_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null,
+        "reason_code": "BPM_OUT_OF_POLICY",
+        "client_clock_id": "browser-b03-synth-mixed",
+        "effective_attempt_ref": null
+      }
+    },
+    {
+      "name": "mixed-client-rejected/missing-ACK",
+      "passed": true,
+      "expected": "reconciliation_required",
+      "actual": "reconciliation_required"
+    },
+    {
+      "name": "mixed-client-rejected/no-confirmed-values-without-ACK",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-client-rejected/live-unchanged-without-ACK",
+      "passed": true,
+      "expected": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      },
+      "actual": {
+        "session_id": "s-b03-synth-mixed",
+        "attempt_id": "a-b03-synth-mixed",
+        "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+        "clock_id": "browser-b03-synth-mixed",
+        "phase": "running",
+        "actual_config": {
+          "bpm": 60.0,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1
+        },
+        "versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "observation_status": "usable_provisional",
+        "calibration_valid": true,
+        "user_resume_requested": false,
+        "finish_authorized": false
+      }
+    },
+    {
+      "name": "mixed-client-rejected/S15",
+      "passed": true,
+      "expected": "intervention_rejected",
+      "actual": "intervention_rejected"
+    },
+    {
+      "name": "mixed-client-rejected/lifecycle",
+      "passed": true,
+      "expected": "confirmed_not_applied",
+      "actual": "confirmed_not_applied"
+    },
+    {
+      "name": "mixed-client-rejected/B06-effective-values",
+      "passed": true,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "name": "mixed-client-rejected/final-bpm",
+      "passed": true,
+      "expected": 60,
+      "actual": 60.0
+    },
+    {
+      "name": "mixed-client-rejected/S15-idempotency",
+      "passed": true,
+      "expected": {
+        "intervention_id": "intervention-d7f75591386f47e591352098fed11015",
+        "command_ref": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "requested_values": [
+          {
+            "operation": "set_tempo",
+            "arguments": {
+              "bpm": 50,
+              "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+            }
+          }
+        ],
+        "actual_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "lifecycle": "confirmed_not_applied",
+        "effective_attempt_ref": null,
+        "reconciliation_reason": "BPM_OUT_OF_POLICY",
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null
+      },
+      "actual": {
+        "intervention_id": "intervention-d7f75591386f47e591352098fed11015",
+        "command_ref": "command-1287fb784f8c46389e9b2cf302e37d38",
+        "requested_values": [
+          {
+            "operation": "set_tempo",
+            "arguments": {
+              "bpm": 50,
+              "reason": "Prescribed offline command-path assertion, not a teaching recommendation"
+            }
+          }
+        ],
+        "actual_values": {
+          "bpm": 60,
+          "start_index": 0,
+          "end_index": 9,
+          "hint_level": 1,
+          "config_version": 1,
+          "phase": "running"
+        },
+        "lifecycle": "confirmed_not_applied",
+        "effective_attempt_ref": null,
+        "reconciliation_reason": "BPM_OUT_OF_POLICY",
+        "actual_versions": {
+          "config_version": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "command_epoch": 1
+        },
+        "applied_at_ms": null
+      }
+    },
+    {
+      "name": "regression/python",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "regression/javascript",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "clean-observe",
+      "input_case": "clean",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "validated",
+      "artifact": "clean-observe.json"
+    },
+    {
+      "name": "clean-guards",
+      "input_case": "clean",
+      "nodes": [
+        "S-09",
+        "S-11",
+        "T-02",
+        "T-03",
+        "B06-receiver"
+      ],
+      "fixture_type": "DH_data_with_explicit_invalid_requests",
+      "outcome": "guards_checked",
+      "artifact": "clean-guards.json"
+    },
+    {
+      "name": "clean-invalid-null",
+      "input_case": "clean",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "rejected",
+      "artifact": "clean-invalid-null.json"
+    },
+    {
+      "name": "clean-stage",
+      "input_case": "clean",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "validated",
+      "artifact": "clean-stage.json"
+    },
+    {
+      "name": "clean-command-roundtrip",
+      "input_case": "clean",
+      "nodes": [
+        "S-13",
+        "S-14",
+        "S-15"
+      ],
+      "fixture_type": "DH_based_ticket_with_in_memory_client_and_synthetic_next_attempt",
+      "outcome": "intervention_confirmed",
+      "artifact": "clean-command-roundtrip.json"
+    },
+    {
+      "name": "mixed-observe",
+      "input_case": "mixed",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "validated",
+      "artifact": "mixed-observe.json"
+    },
+    {
+      "name": "mixed-guards",
+      "input_case": "mixed",
+      "nodes": [
+        "S-09",
+        "S-11",
+        "T-02",
+        "T-03",
+        "B06-receiver"
+      ],
+      "fixture_type": "DH_data_with_explicit_invalid_requests",
+      "outcome": "guards_checked",
+      "artifact": "mixed-guards.json"
+    },
+    {
+      "name": "mixed-invalid-null",
+      "input_case": "mixed",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "rejected",
+      "artifact": "mixed-invalid-null.json"
+    },
+    {
+      "name": "mixed-stage",
+      "input_case": "mixed",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "validated",
+      "artifact": "mixed-stage.json"
+    },
+    {
+      "name": "mixed-command-roundtrip",
+      "input_case": "mixed",
+      "nodes": [
+        "S-13",
+        "S-14",
+        "S-15"
+      ],
+      "fixture_type": "DH_based_ticket_with_in_memory_client_and_synthetic_next_attempt",
+      "outcome": "intervention_confirmed",
+      "artifact": "mixed-command-roundtrip.json"
+    },
+    {
+      "name": "mixed-stage-for-rejection",
+      "input_case": "mixed",
+      "nodes": [
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12"
+      ],
+      "fixture_type": "original_DH_data_with_scripted_model",
+      "outcome": "validated",
+      "artifact": "mixed-stage-for-rejection.json"
+    },
+    {
+      "name": "mixed-client-rejected",
+      "input_case": "mixed",
+      "nodes": [
+        "S-13",
+        "S-14",
+        "S-15"
+      ],
+      "fixture_type": "DH_based_ticket_with_in_memory_client_and_synthetic_next_attempt",
+      "outcome": "intervention_rejected",
+      "artifact": "mixed-client-rejected.json"
+    }
+  ],
+  "passed": true,
+  "check_count": 144,
+  "failed_checks": []
+}

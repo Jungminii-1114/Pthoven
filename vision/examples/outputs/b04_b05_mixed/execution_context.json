@@ -1,0 +1,89 @@
+{
+  "schema_version": "b04-b05-handoff-context.v1",
+  "case": "mixed",
+  "execution_date": "2026-12-24",
+  "exported_at": "2026-12-25T20:18:34.525504+09:00",
+  "source_data_commit": "e26d23f06323bd013f97289ca2be8e9ad6890dcf",
+  "source_execution_file": "vision/examples/outputs/assistant-coaching/mixed/session-result.json",
+  "source_execution_sha256": "95e5b0bf3c7975495d75f98fdc3a4b5ed0727c29f62edff47366fb9815b2621b",
+  "model_profile": {
+    "model_id": "current-chat-assistant",
+    "transport": "manual-json-stdin",
+    "token_accounting": "unavailable; zero is a transport sentinel"
+  },
+  "execution_mode": "Current-chat model responses manually transferred to real B4/B5; real S14 JS with memory client adapters",
+  "session_id": "s-b03-synth-mixed",
+  "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+  "baseline_snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+  "baseline_attempt_ref": "a-b03-synth-mixed",
+  "baseline_actual_config_ref": "synthetic_contract_fixture:a-b03-synth-mixed:config:1",
+  "effective_attempt_ref": "a-b03-synth-mixed:session-test-next",
+  "effective_attempt_is_test_identifier": true,
+  "after_practice_data_available": false,
+  "applied_clock_id": "browser-b03-synth-mixed",
+  "clock_domains": {
+    "issued_at": "coordinator monotonic milliseconds",
+    "expires_at": "coordinator monotonic milliseconds",
+    "deadline": "coordinator monotonic milliseconds",
+    "applied_at_ms": "client clock_id milliseconds; controlled offline test time"
+  },
+  "initial_live": {
+    "session_id": "s-b03-synth-mixed",
+    "attempt_id": "a-b03-synth-mixed",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "phase": "running",
+    "actual_config": {
+      "bpm": 60.0,
+      "start_index": 0,
+      "end_index": 9,
+      "hint_level": 1,
+      "config_version": 1
+    },
+    "versions": {
+      "config_version": 1,
+      "calibration_version": 1,
+      "geometry_version": 1,
+      "command_epoch": 1
+    },
+    "observation_status": "usable_provisional",
+    "calibration_valid": true,
+    "user_resume_requested": false,
+    "finish_authorized": false
+  },
+  "final_live": {
+    "session_id": "s-b03-synth-mixed",
+    "attempt_id": "a-b03-synth-mixed:session-test-next",
+    "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+    "clock_id": "browser-b03-synth-mixed",
+    "phase": "running",
+    "actual_config": {
+      "bpm": 60.0,
+      "start_index": 4,
+      "end_index": 5,
+      "hint_level": 1,
+      "config_version": 2
+    },
+    "versions": {
+      "config_version": 2,
+      "calibration_version": 1,
+      "geometry_version": 1,
+      "command_epoch": 1
+    },
+    "observation_status": "usable_provisional",
+    "calibration_valid": true,
+    "user_resume_requested": false,
+    "finish_authorized": false
+  },
+  "applied_actual_config_ref": null,
+  "review_declaration_ref": null,
+  "downstream_limitations": [
+    "InterventionRecord is a raw S15 result, not the DH InterventionEvidence schema.",
+    "Session/baseline/clock can be joined using CommandTicket and this context.",
+    "No persisted applied actual_config_ref or standalone predeclared review was created by this run.",
+    "CoachPlan.review_criteria is preserved as originally emitted; observation gates may need a separate DH adapter.",
+    "The synthetic next-attempt identifier has no performance snapshot or measurements.",
+    "Do not use Clean as the after-attempt or compute intervention effectiveness from this packet.",
+    "Token usage is unavailable for the manual chat bridge; recorded zero is not measured usage."
+  ]
+}
