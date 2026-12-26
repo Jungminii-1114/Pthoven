@@ -10,7 +10,7 @@
     #town{position:fixed;inset:0;background:linear-gradient(#e8f4f8 60%,#dee8ba 60%);transition:filter 2.5s}
     svg{position:absolute;left:0;bottom:0;width:100%;height:auto}
     canvas{position:absolute;inset:0;width:100%;height:100%}
-    .three svg{visibility:hidden;transition:visibility 0s 1s}
+    body:not(.flat) svg{visibility:hidden}
     .b{transform-origin:0 572px;transition:transform 1.8s cubic-bezier(.5,0,.2,1)}
     #glow{opacity:0;transition:opacity 1.5s}
     [data-scene="1"] .b,[data-scene="2"] .b{transform:translate(var(--x)) scale(.522)}
@@ -21,9 +21,8 @@
     #line span{display:block}
     a,button{min-height:44px;padding:8px 22px;border:1.5px solid #c9306c;border-radius:16px;background:#fff;color:#c9306c;font:inherit;font-weight:600;letter-spacing:.08em;white-space:nowrap;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
     a:hover,button:hover{background:#c9306c;color:#fff}
-    a{position:fixed;top:24px;border-color:#444;color:#222;font-weight:400}
-    #skip{right:24px}
-    #view{left:24px}
+    #skip{position:fixed;top:24px;right:24px;border-color:#444;color:#222;font-weight:400}
+    #skip:hover{color:#fff}
     :focus-visible{outline:3px solid #1c1c4c;outline-offset:3px}
     @media(orientation:portrait){svg{bottom:26%}#caption{flex-direction:column;bottom:5%}#line span{display:inline}}
     @media(prefers-reduced-motion:no-preference){
@@ -54,7 +53,6 @@
       <circle id="glow" cx="683" cy="440" r="274" fill="url(#light)"/>
     </svg>
   </div>
-  <a id="view" href="?view=3d">3D로 보기</a>
   <a id="skip" href="/motion-lab.html?mode=multi">건너뛰기</a>
   <div id="caption"><div aria-live="polite"><p id="line"></p></div><button id="next"></button></div>
   <script>
@@ -83,11 +81,10 @@
       if (e.key === 'ArrowLeft') go(-1);
     };
     show(0);
-    if (new URLSearchParams(location.search).get('view') === '3d') {
-      Object.assign($('view'), {href: '?view=2d', textContent: '2D로 보기'});
-      // The flat town stays visible when WebGL or the CDN is unavailable.
-      import('./prologue-3d.mjs').then(() => document.body.classList.add('three')).catch(console.error);
-    }
+    // The flat drawing stands in when WebGL or the CDN is unavailable or slow.
+    const flat = () => document.body.classList.add('flat');
+    const slow = setTimeout(flat, 3000);
+    import('./prologue-3d.mjs').catch(error => { console.error(error); flat(); }).finally(() => clearTimeout(slow));
   </script>
 </body>
 </html>

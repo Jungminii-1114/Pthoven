@@ -182,7 +182,7 @@ node --test vision/tests/test_practice_command.mjs
 
 ## 게임 첫 화면
 
-`run_pthoven.py`를 실행하고 `/`를 열면 Meloria City 메인 화면이 나온다. START GAME이 세계관 소개를 거쳐 양손 연습 화면을 연다. 세계관 소개는 2D가 기본이고 `prologue.html?view=3d`가 3D다. 내용은 [게임 첫 화면](docs/2026-12-26-title-screen.md)을 본다.
+`run_pthoven.py`를 실행하고 `/`를 열면 Meloria City 메인 화면이 나온다. START GAME이 세계관 소개를 거쳐 양손 연습 화면을 연다. 세계관 소개는 3D이며 인터넷이나 WebGL을 쓸 수 없으면 평면 그림으로 나온다. 내용은 [게임 첫 화면](docs/2026-12-26-title-screen.md)을 본다.
 
 ## Gemini 코치
 
