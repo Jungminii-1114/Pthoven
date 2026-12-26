@@ -30,8 +30,12 @@ class APITests(unittest.TestCase):
     def tearDown(self):self.client.__exit__(None,None,None)
 
     def test_static_and_health(self):
-        r=self.client.get('/');self.assertEqual(r.status_code,200);self.assertIn('B01',r.text)
-        self.assertEqual(self.client.get('/app.js').status_code,200)
+        r=self.client.get('/');self.assertEqual(r.status_code,200);self.assertIn('href="/prologue.html"',r.text)
+        story=self.client.get('/prologue.html');self.assertIn('href="/motion-lab.html?mode=multi"',story.text)
+        for page,name in ((r,'title/city.svg'),(r,'title/logo.svg'),(story,'title/town.svg'),(story,'prologue-3d.mjs')):
+            self.assertIn(name,page.text)
+            self.assertEqual(self.client.get('/'+name).status_code,200)
+        self.assertEqual(self.client.get('/app.js').status_code,404)
         self.assertEqual(self.client.get(PREFIX+'/health').json()['scope'],'B-01+B-02')
         self.assertEqual(self.client.get('/src/pthoven_vision/session.py').status_code,404)
 

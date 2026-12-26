@@ -54,12 +54,9 @@ class LiveDrillTests(unittest.TestCase):
                 return out
         self.fail("Test timed out")
 
-    def test_drill_is_the_first_screen(self):
+    def test_title_is_the_first_screen(self):
         client = TestClient(create_app(extra_routes=add_routes))
-        page = client.get("/")
-        self.assertEqual(str(page.url), "http://testserver/motion-lab.html?mode=pair")
-        self.assertIn('href="/index.html"', page.text)
-        self.assertIn("연습곡 가이드", client.get("/index.html").text)
+        self.assertIn("START GAME", client.get("/").text)
 
     def test_tempo_reassessment(self):
         self.send(action="pair_begin", step="test", guided=True, bpm=60)

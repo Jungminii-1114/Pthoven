@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 
 async function* scenarioSteps() {
   const fs = require("node:fs"), vm = require("node:vm"), assert = require("node:assert/strict");
-  const html = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const html = fs.readFileSync(new URL("./fixtures/legacy-b01/index.html", import.meta.url), "utf8");
   let now = 100, frameCallback, presented = 0, dropped = 0, videoCallbackCalls = 0;
   class El {
     constructor(tag="div"){Object.assign(this,{tagName:tag,children:[],dataset:{},listeners:{},style:{setProperty(k,v){this[k]=v}},value:"",textContent:"",disabled:false,checked:false,open:false,className:"",clientWidth:800,clientHeight:450})}
@@ -39,7 +39,7 @@ async function* scenarioSteps() {
   const requests=[], stream={getTracks:()=>[{stop(){}}],getVideoTracks:()=>[]};
   const c={document:{getElementById:id=>els[id],createElement:tag=>new El(tag),querySelector:()=>inputs.find(e=>e.name==="selected-hand"&&e.checked),querySelectorAll:s=>inputs.filter(e=>s.includes("selected-hand")?true:e.name==="active-finger"&&e.checked),body:new El("body")},navigator:{mediaDevices:{enumerateDevices:async()=>[{kind:"videoinput",deviceId:"chosen",label:""},{kind:"videoinput",deviceId:"iphone",label:"iPhone"}],addEventListener(){}}},performance:{now:()=>now},crypto:{randomUUID:()=>"test-clock"},Option:class extends El{constructor(label,value){super("option");this.value=value;this.textContent=label}},ResizeObserver:class{observe(){}},window:{devicePixelRatio:2,addEventListener(){}},AbortController,Blob,URL,setInterval(){},setTimeout:(fn,ms)=>ms===15000?setTimeout(fn,ms).unref():{fn,ms},clearTimeout:x=>{if(!x?.fn)clearTimeout(x)},requestAnimationFrame:fn=>{frameCallback=fn;return 1},cancelAnimationFrame(){},console};
   c.fetch=async(path,opt)=>{const body=opt.body?JSON.parse(opt.body):undefined;requests.push({path,method:opt.method,body});const {httpStatus=200,...data}=await handler(path,opt,body);return{ok:httpStatus<400,status:httpStatus,json:async()=>JSON.parse(JSON.stringify(data))}};
-  let src=fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  let src=fs.readFileSync(new URL("./fixtures/legacy-b01/app.js", import.meta.url), "utf8");
   src=src.replace(/\}\)\(\);\s*$/, "globalThis.test={state,applySession,geometry,geometryChanged,deviceSignature,startFrameLoop,checkCameraFlow,enqueueFrame,startCapture,updateCapture,checkReady,syncDeviceAndGeometry,connectCamera,modelStatus,prepareModel,pollSession,changeSelection,stopCamera,handleInput,startInput,stopInput,renderInput,checkReady};})();");
   vm.runInNewContext(src,c);
   const t=c.test,s=t.state;

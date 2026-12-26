@@ -119,7 +119,7 @@ python3.10 -m venv .venv
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
-node --check web/app.js
+node --check tests/fixtures/legacy-b01/app.js
 node --test tests/test_web.mjs tests/test_practice.mjs tests/test_practice_command.mjs
 ```
 
@@ -179,6 +179,10 @@ node --test vision/tests/test_practice_command.mjs
 ```
 
 테스트는 사건 중복, 정보 부족, 허용 도구, 모델 장애·공통 예산, 근거 값·단위, 제안 충돌, 수동 제어, 명령 중복, 전송 실패·서버 복구, 원자 적용, 클라이언트 중단, ACK 유실·지연·충돌과 다음 시도 조건 연결을 확인한다. 문장의 교육적 타당성·실제 모델 품질은 [하네스 평가 계획](../docs/plan/06-harness-and-evaluation.md)에 따른 별도 평가 대상이다.
+
+## 게임 첫 화면
+
+`run_pthoven.py`를 실행하고 `/`를 열면 Meloria City 메인 화면이 나온다. START GAME이 세계관 소개를 거쳐 양손 연습 화면을 연다. 세계관 소개는 3D이며 인터넷이나 WebGL을 쓸 수 없으면 평면 그림으로 나온다. 내용은 [게임 첫 화면](docs/2026-12-26-title-screen.md)을 본다.
 
 ## Gemini 코치
 

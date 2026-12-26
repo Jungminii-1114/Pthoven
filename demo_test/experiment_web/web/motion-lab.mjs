@@ -12,7 +12,7 @@ const profiles = new Map(), flashes = new Map();
 const names = Object.fromEntries([...$('finger').options].map(o=>[o.value,o.text]));
 const currentKey=()=>$('hand').value+'-'+$('finger').value;
 const label=key=>{const [hand,f]=key.split('-');return (hand==='Left'?'왼손 ':'오른손 ')+names[f];};
-const many=()=>$('multi').checked;
+const many=()=>!pair.enabled && $('multi').checked;
 const hint=$('hint').textContent;
 const closeSession=id=>{if(id) request({action:'close',id}).catch(()=>{});};
 let drill, coach, guidedRun=false;
@@ -42,12 +42,19 @@ $('guided').onchange=()=>{clearGuide();pairUI();};
 fetch('/api/health').then(r=>r.json()).then(async data=>{
   $('multiBox').hidden=!data.multi;
   $('engine').hidden=!data.pair;
-  if(data.pair && new URLSearchParams(location.search).get('mode')==='pair')switchMode(true);
+  const mode=new URLSearchParams(location.search).get('mode');
+  if(data.pair && mode==='pair')switchMode(true);
+  else if(data.multi && mode==='multi'){
+    $('multi').checked=true;
+    $('multi').onchange();
+    message('카메라를 연결하세요','왼손과 오른손을 함께 화면에 넣어 주세요.');
+  }
   if(data.drill){
     await import('/practice-command.js');
     await import('/live-coach.js');
     drill=data.drill;
     coach=globalThis.PthovenCoach($('coach'),$('tempo'),()=>video.currentTime*1000);
+    $('songs').href='/v2.html';
     $('songs').hidden=false;
     $('tempo').replaceChildren(...drill.tempos.map(n=>new Option(n+' BPM',n)));
     $('tempo').value='60';
@@ -304,6 +311,10 @@ function message(title, detail, pct=0) {
   $('progress').style.width=Math.max(0,Math.min(100,pct))+'%';
 }
 function buttons(){
+  $('handHelp').hidden=!pair.enabled && !many();
+  $('handHelp').textContent=pair.enabled
+    ? '선택한 한 손의 검지와 중지를 연습해요. 양손은 Palm Motion에서 선택하세요.'
+    : '양손 테스트는 오른손 검지 시범 후 왼손으로 바꿔 검지 시범을 진행하세요. 두 손을 함께 보여 주면 테스트가 열려요.';
   $('tempo').disabled=$('guided').disabled=running;
   $('legacy').disabled=$('sequence').disabled=running;
   for(const b of stepButtons)b.disabled=running;

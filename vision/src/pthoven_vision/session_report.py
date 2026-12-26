@@ -14,6 +14,7 @@ from .scoring import SONGS
 
 NAME = dict(C="도", D="레", E="미", F="파", G="솔", A="라", B="시")
 FINGER = dict(thumb="엄지", index="검지", middle="중지", ring="약지", pinky="소지")
+DRILLS = {"octave-up-v2": "도에서 높은 도까지"}  # Made in code, so not in the song index.
 FRAME_MS = 33  # One camera frame.
 DRIFT_MS = 66  # Two camera frames. A smaller drift cannot be told from frame timing.
 MIN_SAMPLE = 5  # Provisional. Below this a group is shown but never used for a finding.
@@ -292,7 +293,7 @@ def load(root, session_id, attempt_id):
     records = [r for r in records if r["snapshot"]["exercise_ref"] == piece]
     log = Path(root) / session_id / "coach.jsonl"
     songs = json.loads((SONGS / "index.json").read_text(encoding="utf-8"))["songs"]
-    title = next((s["title_ko"] for s in songs if s["id"] == piece), "검지·중지 연습")
+    title = next((s["title_ko"] for s in songs if s["id"] == piece), DRILLS.get(piece, "검지·중지 연습"))
     return analyze(records, title, read_lines(log) if log.is_file() else ())
 
 
