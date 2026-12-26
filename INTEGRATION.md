@@ -23,7 +23,7 @@ vision/.venv/bin/python run_pthoven.py --port 8780
 |---|---|
 | JM 입력 | 연습곡은 vision의 B-01·02를 거친다. 검지·중지 실험은 coach_lab.py에서 좌표 시계열 판정을 가상 입력으로 변환한다. 손가락별 가상 패드는 검지 C4와 중지 D4다. |
 | DH B-03 | scoring.py가 연주 기록을 평가한다. 두 패드 전용 정렬 정책은 동시 타건을 건반별로 매칭한다. 시간 오차 허용치는 잠정 ±250 ms다. |
-| SE B-04 | live_coach.py가 저장된 연주 근거를 읽고 get_segment_evidence를 호출한다. 로컬 규칙이 전략을 고르고 SE의 검증 단계를 거친다. 외부 LLM 호출은 없다. |
+| SE B-04 | live_coach.py가 저장된 연주 근거를 읽고 get_segment_evidence를 호출한다. 로컬 규칙이 전략을 고르고 SE의 검증 단계를 거친다. `--gemini`로 켜면 Gemini가 템포 방향과 안내 문장을 고른다([설정](vision/docs/gemini-coach.md)). 기본은 꺼짐이며 외부 호출이 없다. |
 | SE B-05 | 적용 가능한 템포 변경을 set_tempo로 제안한다. 브라우저 practice-command.js의 적용 확인과 예약된 다음 시도 ID가 일치해야 연결한다. |
 | DH B-06 | 재연주 후 공통 구간을 비교한다. 비교 가능 여부를 SE의 재평가 수신기에 전달해 코칭을 다시 실행한다. |
 | DH B-07 | 매 시도별 근거를 검증해 보고서를 만든다. 전후 비교는 보고서와 구분해 화면과 JSON에 함께 표시한다. |

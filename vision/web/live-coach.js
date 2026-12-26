@@ -18,7 +18,9 @@ globalThis.PthovenCoach = function (panel, tempo, now) {
     const data = score?.coach;
     if (!data) return;
     panel.hidden = false;
-    element(panel, 'strong', '연습 코치 · 로컬 정책');
+    const p = data.profile;
+    element(panel, 'strong', '연습 코치 · ' + (!p || p.model_id === 'local-policy' ? '로컬 정책' : p.model_id)
+      + (p?.fallback_from ? ' (Gemini 응답 없음)' : ''));
     const c = score.counts;
     element(panel, 'p', `${score.bpm} BPM · 일치 ${c.matched} · 오음 ${c.wrong} · 누락 ${c.missed} · 추가 ${c.extra} · 보류 ${c.unknown}`);
     if (data.comparison) {

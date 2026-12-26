@@ -659,6 +659,7 @@ class B01:
             attempt = s.attempts.get(aid)
             if attempt is None:
                 raise B01Error("ATTEMPT_NOT_FOUND", "연습 시도를 찾을 수 없습니다.", 404)
+            coach = None
             if attempt["score"] is None:
                 if s.run is None or s.run.epoch != attempt["context"].command_epoch:
                     raise B01Error("ATTEMPT_INTERRUPTED", "연습 도중 입력이 중단되어 채점하지 않습니다.")
@@ -667,7 +668,12 @@ class B01:
                 attempt["score"] = scoring.score_attempt(s.run, attempt, s.scored + 1, self.records)
                 s.scored += 1
                 if aid == next(reversed(s.attempts)):
-                    attempt["score"]["coach"] = s.run.coach.finish(attempt)
+                    coach = s.run.coach
+        choice = coach and coach.choose(attempt, attempt["score"])
+        with s.lock:
+            # 외부 모델을 기다리는 사이 새 시도를 시작했으면 지난 시도의 코칭은 만들지 않는다.
+            if coach and aid == next(reversed(s.attempts), None):
+                attempt["score"]["coach"] = coach.finish(attempt, choice)
             return result({"score": copy.deepcopy(attempt["score"])}, "attempt_scored")
 
     def close(self, sid, epoch):
