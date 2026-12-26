@@ -1,0 +1,342 @@
+{
+  "schema_version": "tempo-evaluation.v1",
+  "formula_version": "tempo-metrics.v1",
+  "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-clean:snapshot-fast",
+  "alignment_ref": "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+  "quality_ref": "quality-a-b03-synth-clean-fast",
+  "session_id": "s-b03-synth-clean",
+  "attempt_id": "a-b03-synth-clean",
+  "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+  "clock_id": "browser-b03-synth-clean",
+  "evidence_type": "synthetic_contract_fixture",
+  "contact_verified": false,
+  "policy": {
+    "policy_version": "tempo-policy.v1",
+    "min_bpm_interval_count": 2,
+    "min_stability_interval_count": 3,
+    "recommended_interval_count": 5,
+    "accuracy_penalty": 1.0,
+    "stability_penalty": 1.0
+  },
+  "intervals": [
+    {
+      "start_note_ids": [
+        "n001"
+      ],
+      "end_note_ids": [
+        "n002"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 10000.0,
+      "expected_end_ms": 11000.0,
+      "observed_start_ms": 10000.0,
+      "observed_end_ms": 10980.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-1",
+        "evt-s-b03-synth-clean-e1-h1-index-2",
+        "geometry-1",
+        "obs-s-b03-synth-clean-1",
+        "obs-s-b03-synth-clean-21",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-1",
+        "tap-s-b03-synth-clean-e1-h1-index-2"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n002"
+      ],
+      "end_note_ids": [
+        "n003"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 11000.0,
+      "expected_end_ms": 12000.0,
+      "observed_start_ms": 10980.0,
+      "observed_end_ms": 11960.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-2",
+        "evt-s-b03-synth-clean-e1-h1-index-3",
+        "geometry-1",
+        "obs-s-b03-synth-clean-21",
+        "obs-s-b03-synth-clean-41",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-2",
+        "tap-s-b03-synth-clean-e1-h1-index-3"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n003"
+      ],
+      "end_note_ids": [
+        "n004"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 12000.0,
+      "expected_end_ms": 13000.0,
+      "observed_start_ms": 11960.0,
+      "observed_end_ms": 12940.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-3",
+        "evt-s-b03-synth-clean-e1-h1-index-4",
+        "geometry-1",
+        "obs-s-b03-synth-clean-41",
+        "obs-s-b03-synth-clean-61",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-3",
+        "tap-s-b03-synth-clean-e1-h1-index-4"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n004"
+      ],
+      "end_note_ids": [
+        "n005"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+      "quarter_distance": 2.0,
+      "expected_start_ms": 13000.0,
+      "expected_end_ms": 15000.0,
+      "observed_start_ms": 12940.0,
+      "observed_end_ms": 14900.0,
+      "expected_ioi_ms": 2000.0,
+      "observed_ioi_ms": 1960.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-4",
+        "evt-s-b03-synth-clean-e1-h1-index-5",
+        "geometry-1",
+        "obs-s-b03-synth-clean-101",
+        "obs-s-b03-synth-clean-61",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-4",
+        "tap-s-b03-synth-clean-e1-h1-index-5"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n005"
+      ],
+      "end_note_ids": [
+        "n006"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 15000.0,
+      "expected_end_ms": 16000.0,
+      "observed_start_ms": 14900.0,
+      "observed_end_ms": 15880.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-5",
+        "evt-s-b03-synth-clean-e1-h1-index-6",
+        "geometry-1",
+        "obs-s-b03-synth-clean-101",
+        "obs-s-b03-synth-clean-121",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-5",
+        "tap-s-b03-synth-clean-e1-h1-index-6"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n006"
+      ],
+      "end_note_ids": [
+        "n007"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 16000.0,
+      "expected_end_ms": 17000.0,
+      "observed_start_ms": 15880.0,
+      "observed_end_ms": 16860.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-6",
+        "evt-s-b03-synth-clean-e1-h1-index-7",
+        "geometry-1",
+        "obs-s-b03-synth-clean-121",
+        "obs-s-b03-synth-clean-141",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-6",
+        "tap-s-b03-synth-clean-e1-h1-index-7"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n007"
+      ],
+      "end_note_ids": [
+        "n008"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 17000.0,
+      "expected_end_ms": 18000.0,
+      "observed_start_ms": 16860.0,
+      "observed_end_ms": 17840.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-7",
+        "evt-s-b03-synth-clean-e1-h1-index-8",
+        "geometry-1",
+        "obs-s-b03-synth-clean-141",
+        "obs-s-b03-synth-clean-161",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-7",
+        "tap-s-b03-synth-clean-e1-h1-index-8"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n008"
+      ],
+      "end_note_ids": [
+        "n009"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+      "quarter_distance": 1.0,
+      "expected_start_ms": 18000.0,
+      "expected_end_ms": 19000.0,
+      "observed_start_ms": 17840.0,
+      "observed_end_ms": 18820.0,
+      "expected_ioi_ms": 1000.0,
+      "observed_ioi_ms": 980.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-8",
+        "evt-s-b03-synth-clean-e1-h1-index-9",
+        "geometry-1",
+        "obs-s-b03-synth-clean-161",
+        "obs-s-b03-synth-clean-181",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-8",
+        "tap-s-b03-synth-clean-e1-h1-index-9"
+      ]
+    },
+    {
+      "start_note_ids": [
+        "n009"
+      ],
+      "end_note_ids": [
+        "n010"
+      ],
+      "start_event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+      "end_event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+      "quarter_distance": 2.0,
+      "expected_start_ms": 19000.0,
+      "expected_end_ms": 21000.0,
+      "observed_start_ms": 18820.0,
+      "observed_end_ms": 20780.0,
+      "expected_ioi_ms": 2000.0,
+      "observed_ioi_ms": 1960.0,
+      "normalized_ioi_ratio": 0.98,
+      "local_bpm": 61.224489795918366,
+      "evaluable": true,
+      "reason_codes": [],
+      "evidence_refs": [
+        "coverage-a-b03-synth-clean",
+        "evt-s-b03-synth-clean-e1-h1-index-10",
+        "evt-s-b03-synth-clean-e1-h1-index-9",
+        "geometry-1",
+        "obs-s-b03-synth-clean-181",
+        "obs-s-b03-synth-clean-221",
+        "quality-a-b03-synth-clean-fast",
+        "synthetic_contract_fixture:a-b03-synth-clean:alignment-fast",
+        "tap-s-b03-synth-clean-e1-h1-index-10",
+        "tap-s-b03-synth-clean-e1-h1-index-9"
+      ]
+    }
+  ],
+  "metrics": {
+    "target_bpm": 60.0,
+    "estimated_bpm": 61.224489795918366,
+    "bpm_delta": 1.224489795918366,
+    "bpm_absolute_error": 1.224489795918366,
+    "tempo_error_ratio": 0.0204081632653061,
+    "tempo_accuracy_ratio": 0.9795918367346939,
+    "normalized_ioi_mean": 0.98,
+    "normalized_ioi_stddev": 0.0,
+    "tempo_cv": 0.0,
+    "tempo_stability_ratio": 1.0,
+    "total_quarter_distance": 11.0,
+    "total_observed_ms": 10780.0,
+    "expected_onset_group_count": 10,
+    "expected_interval_count": 9,
+    "valid_interval_count": 9,
+    "excluded_interval_count": 0,
+    "longest_valid_run_count": 9,
+    "tempo_coverage_ratio": 1.0,
+    "measurement_status": "available",
+    "reason_codes": []
+  }
+}

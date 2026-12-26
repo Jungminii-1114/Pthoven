@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import FiniteFloat, model_validator
 
 from .contracts import (
+    AlignmentResult,
     Counter,
     Diagnostic,
     FrozenContract,
@@ -20,11 +21,14 @@ from .contracts import (
 )
 
 from .comparison import (
+    CommonNoteRange,
+    MetricSupportReport,
     ComparabilityReport,
     ComparisonScope,
     compare_actual_conditions,
     match_exercise_scope,
 )
+from .review_targets import TargetSamples, target_samples
 
 # --------------------------------------------------
 # Metric delta contracts
@@ -483,11 +487,16 @@ CriterionOperator = Literal[
 ]
 
 
+QualityMetric = Literal["evaluable_note_count", "unknown_note_count"]
+QUALITY_OPERATORS = {"evaluable_note_count": "after_at_least",
+                     "unknown_note_count": "after_at_most"}
+
+
 class ReviewCriterion(FrozenContract):
 
     criterion_id: Text
 
-    metric_name: SupportedMetric
+    metric_name: SupportedMetric | QualityMetric
 
     operator: CriterionOperator
 
@@ -497,6 +506,11 @@ class ReviewCriterion(FrozenContract):
 
     @model_validator(mode="after")
     def validate_criterion(self):
+        if self.metric_name in QUALITY_OPERATORS:
+            if self.operator != QUALITY_OPERATORS[self.metric_name]:
+                raise ValueError("INVALID_QUALITY_OPERATOR")
+            if not self.threshold.is_integer():
+                raise ValueError("NON_INTEGER_COUNT_THRESHOLD")
 
         if self.threshold < 0:
             raise ValueError("NEGATIVE_CRITERION_THRESHOLD")
@@ -522,9 +536,16 @@ class PredeclaredReview(FrozenContract):
     declaration_ref: Text
 
     criteria: tuple[ReviewCriterion, ...]
+    target_range: CommonNoteRange | None = None
 
     @model_validator(mode="after")
     def validate_review(self):
+        for criterion in self.criteria:
+            if criterion.metric_name in QUALITY_OPERATORS:
+                if self.target_range is None:
+                    raise ValueError("MISSING_DECLARED_TARGET_RANGE")
+                if criterion.threshold > self.target_range.note_count:
+                    raise ValueError("COUNT_EXCEEDS_TARGET_RANGE")
 
         ids = [
 
@@ -628,7 +649,13 @@ class CriterionResult(FrozenContract):
 
     criterion_id: Text
 
-    metric_name: SupportedMetric
+    metric_name: SupportedMetric | QualityMetric
+    category: Literal["observation", "performance"] = "performance"
+    scope: Literal["common", "followup_target"] = "common"
+    note_range: CommonNoteRange | None = None
+    denominator: Counter | None = None
+    excluded_count: Counter | None = None
+    exclusion_reasons: tuple[Text, ...] = ()
 
     operator: CriterionOperator
 
@@ -646,6 +673,8 @@ class CriterionResult(FrozenContract):
 
 
 class CriterionEvaluation(FrozenContract):
+    target_samples: TargetSamples | None = None
+    observation_status: Literal["sufficient", "insufficient", "unavailable"] | None = None
 
     intervention_ref: Text
 
@@ -792,6 +821,9 @@ def check_predeclared_criteria(
     before: PracticeSnapshot,
 
     after: PracticeSnapshot,
+    *,
+    after_alignment: AlignmentResult | None = None,
+    metric_support: MetricSupportReport | None = None,
 
 ) -> CriterionEvaluation:
 
@@ -926,218 +958,127 @@ def check_predeclared_criteria(
             "REVIEW_NOT_DECLARED_AT_BASELINE"
         )
 
-    if deltas.comparison_scope == "not_comparable":
+    target = review.target_range
+    samples = None
+    observation = None
+    if target is not None:
+        evidence_refs.update({after.alignment_ref, after.quality_ref, after.actual_config_ref})
+        if before.exercise_ref != after.exercise_ref:
+            reasons.add("TARGET_EXERCISE_MISMATCH")
+        if not reasons:
+            samples = target_samples(after, target, after_alignment)
+            if samples is None:
+                reasons.add("TARGET_EVIDENCE_UNAVAILABLE")
+        observation = "unavailable" if samples is None else "sufficient"
+    elif deltas.comparison_scope == "not_comparable":
+        reasons.add("COMPARISON_NOT_SUPPORTED")
 
-        reasons.add(
-            "COMPARISON_NOT_SUPPORTED"
-        )
-
-    by_metric = {
-
-        item.metric_name: item
-
-        for item in deltas.metric_deltas
-    }
-
+    by_metric = {item.metric_name: item for item in deltas.metric_deltas}
+    support = {axis.metric_name: axis for axis in metric_support.axes} if metric_support else {}
+    common_range = match_exercise_scope(before, after).common_range
     results = []
+    # Stable two-pass evaluation. A failed required observation condition never
+    # becomes evidence of a performance failure.
+    ordered = sorted(review.criteria, key=lambda c: c.metric_name not in QUALITY_OPERATORS)
+    if samples and samples.unknown:
+        observation = "insufficient"
+        reasons.add("TARGET_NOT_FULLY_OBSERVED")
 
-    for criterion in review.criteria:
-
-        criterion_reasons = set(reasons)
-
-        delta = by_metric.get(
-            criterion.metric_name
-        )
-
-        observed_value = None
-
+    for criterion in ordered:
+        metric, op = criterion.metric_name, criterion.operator
+        quality = metric in QUALITY_OPERATORS
+        absolute = op in ("after_at_least", "after_at_most")
+        use_target = target is not None and absolute
+        delta = by_metric.get(metric)
         refs = set(evidence_refs)
-
-        if delta is None:
-
-            criterion_reasons.add(
-                "CRITERION_METRIC_UNAVAILABLE"
-            )
-
-        else:
-
-            refs.update(
-                delta.evidence_refs
-            )
-
-        if criterion_reasons:
-
-            status = "unavailable"
-
-        else:
-
-            threshold = criterion.threshold
-
-            if (
-                criterion.operator
-                == "min_improvement"
-            ):
-
-                observed_value = (
-                    delta.improvement
-                )
-
-                satisfied = (
-
-                    observed_value >= threshold
-
-                    or math.isclose(
-                        observed_value,
-                        threshold,
-                        rel_tol=0.0,
-                        abs_tol=1e-12,
-                    )
-                )
-
-            elif (
-                criterion.operator
-                == "after_at_least"
-            ):
-
-                observed_value = (
-                    delta.after_value
-                )
-
-                satisfied = (
-
-                    observed_value >= threshold
-
-                    or math.isclose(
-                        observed_value,
-                        threshold,
-                        rel_tol=0.0,
-                        abs_tol=1e-12,
-                    )
-                )
-
-            elif (
-                criterion.operator
-                == "after_at_most"
-            ):
-
-                observed_value = (
-                    delta.after_value
-                )
-
-                satisfied = (
-
-                    observed_value <= threshold
-
-                    or math.isclose(
-                        observed_value,
-                        threshold,
-                        rel_tol=0.0,
-                        abs_tol=1e-12,
-                    )
-                )
-
+        errors = reasons - {"TARGET_NOT_FULLY_OBSERVED", "OBSERVATION_INSUFFICIENT"}
+        excluded = denominator = value = None
+        exclusions = []
+        if use_target and samples:
+            if quality:
+                denominator, excluded = target.note_count, 0
+                value = (samples.evaluable if metric == "evaluable_note_count" else samples.unknown)
             else:
+                ratio = metric == "matched_note_ratio"
+                denominator = samples.evaluable if ratio else samples.timing_samples
+                excluded = target.note_count - denominator
+                if samples.unknown:
+                    exclusions.append("UNKNOWN_TARGET_NOTES")
+                if not ratio and denominator < samples.evaluable:
+                    exclusions.append("NO_VALID_TARGET_TIMING")
+                if denominator:
+                    value = samples.matched / denominator if ratio else samples.timing_mae_ms
+                else:
+                    errors.add("CRITERION_METRIC_UNAVAILABLE")
+        elif not use_target:
+            if delta is None:
+                errors.add("CRITERION_METRIC_UNAVAILABLE")
+                axis = support.get(metric)
+                if axis is not None:
+                    refs.update(axis.evidence_refs)
+                    exclusions.extend(axis.reason_codes)
+                    if axis.excluded_count is not None:
+                        denominator = axis.after_sample_count
+                        excluded = axis.excluded_count
+                if not exclusions:
+                    exclusions.append("NO_SUPPORTED_COMMON_DELTA")
+            else:
+                refs.update(delta.evidence_refs)
+                denominator = delta.after_sample_count
+                excluded = delta.excluded_count
+                if excluded:
+                    exclusions.append("NO_COMMON_TIMING" if metric == "timing_mae_ms"
+                                      else "NOT_COMMON_EVALUABLE")
+                if absolute:
+                    # Legacy reviews lack an explicit range. Never promote a
+                    # partial intersection to a complete after-attempt target.
+                    if (after.metrics.unknown_note_count or
+                            (metric == "matched_note_ratio" and
+                             denominator != after.metrics.evaluable_note_count)):
+                        errors.add("INCOMPLETE_LEGACY_TARGET")
+                    value = delta.after_value
+                elif op == "min_improvement":
+                    value = delta.improvement
+                else:
+                    value = max(0.0, -delta.improvement)
 
-                # Degradation is positive only
-                # when the metric worsened.
-
-                observed_value = max(
-                    0.0,
-                    -delta.improvement,
-                )
-
-                satisfied = (
-
-                    observed_value <= threshold
-
-                    or math.isclose(
-                        observed_value,
-                        threshold,
-                        rel_tol=0.0,
-                        abs_tol=1e-12,
-                    )
-                )
-
-            status = (
-                "met"
-                if satisfied
-                else "not_met"
-            )
-
+        if not quality and observation == "insufficient":
+            errors.add("OBSERVATION_INSUFFICIENT")
+        if errors or value is None:
+            status, value = "unavailable", None
+        else:
+            limit = criterion.threshold
+            satisfied = value >= limit if op in ("after_at_least", "min_improvement") else value <= limit
+            satisfied = satisfied or math.isclose(value, limit, rel_tol=0.0, abs_tol=1e-12)
+            status = "met" if satisfied else "not_met"
             if not satisfied:
+                errors.add("QUALITY_THRESHOLD_NOT_MET" if quality else "CRITERION_THRESHOLD_NOT_MET")
+                if quality and criterion.required:
+                    observation = "insufficient"
 
-                criterion_reasons.add(
-                    "CRITERION_THRESHOLD_NOT_MET"
-                )
+        results.append(CriterionResult(
+            criterion_id=criterion.criterion_id, metric_name=metric, operator=op,
+            threshold=criterion.threshold, required=criterion.required,
+            category="observation" if quality else "performance",
+            scope="followup_target" if use_target else "common",
+            note_range=target if use_target else common_range, denominator=denominator,
+            excluded_count=excluded, exclusion_reasons=tuple(exclusions),
+            observed_value=value, status=status, reason_codes=tuple(sorted(errors)),
+            evidence_refs=tuple(sorted(refs)),
+        ))
 
-        results.append(
-            CriterionResult(
-
-                criterion_id=criterion.criterion_id,
-
-                metric_name=criterion.metric_name,
-
-                operator=criterion.operator,
-
-                threshold=criterion.threshold,
-
-                observed_value=observed_value,
-
-                required=criterion.required,
-
-                status=status,
-
-                reason_codes=tuple(
-                    sorted(criterion_reasons)
-                ),
-
-                evidence_refs=tuple(
-                    sorted(refs)
-                ),
-            )
-        )
-
-        evidence_refs.update(refs)
-
-    required_results = [
-
-        item
-
-        for item in results
-
-        if item.required
-    ]
-
-    if not required_results:
-
+    required = [r for r in results if r.required and r.category == "performance"]
+    if observation == "insufficient":
+        reasons.add("OBSERVATION_INSUFFICIENT")
         evaluation_status = "unavailable"
-
-        reasons.add(
-            "NO_REQUIRED_REVIEW_CRITERIA"
-        )
-
-    elif any(
-
-        item.status == "not_met"
-
-        for item in required_results
-
-    ):
-
+    elif not required:
+        evaluation_status = "unavailable"
+        reasons.add("NO_REQUIRED_REVIEW_CRITERIA")
+    elif any(r.status == "not_met" for r in required):
         evaluation_status = "not_met"
-
-    elif any(
-
-        item.status == "unavailable"
-
-        for item in required_results
-
-    ):
-
+    elif any(r.status == "unavailable" for r in required):
         evaluation_status = "unavailable"
-
     else:
-
         evaluation_status = "met"
 
     for item in results:
@@ -1147,6 +1088,8 @@ def check_predeclared_criteria(
         )
 
     return CriterionEvaluation(
+        target_samples=samples,
+        observation_status=observation,
 
         intervention_ref=(
             intervention.intervention_id
@@ -1946,6 +1889,8 @@ def _validate_intervention_request(
 def evaluate_intervention(
     request: InterventionRequest,
     context: InterventionContext,
+    *,
+    after_alignment: AlignmentResult | None = None,
 ) -> NodeResult[InterventionComparison]:
 
     steps = (
@@ -2027,6 +1972,8 @@ def evaluate_intervention(
             before,
 
             after,
+            after_alignment=after_alignment,
+            metric_support=report.metric_support,
         )
 
         diagnostics[current_step] = Diagnostic(

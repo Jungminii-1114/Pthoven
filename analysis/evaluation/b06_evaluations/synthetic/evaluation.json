@@ -1,0 +1,3632 @@
+{
+  "source": "DH synthetic only",
+  "b06": {
+    "status": "success",
+    "data": {
+      "evaluation_comparison": {
+        "schema_version": "evaluation-comparison.v1",
+        "session_id": "dh-synthetic-sidecars",
+        "before_snapshot_ref": "snapshot-0",
+        "after_snapshot_ref": "snapshot-1",
+        "target_bpms": [
+          60.0,
+          75.0
+        ],
+        "changed_conditions": [
+          "TEMPO_CHANGED",
+          "PRACTICE_RANGE_CHANGED"
+        ],
+        "hand_changes": [
+          {
+            "metric": "left.pitch_accuracy_ratio",
+            "before": 0.5,
+            "after": 1.0,
+            "delta": 0.5,
+            "denominator": 2,
+            "eligible": 3,
+            "sample_ids": [
+              [
+                "n4"
+              ],
+              [
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "GAP",
+              "HAND_NOT_OBSERVABLE"
+            ]
+          },
+          {
+            "metric": "left.hand_compliance_ratio",
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0,
+            "denominator": 2,
+            "eligible": 3,
+            "sample_ids": [
+              [
+                "n4"
+              ],
+              [
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "GAP",
+              "HAND_NOT_OBSERVABLE"
+            ]
+          },
+          {
+            "metric": "left.strict_hand_accuracy_ratio",
+            "before": 0.5,
+            "after": 1.0,
+            "delta": 0.5,
+            "denominator": 2,
+            "eligible": 3,
+            "sample_ids": [
+              [
+                "n4"
+              ],
+              [
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "GAP",
+              "HAND_NOT_OBSERVABLE"
+            ]
+          },
+          {
+            "metric": "left.timing_mae_ms",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "denominator": 1,
+            "eligible": 3,
+            "sample_ids": [
+              [
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "GAP",
+              "HAND_NOT_OBSERVABLE",
+              "PITCH_NOT_MATCHED"
+            ]
+          },
+          {
+            "metric": "right.pitch_accuracy_ratio",
+            "before": 0.75,
+            "after": 1.0,
+            "delta": 0.25,
+            "denominator": 4,
+            "eligible": 4,
+            "sample_ids": [
+              [
+                "n1"
+              ],
+              [
+                "n3"
+              ],
+              [
+                "n5"
+              ],
+              [
+                "n7"
+              ]
+            ],
+            "reasons": []
+          },
+          {
+            "metric": "right.hand_compliance_ratio",
+            "before": 0.5,
+            "after": 1.0,
+            "delta": 0.5,
+            "denominator": 2,
+            "eligible": 4,
+            "sample_ids": [
+              [
+                "n1"
+              ],
+              [
+                "n5"
+              ]
+            ],
+            "reasons": [
+              "NO_INPUT",
+              "OBSERVED_HAND_UNAVAILABLE"
+            ]
+          },
+          {
+            "metric": "right.strict_hand_accuracy_ratio",
+            "before": 0.3333333333333333,
+            "after": 1.0,
+            "delta": 0.6666666666666667,
+            "denominator": 3,
+            "eligible": 4,
+            "sample_ids": [
+              [
+                "n1"
+              ],
+              [
+                "n5"
+              ],
+              [
+                "n7"
+              ]
+            ],
+            "reasons": [
+              "OBSERVED_HAND_UNAVAILABLE"
+            ]
+          },
+          {
+            "metric": "right.timing_mae_ms",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "denominator": 3,
+            "eligible": 4,
+            "sample_ids": [
+              [
+                "n1"
+              ],
+              [
+                "n3"
+              ],
+              [
+                "n5"
+              ]
+            ],
+            "reasons": [
+              "PITCH_NOT_MATCHED"
+            ]
+          }
+        ],
+        "tempo_changes": [
+          {
+            "metric": "estimated_bpm",
+            "before": 60.0,
+            "after": 75.0,
+            "delta": 15.0,
+            "denominator": 3,
+            "eligible": 6,
+            "sample_ids": [
+              [
+                "n1",
+                "n2"
+              ],
+              [
+                "n2",
+                "n3"
+              ],
+              [
+                "n5",
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "LOW_INTERVAL_COUNT",
+              "MISSED_ENDPOINT",
+              "PARTIAL_COVERAGE",
+              "WRONG_PITCH_ENDPOINT"
+            ]
+          },
+          {
+            "metric": "tempo_error_ratio",
+            "before": 0.0,
+            "after": 0.0,
+            "delta": 0.0,
+            "denominator": 3,
+            "eligible": 6,
+            "sample_ids": [
+              [
+                "n1",
+                "n2"
+              ],
+              [
+                "n2",
+                "n3"
+              ],
+              [
+                "n5",
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "LOW_INTERVAL_COUNT",
+              "MISSED_ENDPOINT",
+              "PARTIAL_COVERAGE",
+              "WRONG_PITCH_ENDPOINT"
+            ]
+          },
+          {
+            "metric": "tempo_accuracy_ratio",
+            "before": 1.0,
+            "after": 1.0,
+            "delta": 0.0,
+            "denominator": 3,
+            "eligible": 6,
+            "sample_ids": [
+              [
+                "n1",
+                "n2"
+              ],
+              [
+                "n2",
+                "n3"
+              ],
+              [
+                "n5",
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "LOW_INTERVAL_COUNT",
+              "MISSED_ENDPOINT",
+              "PARTIAL_COVERAGE",
+              "WRONG_PITCH_ENDPOINT"
+            ]
+          },
+          {
+            "metric": "tempo_cv",
+            "before": 0.08164965809277264,
+            "after": 0.0,
+            "delta": -0.08164965809277264,
+            "denominator": 3,
+            "eligible": 6,
+            "sample_ids": [
+              [
+                "n1",
+                "n2"
+              ],
+              [
+                "n2",
+                "n3"
+              ],
+              [
+                "n5",
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "LOW_INTERVAL_COUNT",
+              "MISSED_ENDPOINT",
+              "PARTIAL_COVERAGE",
+              "WRONG_PITCH_ENDPOINT"
+            ]
+          },
+          {
+            "metric": "tempo_stability_ratio",
+            "before": 0.9183503419072274,
+            "after": 1.0,
+            "delta": 0.08164965809277258,
+            "denominator": 3,
+            "eligible": 6,
+            "sample_ids": [
+              [
+                "n1",
+                "n2"
+              ],
+              [
+                "n2",
+                "n3"
+              ],
+              [
+                "n5",
+                "n6"
+              ]
+            ],
+            "reasons": [
+              "LOW_INTERVAL_COUNT",
+              "MISSED_ENDPOINT",
+              "PARTIAL_COVERAGE",
+              "WRONG_PITCH_ENDPOINT"
+            ]
+          }
+        ],
+        "hand_issues": [],
+        "tempo_issues": [],
+        "source_digests": [
+          "hand:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+          "hand:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+          "tempo:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+          "tempo:1ddc4711124bf71f790603537d0bf152ef9408f7ab7ad3264c57567dde840a5e"
+        ]
+      },
+      "target_review": null,
+      "comparison_id": "sidecar-comparison",
+      "comparability_report": {
+        "schema_version": "comparability-report.v1",
+        "session_id": "dh-synthetic-sidecars",
+        "exercise_ref": "test-exercise.v1",
+        "before_snapshot_ref": "snapshot-0",
+        "after_snapshot_ref": "snapshot-1",
+        "before_attempt_id": "test-0",
+        "after_attempt_id": "test-1",
+        "comparison_scope": "changed_conditions",
+        "comparable_axes": [
+          "matched_note_ratio",
+          "timing_mae_ms"
+        ],
+        "excluded_axes": [
+          "duration_mae_ms",
+          "extra_note_count"
+        ],
+        "condition_differences": [
+          {
+            "field_name": "bpm",
+            "before_value": 60.0,
+            "after_value": 75.0,
+            "impact": "changed_condition",
+            "reason_code": "TEMPO_CHANGED"
+          },
+          {
+            "field_name": "start_index",
+            "before_value": 0,
+            "after_value": 1,
+            "impact": "changed_condition",
+            "reason_code": "PRACTICE_RANGE_CHANGED"
+          },
+          {
+            "field_name": "config_version",
+            "before_value": 1,
+            "after_value": 2,
+            "impact": "metadata_only",
+            "reason_code": "CONFIG_VERSION_CHANGED"
+          }
+        ],
+        "caveats": [
+          "COMMON_RANGE_RECOMPUTATION_REQUIRED",
+          "EXTRA_EVENT_SCOPE_UNDEFINED",
+          "NO_EQUAL_DIFFICULTY_ASSUMPTION",
+          "PAIRED_TIMING_SUBSET_ONLY",
+          "PRACTICE_RANGE_CHANGED",
+          "PRESS_RELEASE_NOT_DEFINED",
+          "SYNTHETIC_COMPARISON_ONLY",
+          "TEMPO_CHANGED"
+        ],
+        "evidence_refs": [
+          "actual-0",
+          "actual-1",
+          "align-0",
+          "align-1",
+          "candidate-e-0-0",
+          "candidate-e-0-1",
+          "candidate-e-0-2",
+          "candidate-e-0-3",
+          "candidate-e-0-4",
+          "candidate-e-0-5",
+          "candidate-e-0-6",
+          "candidate-e-1-1",
+          "candidate-e-1-2",
+          "candidate-e-1-3",
+          "candidate-e-1-4",
+          "candidate-e-1-5",
+          "candidate-e-1-6",
+          "candidate-e-1-7",
+          "e-0-0",
+          "e-0-1",
+          "e-0-2",
+          "e-0-3",
+          "e-0-4",
+          "e-0-5",
+          "e-0-6",
+          "e-1-1",
+          "e-1-2",
+          "e-1-3",
+          "e-1-4",
+          "e-1-5",
+          "e-1-6",
+          "e-1-7",
+          "observation-001",
+          "quality-0",
+          "quality-1",
+          "snapshot-0",
+          "snapshot-1",
+          "test-link"
+        ],
+        "exercise_scope": {
+          "before_snapshot_ref": "snapshot-0",
+          "after_snapshot_ref": "snapshot-1",
+          "before_exercise_ref": "test-exercise.v1",
+          "after_exercise_ref": "test-exercise.v1",
+          "scope_status": "partial_overlap",
+          "common_range": {
+            "start_index": 1,
+            "end_index": 7
+          },
+          "requires_recomputation": true,
+          "reason_codes": [
+            "COMMON_RANGE_RECOMPUTATION_REQUIRED"
+          ],
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-link"
+          ]
+        },
+        "condition_comparison": {
+          "before_snapshot_ref": "snapshot-0",
+          "after_snapshot_ref": "snapshot-1",
+          "differences": [
+            {
+              "field_name": "bpm",
+              "before_value": 60.0,
+              "after_value": 75.0,
+              "impact": "changed_condition",
+              "reason_code": "TEMPO_CHANGED"
+            },
+            {
+              "field_name": "start_index",
+              "before_value": 0,
+              "after_value": 1,
+              "impact": "changed_condition",
+              "reason_code": "PRACTICE_RANGE_CHANGED"
+            },
+            {
+              "field_name": "config_version",
+              "before_value": 1,
+              "after_value": 2,
+              "impact": "metadata_only",
+              "reason_code": "CONFIG_VERSION_CHANGED"
+            }
+          ],
+          "blocking_reasons": [],
+          "has_changed_conditions": true,
+          "caveats": [
+            "PRACTICE_RANGE_CHANGED",
+            "SYNTHETIC_COMPARISON_ONLY",
+            "TEMPO_CHANGED"
+          ],
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-link"
+          ]
+        },
+        "common_metrics": {
+          "common_range": {
+            "start_index": 1,
+            "end_index": 7
+          },
+          "evaluable_note_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "excluded_note_indices": [],
+          "timing_note_indices": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "before": {
+            "snapshot_ref": "snapshot-0",
+            "alignment_ref": "align-0",
+            "input_source": "camera_pose",
+            "common_note_count": 7,
+            "evaluable_note_count": 7,
+            "excluded_note_count": 0,
+            "matched_note_count": 5,
+            "wrong_note_count": 1,
+            "missed_note_count": 1,
+            "matched_note_ratio": 0.7142857142857143,
+            "timing_sample_count": 5,
+            "timing_mae_ms": 20.0,
+            "evidence_refs": [
+              "actual-0",
+              "align-0",
+              "candidate-e-0-1",
+              "candidate-e-0-2",
+              "candidate-e-0-3",
+              "candidate-e-0-4",
+              "candidate-e-0-5",
+              "candidate-e-0-6",
+              "e-0-1",
+              "e-0-2",
+              "e-0-3",
+              "e-0-4",
+              "e-0-5",
+              "e-0-6",
+              "observation-001",
+              "quality-0",
+              "snapshot-0"
+            ]
+          },
+          "after": {
+            "snapshot_ref": "snapshot-1",
+            "alignment_ref": "align-1",
+            "input_source": "camera_pose",
+            "common_note_count": 7,
+            "evaluable_note_count": 7,
+            "excluded_note_count": 0,
+            "matched_note_count": 7,
+            "wrong_note_count": 0,
+            "missed_note_count": 0,
+            "matched_note_ratio": 1.0,
+            "timing_sample_count": 5,
+            "timing_mae_ms": 0.0,
+            "evidence_refs": [
+              "actual-1",
+              "align-1",
+              "candidate-e-1-1",
+              "candidate-e-1-2",
+              "candidate-e-1-3",
+              "candidate-e-1-4",
+              "candidate-e-1-5",
+              "candidate-e-1-6",
+              "candidate-e-1-7",
+              "e-1-1",
+              "e-1-2",
+              "e-1-3",
+              "e-1-4",
+              "e-1-5",
+              "e-1-6",
+              "e-1-7",
+              "observation-001",
+              "quality-1",
+              "snapshot-1"
+            ]
+          },
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-link"
+          ]
+        },
+        "metric_support": {
+          "policy_version": "sidecar-test",
+          "axes": [
+            {
+              "metric_name": "matched_note_ratio",
+              "comparable": true,
+              "before_value": 0.7142857142857143,
+              "after_value": 1.0,
+              "before_sample_count": 7,
+              "after_sample_count": 7,
+              "excluded_count": 0,
+              "reason_codes": [],
+              "evidence_refs": [
+                "actual-0",
+                "actual-1",
+                "align-0",
+                "align-1",
+                "candidate-e-0-0",
+                "candidate-e-0-1",
+                "candidate-e-0-2",
+                "candidate-e-0-3",
+                "candidate-e-0-4",
+                "candidate-e-0-5",
+                "candidate-e-0-6",
+                "candidate-e-1-1",
+                "candidate-e-1-2",
+                "candidate-e-1-3",
+                "candidate-e-1-4",
+                "candidate-e-1-5",
+                "candidate-e-1-6",
+                "candidate-e-1-7",
+                "e-0-0",
+                "e-0-1",
+                "e-0-2",
+                "e-0-3",
+                "e-0-4",
+                "e-0-5",
+                "e-0-6",
+                "e-1-1",
+                "e-1-2",
+                "e-1-3",
+                "e-1-4",
+                "e-1-5",
+                "e-1-6",
+                "e-1-7",
+                "observation-001",
+                "quality-0",
+                "quality-1",
+                "snapshot-0",
+                "snapshot-1",
+                "test-link"
+              ]
+            },
+            {
+              "metric_name": "timing_mae_ms",
+              "comparable": true,
+              "before_value": 20.0,
+              "after_value": 0.0,
+              "before_sample_count": 5,
+              "after_sample_count": 5,
+              "excluded_count": 2,
+              "reason_codes": [],
+              "evidence_refs": [
+                "actual-0",
+                "actual-1",
+                "align-0",
+                "align-1",
+                "candidate-e-0-0",
+                "candidate-e-0-1",
+                "candidate-e-0-2",
+                "candidate-e-0-3",
+                "candidate-e-0-4",
+                "candidate-e-0-5",
+                "candidate-e-0-6",
+                "candidate-e-1-1",
+                "candidate-e-1-2",
+                "candidate-e-1-3",
+                "candidate-e-1-4",
+                "candidate-e-1-5",
+                "candidate-e-1-6",
+                "candidate-e-1-7",
+                "e-0-0",
+                "e-0-1",
+                "e-0-2",
+                "e-0-3",
+                "e-0-4",
+                "e-0-5",
+                "e-0-6",
+                "e-1-1",
+                "e-1-2",
+                "e-1-3",
+                "e-1-4",
+                "e-1-5",
+                "e-1-6",
+                "e-1-7",
+                "observation-001",
+                "quality-0",
+                "quality-1",
+                "snapshot-0",
+                "snapshot-1",
+                "test-link"
+              ]
+            },
+            {
+              "metric_name": "duration_mae_ms",
+              "comparable": false,
+              "before_value": null,
+              "after_value": null,
+              "before_sample_count": 0,
+              "after_sample_count": 0,
+              "excluded_count": 7,
+              "reason_codes": [
+                "PRESS_RELEASE_NOT_DEFINED"
+              ],
+              "evidence_refs": [
+                "actual-0",
+                "actual-1",
+                "align-0",
+                "align-1",
+                "candidate-e-0-0",
+                "candidate-e-0-1",
+                "candidate-e-0-2",
+                "candidate-e-0-3",
+                "candidate-e-0-4",
+                "candidate-e-0-5",
+                "candidate-e-0-6",
+                "candidate-e-1-1",
+                "candidate-e-1-2",
+                "candidate-e-1-3",
+                "candidate-e-1-4",
+                "candidate-e-1-5",
+                "candidate-e-1-6",
+                "candidate-e-1-7",
+                "e-0-0",
+                "e-0-1",
+                "e-0-2",
+                "e-0-3",
+                "e-0-4",
+                "e-0-5",
+                "e-0-6",
+                "e-1-1",
+                "e-1-2",
+                "e-1-3",
+                "e-1-4",
+                "e-1-5",
+                "e-1-6",
+                "e-1-7",
+                "observation-001",
+                "quality-0",
+                "quality-1",
+                "snapshot-0",
+                "snapshot-1",
+                "test-link"
+              ]
+            },
+            {
+              "metric_name": "extra_note_count",
+              "comparable": false,
+              "before_value": null,
+              "after_value": null,
+              "before_sample_count": 0,
+              "after_sample_count": 0,
+              "excluded_count": null,
+              "reason_codes": [
+                "EXTRA_EVENT_SCOPE_UNDEFINED"
+              ],
+              "evidence_refs": [
+                "actual-0",
+                "actual-1",
+                "align-0",
+                "align-1",
+                "candidate-e-0-0",
+                "candidate-e-0-1",
+                "candidate-e-0-2",
+                "candidate-e-0-3",
+                "candidate-e-0-4",
+                "candidate-e-0-5",
+                "candidate-e-0-6",
+                "candidate-e-1-1",
+                "candidate-e-1-2",
+                "candidate-e-1-3",
+                "candidate-e-1-4",
+                "candidate-e-1-5",
+                "candidate-e-1-6",
+                "candidate-e-1-7",
+                "e-0-0",
+                "e-0-1",
+                "e-0-2",
+                "e-0-3",
+                "e-0-4",
+                "e-0-5",
+                "e-0-6",
+                "e-1-1",
+                "e-1-2",
+                "e-1-3",
+                "e-1-4",
+                "e-1-5",
+                "e-1-6",
+                "e-1-7",
+                "observation-001",
+                "quality-0",
+                "quality-1",
+                "snapshot-0",
+                "snapshot-1",
+                "test-link"
+              ]
+            }
+          ],
+          "comparable_axes": [
+            "matched_note_ratio",
+            "timing_mae_ms"
+          ],
+          "excluded_axes": [
+            "duration_mae_ms",
+            "extra_note_count"
+          ],
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-link"
+          ]
+        },
+        "policy": {
+          "policy_version": "sidecar-test",
+          "min_evaluable_notes": 1,
+          "min_timing_samples": 1,
+          "max_excluded_note_ratio": 1.0,
+          "max_timing_excluded_ratio": 1.0
+        }
+      },
+      "intervention_comparison": {
+        "schema_version": "intervention-comparison.v1",
+        "comparison_id": "sidecar-comparison",
+        "session_id": "dh-synthetic-sidecars",
+        "intervention_ref": "test-link",
+        "before_snapshot_ref": "snapshot-0",
+        "after_snapshot_ref": "snapshot-1",
+        "comparison_scope": "changed_conditions",
+        "summary_code": "criterion_unavailable",
+        "observed_trend": "improved",
+        "metric_deltas": [
+          {
+            "metric_name": "matched_note_ratio",
+            "unit": "ratio",
+            "before_value": 0.7142857142857143,
+            "after_value": 1.0,
+            "delta": 0.2857142857142857,
+            "improvement": 0.2857142857142857,
+            "direction": "increased",
+            "improvement_direction": "improved",
+            "before_sample_count": 7,
+            "after_sample_count": 7,
+            "excluded_count": 0,
+            "input_source": "camera_pose",
+            "formula_version": "common-metric-delta.v1",
+            "before_snapshot_ref": "snapshot-0",
+            "after_snapshot_ref": "snapshot-1",
+            "evidence_refs": [
+              "actual-0",
+              "actual-1",
+              "align-0",
+              "align-1",
+              "candidate-e-0-0",
+              "candidate-e-0-1",
+              "candidate-e-0-2",
+              "candidate-e-0-3",
+              "candidate-e-0-4",
+              "candidate-e-0-5",
+              "candidate-e-0-6",
+              "candidate-e-1-1",
+              "candidate-e-1-2",
+              "candidate-e-1-3",
+              "candidate-e-1-4",
+              "candidate-e-1-5",
+              "candidate-e-1-6",
+              "candidate-e-1-7",
+              "e-0-0",
+              "e-0-1",
+              "e-0-2",
+              "e-0-3",
+              "e-0-4",
+              "e-0-5",
+              "e-0-6",
+              "e-1-1",
+              "e-1-2",
+              "e-1-3",
+              "e-1-4",
+              "e-1-5",
+              "e-1-6",
+              "e-1-7",
+              "observation-001",
+              "quality-0",
+              "quality-1",
+              "snapshot-0",
+              "snapshot-1",
+              "test-link"
+            ]
+          },
+          {
+            "metric_name": "timing_mae_ms",
+            "unit": "ms",
+            "before_value": 20.0,
+            "after_value": 0.0,
+            "delta": -20.0,
+            "improvement": 20.0,
+            "direction": "decreased",
+            "improvement_direction": "improved",
+            "before_sample_count": 5,
+            "after_sample_count": 5,
+            "excluded_count": 2,
+            "input_source": "camera_pose",
+            "formula_version": "common-metric-delta.v1",
+            "before_snapshot_ref": "snapshot-0",
+            "after_snapshot_ref": "snapshot-1",
+            "evidence_refs": [
+              "actual-0",
+              "actual-1",
+              "align-0",
+              "align-1",
+              "candidate-e-0-0",
+              "candidate-e-0-1",
+              "candidate-e-0-2",
+              "candidate-e-0-3",
+              "candidate-e-0-4",
+              "candidate-e-0-5",
+              "candidate-e-0-6",
+              "candidate-e-1-1",
+              "candidate-e-1-2",
+              "candidate-e-1-3",
+              "candidate-e-1-4",
+              "candidate-e-1-5",
+              "candidate-e-1-6",
+              "candidate-e-1-7",
+              "e-0-0",
+              "e-0-1",
+              "e-0-2",
+              "e-0-3",
+              "e-0-4",
+              "e-0-5",
+              "e-0-6",
+              "e-1-1",
+              "e-1-2",
+              "e-1-3",
+              "e-1-4",
+              "e-1-5",
+              "e-1-6",
+              "e-1-7",
+              "observation-001",
+              "quality-0",
+              "quality-1",
+              "snapshot-0",
+              "snapshot-1",
+              "test-link"
+            ]
+          }
+        ],
+        "criterion_results": [],
+        "criterion_evaluation": {
+          "target_samples": null,
+          "observation_status": null,
+          "intervention_ref": "test-link",
+          "review_ref": null,
+          "criterion_results": [],
+          "evaluation_status": "unavailable",
+          "application_confirmed": true,
+          "reason_codes": [
+            "PREDECLARED_REVIEW_MISSING"
+          ],
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-command",
+            "test-link"
+          ]
+        },
+        "application_confirmed": true,
+        "interpretation": {
+          "comparison_scope": "changed_conditions",
+          "interpretation_scope": "changed_condition_observation",
+          "observed_trend": "improved",
+          "ability_improvement_confirmed": false,
+          "causal_effect_confirmed": false,
+          "original_condition_check_needed": true,
+          "limitations": [
+            "ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+            "CHANGED_CONDITIONS_ONLY",
+            "COMMON_RANGE_RECOMPUTATION_REQUIRED",
+            "EXTRA_EVENT_SCOPE_UNDEFINED",
+            "NO_EQUAL_DIFFICULTY_ASSUMPTION",
+            "OBSERVED_CHANGE_NOT_CAUSAL_EFFECT",
+            "ORIGINAL_CONDITION_CHECK_REQUIRED",
+            "PAIRED_TIMING_SUBSET_ONLY",
+            "PHYSICAL_CONTACT_NOT_VERIFIED",
+            "PRACTICE_RANGE_CHANGED",
+            "PRESS_RELEASE_NOT_DEFINED",
+            "SYNTHETIC_COMPARISON_ONLY",
+            "TEMPO_CHANGED"
+          ],
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-link"
+          ]
+        },
+        "limitations": [
+          "ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+          "CHANGED_CONDITIONS_ONLY",
+          "COMMON_RANGE_RECOMPUTATION_REQUIRED",
+          "EXTRA_EVENT_SCOPE_UNDEFINED",
+          "NO_EQUAL_DIFFICULTY_ASSUMPTION",
+          "OBSERVED_CHANGE_NOT_CAUSAL_EFFECT",
+          "ORIGINAL_CONDITION_CHECK_REQUIRED",
+          "PAIRED_TIMING_SUBSET_ONLY",
+          "PHYSICAL_CONTACT_NOT_VERIFIED",
+          "PRACTICE_RANGE_CHANGED",
+          "PREDECLARED_REVIEW_MISSING",
+          "PRESS_RELEASE_NOT_DEFINED",
+          "SYNTHETIC_COMPARISON_ONLY",
+          "TEMPO_CHANGED"
+        ],
+        "next_review_signal": {
+          "signal_code": "review_criteria_availability",
+          "intervention_ref": "test-link",
+          "baseline_snapshot_ref": "snapshot-0",
+          "latest_snapshot_ref": "snapshot-1",
+          "requires_agent_review": true,
+          "automatic_action_allowed": false,
+          "original_condition_check_needed": true,
+          "reference_config": {
+            "start_index": 0,
+            "end_index": 7,
+            "bpm": 60.0,
+            "hint_level": 0,
+            "config_version": 1
+          },
+          "reason_codes": [
+            "ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+            "CHANGED_CONDITIONS_ONLY",
+            "COMMON_RANGE_RECOMPUTATION_REQUIRED",
+            "EXTRA_EVENT_SCOPE_UNDEFINED",
+            "NO_EQUAL_DIFFICULTY_ASSUMPTION",
+            "OBSERVED_CHANGE_NOT_CAUSAL_EFFECT",
+            "ORIGINAL_CONDITION_CHECK_REQUIRED",
+            "PAIRED_TIMING_SUBSET_ONLY",
+            "PHYSICAL_CONTACT_NOT_VERIFIED",
+            "PRACTICE_RANGE_CHANGED",
+            "PREDECLARED_REVIEW_MISSING",
+            "PRESS_RELEASE_NOT_DEFINED",
+            "SYNTHETIC_COMPARISON_ONLY",
+            "TEMPO_CHANGED"
+          ],
+          "evidence_refs": [
+            "actual-0",
+            "actual-1",
+            "align-0",
+            "align-1",
+            "candidate-e-0-0",
+            "candidate-e-0-1",
+            "candidate-e-0-2",
+            "candidate-e-0-3",
+            "candidate-e-0-4",
+            "candidate-e-0-5",
+            "candidate-e-0-6",
+            "candidate-e-1-1",
+            "candidate-e-1-2",
+            "candidate-e-1-3",
+            "candidate-e-1-4",
+            "candidate-e-1-5",
+            "candidate-e-1-6",
+            "candidate-e-1-7",
+            "e-0-0",
+            "e-0-1",
+            "e-0-2",
+            "e-0-3",
+            "e-0-4",
+            "e-0-5",
+            "e-0-6",
+            "e-1-1",
+            "e-1-2",
+            "e-1-3",
+            "e-1-4",
+            "e-1-5",
+            "e-1-6",
+            "e-1-7",
+            "observation-001",
+            "quality-0",
+            "quality-1",
+            "snapshot-0",
+            "snapshot-1",
+            "test-command",
+            "test-link"
+          ]
+        },
+        "excluded_axes": [
+          "duration_mae_ms",
+          "extra_note_count"
+        ],
+        "evidence_refs": [
+          "actual-0",
+          "actual-1",
+          "align-0",
+          "align-1",
+          "candidate-e-0-0",
+          "candidate-e-0-1",
+          "candidate-e-0-2",
+          "candidate-e-0-3",
+          "candidate-e-0-4",
+          "candidate-e-0-5",
+          "candidate-e-0-6",
+          "candidate-e-1-1",
+          "candidate-e-1-2",
+          "candidate-e-1-3",
+          "candidate-e-1-4",
+          "candidate-e-1-5",
+          "candidate-e-1-6",
+          "candidate-e-1-7",
+          "e-0-0",
+          "e-0-1",
+          "e-0-2",
+          "e-0-3",
+          "e-0-4",
+          "e-0-5",
+          "e-0-6",
+          "e-1-1",
+          "e-1-2",
+          "e-1-3",
+          "e-1-4",
+          "e-1-5",
+          "e-1-6",
+          "e-1-7",
+          "observation-001",
+          "quality-0",
+          "quality-1",
+          "snapshot-0",
+          "snapshot-1",
+          "test-command",
+          "test-link"
+        ]
+      },
+      "reassessment_event": {
+        "schema_version": "reassessment-event.v1",
+        "event_id": "test-event",
+        "event_type": "intervention_review_deferred",
+        "session_id": "dh-synthetic-sidecars",
+        "command_epoch": 1,
+        "snapshot_ref": "snapshot-1",
+        "baseline_snapshot_ref": "snapshot-0",
+        "state_version": 2,
+        "intervention_ref": "test-link",
+        "comparison_ref": "sidecar-comparison",
+        "source": "B-06",
+        "target": "B-04",
+        "reason_codes": [
+          "ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+          "CHANGED_CONDITIONS_ONLY",
+          "COMMON_RANGE_RECOMPUTATION_REQUIRED",
+          "EXTRA_EVENT_SCOPE_UNDEFINED",
+          "NO_EQUAL_DIFFICULTY_ASSUMPTION",
+          "OBSERVED_CHANGE_NOT_CAUSAL_EFFECT",
+          "ORIGINAL_CONDITION_CHECK_REQUIRED",
+          "PAIRED_TIMING_SUBSET_ONLY",
+          "PHYSICAL_CONTACT_NOT_VERIFIED",
+          "PRACTICE_RANGE_CHANGED",
+          "PREDECLARED_REVIEW_MISSING",
+          "PRESS_RELEASE_NOT_DEFINED",
+          "SYNTHETIC_COMPARISON_ONLY",
+          "TEMPO_CHANGED",
+          "review_criteria_availability"
+        ],
+        "evidence_refs": [
+          "actual-0",
+          "actual-1",
+          "align-0",
+          "align-1",
+          "candidate-e-0-0",
+          "candidate-e-0-1",
+          "candidate-e-0-2",
+          "candidate-e-0-3",
+          "candidate-e-0-4",
+          "candidate-e-0-5",
+          "candidate-e-0-6",
+          "candidate-e-1-1",
+          "candidate-e-1-2",
+          "candidate-e-1-3",
+          "candidate-e-1-4",
+          "candidate-e-1-5",
+          "candidate-e-1-6",
+          "candidate-e-1-7",
+          "e-0-0",
+          "e-0-1",
+          "e-0-2",
+          "e-0-3",
+          "e-0-4",
+          "e-0-5",
+          "e-0-6",
+          "e-1-1",
+          "e-1-2",
+          "e-1-3",
+          "e-1-4",
+          "e-1-5",
+          "e-1-6",
+          "e-1-7",
+          "observation-001",
+          "quality-0",
+          "quality-1",
+          "sidecar-comparison",
+          "snapshot-0",
+          "snapshot-1",
+          "test-command",
+          "test-link"
+        ],
+        "requires_agent_review": true,
+        "automatic_action_allowed": false
+      }
+    },
+    "diagnostics": {
+      "load_records": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 2
+      },
+      "S-16": {
+        "status": "success",
+        "error_code": null,
+        "reason": "changed_conditions",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 2
+      },
+      "S-17": {
+        "status": "success",
+        "error_code": null,
+        "reason": "criterion_unavailable",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 2
+      },
+      "build_reassessment_event": {
+        "status": "success",
+        "error_code": null,
+        "reason": "intervention_review_deferred",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "S-16.match_exercise_scope": {
+        "status": "success",
+        "error_code": null,
+        "reason": "partial_overlap",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 7
+      },
+      "S-16.compare_actual_conditions": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 3
+      },
+      "S-16.recompute_common_metrics": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 7
+      },
+      "S-16.check_metric_support": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 2
+      },
+      "S-16.classify_comparison_scope": {
+        "status": "success",
+        "error_code": null,
+        "reason": "changed_conditions",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-17.compute_supported_deltas": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 2
+      },
+      "S-17.check_predeclared_criteria": {
+        "status": "success",
+        "error_code": null,
+        "reason": "unavailable",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 0
+      },
+      "S-17.separate_condition_from_ability": {
+        "status": "success",
+        "error_code": null,
+        "reason": "changed_condition_observation",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-17.emit_review_signal": {
+        "status": "success",
+        "error_code": null,
+        "reason": "review_criteria_availability",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "persist_comparison": {
+        "status": "success",
+        "error_code": null,
+        "reason": "COMPARISON_STORED",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "before_persist": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      }
+    },
+    "outcome": "criterion_unavailable"
+  },
+  "b07": {
+    "status": "success",
+    "data": {
+      "report": {
+        "schema_version": "verified-report.v1",
+        "report_id": "sidecar-report",
+        "session_id": "dh-synthetic-sidecars",
+        "attempt_ids": [
+          "test-0",
+          "test-1"
+        ],
+        "policy_version": "sidecar-test",
+        "verified_claims": [
+          {
+            "claim_id": "practice:snapshot-0:evaluable_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 평가 가능 음표 수: 8개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "evaluable_note_count",
+            "value": 8.0,
+            "unit": "count",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:excluded_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 평가 제외 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "excluded_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:matched_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 일치 음표 수: 6개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "matched_note_count",
+            "value": 6.0,
+            "unit": "count",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:wrong_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 잘못된 음표 수: 1개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "wrong_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:missed_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 누락 음표 수: 1개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "missed_note_count",
+            "value": 1.0,
+            "unit": "count",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:extra_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 추가 가상 입력 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "extra_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:unknown_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 관측 불가 음표 수: 0개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "unknown_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:matched_note_ratio",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 평가 가능한 음표의 일치율: 75.00%. 평가 가능 음표 8개 기준입니다. 해당 지표의 제외 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "matched_note_ratio",
+            "value": 0.75,
+            "unit": "ratio",
+            "denominator": 8,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:timing_mae_ms",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 타이밍 평균 절대 오차: 16.67ms. 유효 타이밍 표본 6개 기준입니다. 해당 지표의 제외 음표 수: 2개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "timing_mae_ms",
+            "value": 16.666666666666668,
+            "unit": "ms",
+            "denominator": 6,
+            "excluded_count": 2,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:timing_sample_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 유효 타이밍 표본 수: 6개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "timing_sample_count",
+            "value": 6.0,
+            "unit": "count",
+            "denominator": 6,
+            "excluded_count": 2,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-0:duration_mae_ms",
+            "claim_type": "numeric_fact",
+            "section": "uncertainties",
+            "statement": "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ],
+            "metric_name": "duration_mae_ms",
+            "value": null,
+            "unit": "ms",
+            "denominator": 0,
+            "excluded_count": 8,
+            "unavailable_reason": "PRESS_RELEASE_NOT_DEFINED"
+          },
+          {
+            "claim_id": "practice:snapshot-1:evaluable_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 평가 가능 음표 수: 7개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "evaluable_note_count",
+            "value": 7.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:excluded_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 평가 제외 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "excluded_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:matched_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 일치 음표 수: 7개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "matched_note_count",
+            "value": 7.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:wrong_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 잘못된 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "wrong_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:missed_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 누락 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "missed_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:extra_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 추가 가상 입력 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "extra_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:unknown_note_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 관측 불가 음표 수: 0개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "unknown_note_count",
+            "value": 0.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:matched_note_ratio",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 평가 가능한 음표의 일치율: 100.00%. 평가 가능 음표 7개 기준입니다. 해당 지표의 제외 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "matched_note_ratio",
+            "value": 1.0,
+            "unit": "ratio",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:timing_mae_ms",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 타이밍 평균 절대 오차: 0.00ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 0개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "timing_mae_ms",
+            "value": 0.0,
+            "unit": "ms",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:timing_sample_count",
+            "claim_type": "numeric_fact",
+            "section": "observations",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 유효 타이밍 표본 수: 7개.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "timing_sample_count",
+            "value": 7.0,
+            "unit": "count",
+            "denominator": 7,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "practice:snapshot-1:duration_mae_ms",
+            "claim_type": "numeric_fact",
+            "section": "uncertainties",
+            "statement": "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ],
+            "metric_name": "duration_mae_ms",
+            "value": null,
+            "unit": "ms",
+            "denominator": 0,
+            "excluded_count": 7,
+            "unavailable_reason": "PRESS_RELEASE_NOT_DEFINED"
+          },
+          {
+            "claim_id": "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:CAMERA_PROVISIONAL_INPUT",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "카메라 기반 잠정 가상 입력을 분석한 결과입니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "산출 불가 지표는 0으로 대체하지 않았습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:ORIGINAL_APPLICATION_ACK_NOT_RESOLVED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:SYNTHETIC_REPORT_ONLY",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "limitation:UNAVAILABLE_METRICS_PRESENT",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "현재 근거로 산출할 수 없는 지표가 있습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:left:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 test-0 · 왼손 담당 음표 4개. 평가 가능 비율 100.00%(4/4개). 음정 정확도 75.00%(4개), 지정 손 준수율 100.00%(4개), StrictHandAccuracy 75.00%(4개), 타이밍 MAE 33.33ms(3개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:right:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 test-0 · 오른손 담당 음표 4개. 평가 가능 비율 100.00%(4/4개). 음정 정확도 75.00%(4개), 지정 손 준수율 66.67%(3개), StrictHandAccuracy 50.00%(4개), 타이밍 MAE 0.00ms(3개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:right-limits:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "시도 test-0 · 오른손 평가 제한 및 판정 근거 · WRONG_HAND",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:tempo:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 test-0 · 목표 60 BPM. 추정 60.00 BPM, 상대 BPM 오차 0.00%, 템포 정확도 100.00%, 템포 변동계수 0.0707, 템포 안정성 92.93%. 평가 가능 간격 4/7개(57.14%).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:tempo-limits:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "시도 test-0 · 일부 간격 또는 적은 표본에서 얻은 값이므로 전체 연주로 일반화할 수 없습니다. LOW_INTERVAL_COUNT, PARTIAL_COVERAGE, MISSED_ENDPOINT, WRONG_PITCH_ENDPOINT",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:left:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 test-1 · 왼손 담당 음표 3개. 평가 가능 비율 66.67%(2/3개). 음정 정확도 100.00%(2개), 지정 손 준수율 100.00%(2개), StrictHandAccuracy 100.00%(2개), 타이밍 MAE 0.00ms(2개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:left-limits:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "시도 test-1 · 왼손 평가 제한 및 판정 근거 · GAP, HAND_NOT_OBSERVABLE",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:right:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 test-1 · 오른손 담당 음표 4개. 평가 가능 비율 100.00%(4/4개). 음정 정확도 100.00%(4개), 지정 손 준수율 100.00%(3개), StrictHandAccuracy 100.00%(3개), 타이밍 MAE 0.00ms(4개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:right-limits:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "시도 test-1 · 오른손 평가 제한 및 판정 근거 · OBSERVED_HAND_UNAVAILABLE",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:tempo:1ddc4711124bf71f790603537d0bf152ef9408f7ab7ad3264c57567dde840a5e",
+            "claim_type": "observation",
+            "section": "observations",
+            "statement": "시도 test-1 · 목표 75 BPM. 추정 75.00 BPM, 상대 BPM 오차 0.00%, 템포 정확도 100.00%, 템포 변동계수 0.0000, 템포 안정성 100.00%. 평가 가능 간격 6/6개(100.00%).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-1"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:conditions:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "목표 BPM이 60에서 75로 변경됐습니다. 연습 조건이 달라 동일 조건의 실력 향상으로 해석할 수 없습니다. TEMPO_CHANGED, PRACTICE_RANGE_CHANGED",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.pitch_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "왼손 음정 정확도 50.00% → 100.00% (+50.00%p, 공통 음표 2/3개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "left.pitch_accuracy_ratio",
+            "value": 0.5,
+            "unit": "ratio",
+            "denominator": 2,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.hand_compliance_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "왼손 지정 손 준수율 100.00% → 100.00% (+0.00%p, 공통 음표 2/3개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "left.hand_compliance_ratio",
+            "value": 0.0,
+            "unit": "ratio",
+            "denominator": 2,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.strict_hand_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "왼손 StrictHandAccuracy 50.00% → 100.00% (+50.00%p, 공통 음표 2/3개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "left.strict_hand_accuracy_ratio",
+            "value": 0.5,
+            "unit": "ratio",
+            "denominator": 2,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.timing_mae_ms:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "왼손 타이밍 MAE 0.00ms → 0.00ms (0.00ms, 공통 음표 1/3개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "left.timing_mae_ms",
+            "value": 0.0,
+            "unit": "ms",
+            "denominator": 1,
+            "excluded_count": 2,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.pitch_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "오른손 음정 정확도 75.00% → 100.00% (+25.00%p, 공통 음표 4/4개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "right.pitch_accuracy_ratio",
+            "value": 0.25,
+            "unit": "ratio",
+            "denominator": 4,
+            "excluded_count": 0,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.hand_compliance_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "오른손 지정 손 준수율 50.00% → 100.00% (+50.00%p, 공통 음표 2/4개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "right.hand_compliance_ratio",
+            "value": 0.5,
+            "unit": "ratio",
+            "denominator": 2,
+            "excluded_count": 2,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.strict_hand_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "오른손 StrictHandAccuracy 33.33% → 100.00% (+66.67%p, 공통 음표 3/4개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "right.strict_hand_accuracy_ratio",
+            "value": 0.6666666666666667,
+            "unit": "ratio",
+            "denominator": 3,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.timing_mae_ms:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "오른손 타이밍 MAE 0.00ms → 0.00ms (0.00ms, 공통 음표 3/4개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "right.timing_mae_ms",
+            "value": 0.0,
+            "unit": "ms",
+            "denominator": 3,
+            "excluded_count": 1,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:estimated_bpm:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "추정 BPM 60.00 BPM → 75.00 BPM (+15.00 BPM, 공통 간격 3/6개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "estimated_bpm",
+            "value": 15.0,
+            "unit": "bpm",
+            "denominator": 3,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_error_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "상대 BPM 오차 0.00% → 0.00% (+0.00%p, 공통 간격 3/6개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "tempo_error_ratio",
+            "value": 0.0,
+            "unit": "ratio",
+            "denominator": 3,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "템포 정확도 100.00% → 100.00% (+0.00%p, 공통 간격 3/6개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "tempo_accuracy_ratio",
+            "value": 0.0,
+            "unit": "ratio",
+            "denominator": 3,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_cv:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "템포 변동계수 0.0816 → 0.0000 (-0.0816, 공통 간격 3/6개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "tempo_cv",
+            "value": -0.08164965809277264,
+            "unit": "ratio",
+            "denominator": 3,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_stability_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "conditional_change",
+            "section": "changes",
+            "statement": "템포 안정성 91.84% → 100.00% (+8.16%p, 공통 간격 3/6개).",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": "tempo_stability_ratio",
+            "value": 0.08164965809277258,
+            "unit": "ratio",
+            "denominator": 3,
+            "excluded_count": 3,
+            "unavailable_reason": null
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:common-tempo:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "claim_type": "uncertainty",
+            "section": "uncertainties",
+            "statement": "템포 비교는 양쪽에서 유효한 공통 간격에 한정됩니다. 표본 제한이 있어 전체 연주를 대표하지 않습니다.",
+            "session_id": "dh-synthetic-sidecars",
+            "attempt_ids": [
+              "test-0",
+              "test-1"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ],
+            "metric_name": null,
+            "value": null,
+            "unit": null,
+            "denominator": null,
+            "excluded_count": null,
+            "unavailable_reason": null
+          }
+        ],
+        "omitted_claims": [],
+        "verification_findings": [
+          {
+            "claim_id": "practice:snapshot-0:evaluable_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:excluded_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:matched_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:wrong_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:missed_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:extra_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:unknown_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:matched_note_ratio",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:timing_mae_ms",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:timing_sample_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-0:duration_mae_ms",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:evaluable_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:excluded_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:matched_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:wrong_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:missed_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:extra_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:unknown_note_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:matched_note_ratio",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:timing_mae_ms",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:timing_sample_count",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "practice:snapshot-1:duration_mae_ms",
+            "status": "supported",
+            "reason_codes": [
+              "NUMERIC_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:CAMERA_PROVISIONAL_INPUT",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:ORIGINAL_APPLICATION_ACK_NOT_RESOLVED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:SYNTHETIC_REPORT_ONLY",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "limitation:UNAVAILABLE_METRICS_PRESENT",
+            "status": "supported",
+            "reason_codes": [
+              "LIMITATION_CLAIM_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:left:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ]
+          },
+          {
+            "claim_id": "evaluation:right:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ]
+          },
+          {
+            "claim_id": "evaluation:right-limits:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ]
+          },
+          {
+            "claim_id": "evaluation:tempo:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ]
+          },
+          {
+            "claim_id": "evaluation:tempo-limits:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-0",
+              "align-0",
+              "quality-0"
+            ]
+          },
+          {
+            "claim_id": "evaluation:left:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:left-limits:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:right:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:right-limits:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:tempo:1ddc4711124bf71f790603537d0bf152ef9408f7ab7ad3264c57567dde840a5e",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "snapshot-1",
+              "align-1",
+              "quality-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:conditions:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.pitch_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.hand_compliance_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.strict_hand_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:left.timing_mae_ms:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.pitch_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.hand_compliance_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.strict_hand_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:right.timing_mae_ms:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:estimated_bpm:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_error_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_cv:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:tempo_stability_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_CHANGE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "claim_id": "evaluation:sidecar-comparison:common-tempo:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+            "status": "supported",
+            "reason_codes": [
+              "EVALUATION_EVIDENCE_VERIFIED"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          }
+        ],
+        "rendered_sections": [
+          {
+            "section": "summary",
+            "title": "연습 분석 요약",
+            "lines": [
+              "원본 근거와 일치하는 분석 내용을 정리한 보고서입니다. 합성 자료가 포함되어 있으며 실제 연주 성능을 입증하지 않습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": [
+              "align-0",
+              "align-1",
+              "quality-0",
+              "quality-1",
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "section": "observations",
+            "title": "관측된 연습 결과",
+            "lines": [
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 평가 가능 음표 수: 8개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 평가 제외 음표 수: 0개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 일치 음표 수: 6개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 잘못된 음표 수: 1개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 누락 음표 수: 1개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 추가 가상 입력 수: 0개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 관측 불가 음표 수: 0개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 평가 가능한 음표의 일치율: 75.00%. 평가 가능 음표 8개 기준입니다. 해당 지표의 제외 음표 수: 0개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 타이밍 평균 절대 오차: 16.67ms. 유효 타이밍 표본 6개 기준입니다. 해당 지표의 제외 음표 수: 2개.",
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 유효 타이밍 표본 수: 6개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 평가 가능 음표 수: 7개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 평가 제외 음표 수: 0개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 일치 음표 수: 7개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 잘못된 음표 수: 0개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 누락 음표 수: 0개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 추가 가상 입력 수: 0개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 관측 불가 음표 수: 0개. 관측 불가는 실제 연주 누락과 구분됩니다.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 평가 가능한 음표의 일치율: 100.00%. 평가 가능 음표 7개 기준입니다. 해당 지표의 제외 음표 수: 0개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 타이밍 평균 절대 오차: 0.00ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 0개.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 유효 타이밍 표본 수: 7개.",
+              "시도 test-0 · 왼손 담당 음표 4개. 평가 가능 비율 100.00%(4/4개). 음정 정확도 75.00%(4개), 지정 손 준수율 100.00%(4개), StrictHandAccuracy 75.00%(4개), 타이밍 MAE 33.33ms(3개).",
+              "시도 test-0 · 오른손 담당 음표 4개. 평가 가능 비율 100.00%(4/4개). 음정 정확도 75.00%(4개), 지정 손 준수율 66.67%(3개), StrictHandAccuracy 50.00%(4개), 타이밍 MAE 0.00ms(3개).",
+              "시도 test-0 · 목표 60 BPM. 추정 60.00 BPM, 상대 BPM 오차 0.00%, 템포 정확도 100.00%, 템포 변동계수 0.0707, 템포 안정성 92.93%. 평가 가능 간격 4/7개(57.14%).",
+              "시도 test-1 · 왼손 담당 음표 3개. 평가 가능 비율 66.67%(2/3개). 음정 정확도 100.00%(2개), 지정 손 준수율 100.00%(2개), StrictHandAccuracy 100.00%(2개), 타이밍 MAE 0.00ms(2개).",
+              "시도 test-1 · 오른손 담당 음표 4개. 평가 가능 비율 100.00%(4/4개). 음정 정확도 100.00%(4개), 지정 손 준수율 100.00%(3개), StrictHandAccuracy 100.00%(3개), 타이밍 MAE 0.00ms(4개).",
+              "시도 test-1 · 목표 75 BPM. 추정 75.00 BPM, 상대 BPM 오차 0.00%, 템포 정확도 100.00%, 템포 변동계수 0.0000, 템포 안정성 100.00%. 평가 가능 간격 6/6개(100.00%)."
+            ],
+            "claim_ids": [
+              "practice:snapshot-0:evaluable_note_count",
+              "practice:snapshot-0:excluded_note_count",
+              "practice:snapshot-0:matched_note_count",
+              "practice:snapshot-0:wrong_note_count",
+              "practice:snapshot-0:missed_note_count",
+              "practice:snapshot-0:extra_note_count",
+              "practice:snapshot-0:unknown_note_count",
+              "practice:snapshot-0:matched_note_ratio",
+              "practice:snapshot-0:timing_mae_ms",
+              "practice:snapshot-0:timing_sample_count",
+              "practice:snapshot-1:evaluable_note_count",
+              "practice:snapshot-1:excluded_note_count",
+              "practice:snapshot-1:matched_note_count",
+              "practice:snapshot-1:wrong_note_count",
+              "practice:snapshot-1:missed_note_count",
+              "practice:snapshot-1:extra_note_count",
+              "practice:snapshot-1:unknown_note_count",
+              "practice:snapshot-1:matched_note_ratio",
+              "practice:snapshot-1:timing_mae_ms",
+              "practice:snapshot-1:timing_sample_count",
+              "evaluation:left:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+              "evaluation:right:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+              "evaluation:tempo:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+              "evaluation:left:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+              "evaluation:right:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+              "evaluation:tempo:1ddc4711124bf71f790603537d0bf152ef9408f7ab7ad3264c57567dde840a5e"
+            ],
+            "evidence_refs": [
+              "align-0",
+              "align-1",
+              "quality-0",
+              "quality-1",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "section": "uncertainties",
+            "title": "관측 및 평가의 제한 사항",
+            "lines": [
+              "[합성 자료 / 시도 test-0 / 스냅샷 snapshot-0] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+              "[합성 자료 / 시도 test-1 / 스냅샷 snapshot-1] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.",
+              "현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.",
+              "카메라 기반 잠정 가상 입력을 분석한 결과입니다.",
+              "관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.",
+              "산출 불가 지표는 0으로 대체하지 않았습니다.",
+              "원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.",
+              "실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.",
+              "합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.",
+              "현재 근거로 산출할 수 없는 지표가 있습니다.",
+              "시도 test-0 · 오른손 평가 제한 및 판정 근거 · WRONG_HAND",
+              "시도 test-0 · 일부 간격 또는 적은 표본에서 얻은 값이므로 전체 연주로 일반화할 수 없습니다. LOW_INTERVAL_COUNT, PARTIAL_COVERAGE, MISSED_ENDPOINT, WRONG_PITCH_ENDPOINT",
+              "시도 test-1 · 왼손 평가 제한 및 판정 근거 · GAP, HAND_NOT_OBSERVABLE",
+              "시도 test-1 · 오른손 평가 제한 및 판정 근거 · OBSERVED_HAND_UNAVAILABLE",
+              "목표 BPM이 60에서 75로 변경됐습니다. 연습 조건이 달라 동일 조건의 실력 향상으로 해석할 수 없습니다. TEMPO_CHANGED, PRACTICE_RANGE_CHANGED",
+              "템포 비교는 양쪽에서 유효한 공통 간격에 한정됩니다. 표본 제한이 있어 전체 연주를 대표하지 않습니다."
+            ],
+            "claim_ids": [
+              "practice:snapshot-0:duration_mae_ms",
+              "practice:snapshot-1:duration_mae_ms",
+              "limitation:ABILITY_IMPROVEMENT_NOT_ESTABLISHED",
+              "limitation:CAMERA_PROVISIONAL_INPUT",
+              "limitation:CAUSAL_EFFECT_NOT_ESTABLISHED",
+              "limitation:NUMERIC_FACTS_CONTAIN_UNAVAILABLE_VALUES",
+              "limitation:ORIGINAL_APPLICATION_ACK_NOT_RESOLVED",
+              "limitation:PHYSICAL_CONTACT_NOT_VERIFIED",
+              "limitation:SYNTHETIC_REPORT_ONLY",
+              "limitation:UNAVAILABLE_METRICS_PRESENT",
+              "evaluation:right-limits:94d970ed74b8e51df740a57697255203f0a6cd21d5b1d8325b8b5c8632d3bc74",
+              "evaluation:tempo-limits:e8292e66ab9dcd8178a60202ce149767d578167781fc4d4547d67125194f16ae",
+              "evaluation:left-limits:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+              "evaluation:right-limits:98478c70ec9ba850e89e3f42dbd026836dbb41ef8da7fe9f46314ddbf32bf725",
+              "evaluation:sidecar-comparison:conditions:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:common-tempo:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709"
+            ],
+            "evidence_refs": [
+              "align-0",
+              "align-1",
+              "quality-0",
+              "quality-1",
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "section": "actual_actions",
+            "title": "실제 적용된 조치",
+            "lines": [
+              "독립적으로 확인된 실제 조치 근거가 없습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": []
+          },
+          {
+            "section": "changes",
+            "title": "개입 전후 비교",
+            "lines": [
+              "왼손 음정 정확도 50.00% → 100.00% (+50.00%p, 공통 음표 2/3개).",
+              "왼손 지정 손 준수율 100.00% → 100.00% (+0.00%p, 공통 음표 2/3개).",
+              "왼손 StrictHandAccuracy 50.00% → 100.00% (+50.00%p, 공통 음표 2/3개).",
+              "왼손 타이밍 MAE 0.00ms → 0.00ms (0.00ms, 공통 음표 1/3개).",
+              "오른손 음정 정확도 75.00% → 100.00% (+25.00%p, 공통 음표 4/4개).",
+              "오른손 지정 손 준수율 50.00% → 100.00% (+50.00%p, 공통 음표 2/4개).",
+              "오른손 StrictHandAccuracy 33.33% → 100.00% (+66.67%p, 공통 음표 3/4개).",
+              "오른손 타이밍 MAE 0.00ms → 0.00ms (0.00ms, 공통 음표 3/4개).",
+              "추정 BPM 60.00 BPM → 75.00 BPM (+15.00 BPM, 공통 간격 3/6개).",
+              "상대 BPM 오차 0.00% → 0.00% (+0.00%p, 공통 간격 3/6개).",
+              "템포 정확도 100.00% → 100.00% (+0.00%p, 공통 간격 3/6개).",
+              "템포 변동계수 0.0816 → 0.0000 (-0.0816, 공통 간격 3/6개).",
+              "템포 안정성 91.84% → 100.00% (+8.16%p, 공통 간격 3/6개)."
+            ],
+            "claim_ids": [
+              "evaluation:sidecar-comparison:left.pitch_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:left.hand_compliance_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:left.strict_hand_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:left.timing_mae_ms:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:right.pitch_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:right.hand_compliance_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:right.strict_hand_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:right.timing_mae_ms:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:estimated_bpm:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:tempo_error_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:tempo_accuracy_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:tempo_cv:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709",
+              "evaluation:sidecar-comparison:tempo_stability_ratio:f2a6a06fb0e4ff3263842dd65a52f01702a2a0f2c6a9a7034b71c740c2503709"
+            ],
+            "evidence_refs": [
+              "sidecar-comparison",
+              "snapshot-0",
+              "snapshot-1"
+            ]
+          },
+          {
+            "section": "next_practice",
+            "title": "다음 연습 안내",
+            "lines": [
+              "검증된 다음 연습 추천 근거가 없습니다."
+            ],
+            "claim_ids": [],
+            "evidence_refs": []
+          }
+        ],
+        "evidence_refs": [
+          "align-0",
+          "align-1",
+          "quality-0",
+          "quality-1",
+          "sidecar-comparison",
+          "snapshot-0",
+          "snapshot-1"
+        ],
+        "delivery_state": "not_attempted"
+      },
+      "composition_outcome": "draft_ready",
+      "verification_outcome": "verified",
+      "newly_stored": true
+    },
+    "diagnostics": {
+      "validate_request": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "before_s18": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-18": {
+        "status": "success",
+        "error_code": null,
+        "reason": "draft_ready",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "after_s18": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-19": {
+        "status": "success",
+        "error_code": null,
+        "reason": "verified",
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "after_s19": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "before_persist": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "persist_report": {
+        "status": "success",
+        "error_code": null,
+        "reason": "REPORT_STORED",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 1
+      },
+      "before_return": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": null
+      },
+      "S-18.assemble_report_evidence": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 7
+      },
+      "S-18.render_numeric_facts": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 22
+      },
+      "S-18.generate_explanations": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 55
+      },
+      "S-18.separate_facts_and_hypotheses": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 55
+      },
+      "S-19.verify_numeric_claims": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 22
+      },
+      "S-19.verify_action_and_scope_claims": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 13
+      },
+      "S-19.review_unsupported_explanations": {
+        "status": "success",
+        "error_code": null,
+        "reason": null,
+        "retryable": false,
+        "duration_ms": null,
+        "count": 20
+      },
+      "S-19.deliver_verified_sections": {
+        "status": "success",
+        "error_code": null,
+        "reason": "STRUCTURED_REPORT_READY",
+        "retryable": false,
+        "duration_ms": null,
+        "count": 6
+      }
+    },
+    "outcome": "verified"
+  }
+}

@@ -1,0 +1,1300 @@
+{
+  "scope": "supplementary synthetic hand evidence only",
+  "cases": {
+    "clean": {
+      "additional_file": "tests/fixtures/b03_hands/clean.json",
+      "evaluation": {
+        "schema_version": "hand-evaluation.v1",
+        "formula_version": "hand-metrics.v1",
+        "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-clean:snapshot",
+        "evidence_type": "synthetic_contract_fixture",
+        "contact_verified": false,
+        "inputs": {
+          "schema_version": "hand-inputs.v1",
+          "session_id": "s-b03-synth-clean",
+          "attempt_id": "a-b03-synth-clean",
+          "clock_id": "browser-b03-synth-clean",
+          "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+          "alignment_ref": "synthetic_contract_fixture:a-b03-synth-clean:alignment",
+          "session_quality_ref": "quality-a-b03-synth-clean",
+          "command_epoch": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "config_version": 1,
+          "assignment_version": "synthetic-part.v1",
+          "quality_policy_version": "synthetic-quality.v1",
+          "identity_policy_version": "synthetic-identity.v1",
+          "assignments": [
+            {
+              "note_id": "n001",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n002",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n003",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n004",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n005",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n006",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n007",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n008",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n009",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n010",
+              "expected_hand": "right",
+              "source": "synthetic"
+            }
+          ],
+          "observations": [
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-clean-n001"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-clean-n002"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-clean-n003"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-clean-n004"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-clean-n005"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-clean-n006"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-clean-n007"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-clean-n008"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-clean-n009"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-clean-n010"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            }
+          ],
+          "quality": {
+            "left": {
+              "quality_id": "clean-left",
+              "usable_intervals": [
+                {
+                  "start_ms": 10000.0,
+                  "end_ms": 22000.0
+                }
+              ],
+              "unknown_intervals": [],
+              "evidence_refs": [
+                "synthetic-clean-left"
+              ]
+            },
+            "right": {
+              "quality_id": "clean-right",
+              "usable_intervals": [
+                {
+                  "start_ms": 10000.0,
+                  "end_ms": 22000.0
+                }
+              ],
+              "unknown_intervals": [],
+              "evidence_refs": [
+                "synthetic-clean-right"
+              ]
+            }
+          }
+        },
+        "notes": [
+          {
+            "note_id": "n001",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-1",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 10000.0,
+              "end_ms": 10250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-1",
+              "geometry-1",
+              "obs-s-b03-synth-clean-1",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-left",
+              "synthetic-clean-n001",
+              "tap-s-b03-synth-clean-e1-h1-index-1"
+            ]
+          },
+          {
+            "note_id": "n002",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-2",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 10750.0,
+              "end_ms": 11250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-2",
+              "geometry-1",
+              "obs-s-b03-synth-clean-21",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-n002",
+              "synthetic-clean-right",
+              "tap-s-b03-synth-clean-e1-h1-index-2"
+            ]
+          },
+          {
+            "note_id": "n003",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-3",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 11750.0,
+              "end_ms": 12250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-3",
+              "geometry-1",
+              "obs-s-b03-synth-clean-41",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-left",
+              "synthetic-clean-n003",
+              "tap-s-b03-synth-clean-e1-h1-index-3"
+            ]
+          },
+          {
+            "note_id": "n004",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-4",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 12750.0,
+              "end_ms": 13250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-4",
+              "geometry-1",
+              "obs-s-b03-synth-clean-61",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-n004",
+              "synthetic-clean-right",
+              "tap-s-b03-synth-clean-e1-h1-index-4"
+            ]
+          },
+          {
+            "note_id": "n005",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-5",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 14750.0,
+              "end_ms": 15250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-5",
+              "geometry-1",
+              "obs-s-b03-synth-clean-101",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-left",
+              "synthetic-clean-n005",
+              "tap-s-b03-synth-clean-e1-h1-index-5"
+            ]
+          },
+          {
+            "note_id": "n006",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-6",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 15750.0,
+              "end_ms": 16250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-6",
+              "geometry-1",
+              "obs-s-b03-synth-clean-121",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-n006",
+              "synthetic-clean-right",
+              "tap-s-b03-synth-clean-e1-h1-index-6"
+            ]
+          },
+          {
+            "note_id": "n007",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-7",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 16750.0,
+              "end_ms": 17250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-7",
+              "geometry-1",
+              "obs-s-b03-synth-clean-141",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-left",
+              "synthetic-clean-n007",
+              "tap-s-b03-synth-clean-e1-h1-index-7"
+            ]
+          },
+          {
+            "note_id": "n008",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-8",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 17750.0,
+              "end_ms": 18250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-clean-161",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-n008",
+              "synthetic-clean-right",
+              "tap-s-b03-synth-clean-e1-h1-index-8"
+            ]
+          },
+          {
+            "note_id": "n009",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-9",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 18750.0,
+              "end_ms": 19250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-9",
+              "geometry-1",
+              "obs-s-b03-synth-clean-181",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-left",
+              "synthetic-clean-n009",
+              "tap-s-b03-synth-clean-e1-h1-index-9"
+            ]
+          },
+          {
+            "note_id": "n010",
+            "event_id": "evt-s-b03-synth-clean-e1-h1-index-10",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 20750.0,
+              "end_ms": 21250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-clean",
+              "evt-s-b03-synth-clean-e1-h1-index-10",
+              "geometry-1",
+              "obs-s-b03-synth-clean-221",
+              "quality-a-b03-synth-clean",
+              "synthetic-clean-n010",
+              "synthetic-clean-right",
+              "tap-s-b03-synth-clean-e1-h1-index-10"
+            ]
+          }
+        ],
+        "unassigned_note_count": 0,
+        "left": {
+          "expected_note_count": 5,
+          "observable_note_count": 5,
+          "evaluable_note_count": 5,
+          "excluded_note_count": 0,
+          "matched_note_count": 5,
+          "wrong_note_count": 0,
+          "missed_note_count": 0,
+          "pitch_accuracy_ratio": 1.0,
+          "timing_sample_count": 5,
+          "timing_mae_ms": 0.0,
+          "timing_bias_ms": 0.0,
+          "input_count": 5,
+          "identified_count": 5,
+          "correct_hand_count": 5,
+          "wrong_hand_count": 0,
+          "hand_compliance_ratio": 1.0,
+          "hand_identification_coverage_ratio": 1.0,
+          "strict_sample_count": 5,
+          "strict_success_count": 5,
+          "strict_hand_accuracy_ratio": 1.0,
+          "observation_coverage_ratio": 1.0,
+          "evaluation_coverage_ratio": 1.0,
+          "denominators": {
+            "pitch_accuracy_ratio": 5,
+            "wrong_note_count": 5,
+            "missed_note_count": 5,
+            "timing_mae_ms": 5,
+            "timing_bias_ms": 5,
+            "hand_compliance_ratio": 5,
+            "hand_identification_coverage_ratio": 5,
+            "strict_hand_accuracy_ratio": 5,
+            "observation_coverage_ratio": 5,
+            "evaluation_coverage_ratio": 5
+          },
+          "exclusions": {
+            "pitch_accuracy_ratio": {},
+            "wrong_note_count": {},
+            "missed_note_count": {},
+            "timing_mae_ms": {},
+            "timing_bias_ms": {},
+            "hand_compliance_ratio": {},
+            "hand_identification_coverage_ratio": {},
+            "strict_hand_accuracy_ratio": {},
+            "observation_coverage_ratio": {},
+            "evaluation_coverage_ratio": {}
+          },
+          "reasons": []
+        },
+        "right": {
+          "expected_note_count": 5,
+          "observable_note_count": 5,
+          "evaluable_note_count": 5,
+          "excluded_note_count": 0,
+          "matched_note_count": 5,
+          "wrong_note_count": 0,
+          "missed_note_count": 0,
+          "pitch_accuracy_ratio": 1.0,
+          "timing_sample_count": 5,
+          "timing_mae_ms": 0.0,
+          "timing_bias_ms": 0.0,
+          "input_count": 5,
+          "identified_count": 5,
+          "correct_hand_count": 5,
+          "wrong_hand_count": 0,
+          "hand_compliance_ratio": 1.0,
+          "hand_identification_coverage_ratio": 1.0,
+          "strict_sample_count": 5,
+          "strict_success_count": 5,
+          "strict_hand_accuracy_ratio": 1.0,
+          "observation_coverage_ratio": 1.0,
+          "evaluation_coverage_ratio": 1.0,
+          "denominators": {
+            "pitch_accuracy_ratio": 5,
+            "wrong_note_count": 5,
+            "missed_note_count": 5,
+            "timing_mae_ms": 5,
+            "timing_bias_ms": 5,
+            "hand_compliance_ratio": 5,
+            "hand_identification_coverage_ratio": 5,
+            "strict_hand_accuracy_ratio": 5,
+            "observation_coverage_ratio": 5,
+            "evaluation_coverage_ratio": 5
+          },
+          "exclusions": {
+            "pitch_accuracy_ratio": {},
+            "wrong_note_count": {},
+            "missed_note_count": {},
+            "timing_mae_ms": {},
+            "timing_bias_ms": {},
+            "hand_compliance_ratio": {},
+            "hand_identification_coverage_ratio": {},
+            "strict_hand_accuracy_ratio": {},
+            "observation_coverage_ratio": {},
+            "evaluation_coverage_ratio": {}
+          },
+          "reasons": []
+        }
+      }
+    },
+    "mixed": {
+      "additional_file": "tests/fixtures/b03_hands/mixed.json",
+      "evaluation": {
+        "schema_version": "hand-evaluation.v1",
+        "formula_version": "hand-metrics.v1",
+        "snapshot_ref": "synthetic_contract_fixture:a-b03-synth-mixed:snapshot",
+        "evidence_type": "synthetic_contract_fixture",
+        "contact_verified": false,
+        "inputs": {
+          "schema_version": "hand-inputs.v1",
+          "session_id": "s-b03-synth-mixed",
+          "attempt_id": "a-b03-synth-mixed",
+          "clock_id": "browser-b03-synth-mixed",
+          "exercise_ref": "pleyel-rondo-m1-4@9e33fd3f8116",
+          "alignment_ref": "synthetic_contract_fixture:a-b03-synth-mixed:alignment",
+          "session_quality_ref": "quality-a-b03-synth-mixed",
+          "command_epoch": 1,
+          "calibration_version": 1,
+          "geometry_version": 1,
+          "config_version": 1,
+          "assignment_version": "synthetic-part.v1",
+          "quality_policy_version": "synthetic-quality.v1",
+          "identity_policy_version": "synthetic-identity.v1",
+          "assignments": [
+            {
+              "note_id": "n001",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n002",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n003",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n004",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n005",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n006",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n007",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n008",
+              "expected_hand": "right",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n009",
+              "expected_hand": "left",
+              "source": "synthetic"
+            },
+            {
+              "note_id": "n010",
+              "expected_hand": "right",
+              "source": "synthetic"
+            }
+          ],
+          "observations": [
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-mixed-n001"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-mixed-n002"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-mixed-n003"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "track_id": "h1",
+              "observed_hand": "right",
+              "evidence_refs": [
+                "synthetic-mixed-n004"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-mixed-n005"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-mixed-n007"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "track_id": "h1",
+              "observed_hand": "left",
+              "evidence_refs": [
+                "synthetic-mixed-n009"
+              ],
+              "reasons": [],
+              "handedness_score": null
+            },
+            {
+              "event_id": "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "track_id": "h1",
+              "observed_hand": null,
+              "evidence_refs": [
+                "synthetic-mixed-n010"
+              ],
+              "reasons": [
+                "HAND_IDENTITY_UNCERTAIN"
+              ],
+              "handedness_score": null
+            }
+          ],
+          "quality": {
+            "left": {
+              "quality_id": "mixed-left",
+              "usable_intervals": [
+                {
+                  "start_ms": 10000.0,
+                  "end_ms": 22000.0
+                }
+              ],
+              "unknown_intervals": [
+                {
+                  "start_ms": 16750.0,
+                  "end_ms": 17251.0,
+                  "reasons": [
+                    "HAND_TRACKING_LOST"
+                  ]
+                }
+              ],
+              "evidence_refs": [
+                "synthetic-mixed-left"
+              ]
+            },
+            "right": {
+              "quality_id": "mixed-right",
+              "usable_intervals": [
+                {
+                  "start_ms": 10000.0,
+                  "end_ms": 22000.0
+                }
+              ],
+              "unknown_intervals": [],
+              "evidence_refs": [
+                "synthetic-mixed-right"
+              ]
+            }
+          }
+        },
+        "notes": [
+          {
+            "note_id": "n001",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-1",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 10000.0,
+              "end_ms": 10250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 20.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-1",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-2",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-left",
+              "synthetic-mixed-n001",
+              "tap-s-b03-synth-mixed-e1-h1-index-1"
+            ]
+          },
+          {
+            "note_id": "n002",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-2",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 10750.0,
+              "end_ms": 11250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": -100.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-2",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-20",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-n002",
+              "synthetic-mixed-right",
+              "tap-s-b03-synth-mixed-e1-h1-index-2"
+            ]
+          },
+          {
+            "note_id": "n003",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-3",
+            "expected_hand": "left",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 11750.0,
+              "end_ms": 12250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "wrong_hand",
+            "strict_success": false,
+            "signed_error_ms": 140.0,
+            "reasons": [
+              "WRONG_HAND"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-3",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-45",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-left",
+              "synthetic-mixed-n003",
+              "synthetic-mixed-right",
+              "tap-s-b03-synth-mixed-e1-h1-index-3"
+            ]
+          },
+          {
+            "note_id": "n004",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-4",
+            "expected_hand": "right",
+            "observed_hand": "right",
+            "window": {
+              "start_ms": 12750.0,
+              "end_ms": 13250.000000000002
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 0.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-4",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-63",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-n004",
+              "synthetic-mixed-right",
+              "tap-s-b03-synth-mixed-e1-h1-index-4"
+            ]
+          },
+          {
+            "note_id": "n005",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-6",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 14750.0,
+              "end_ms": 15250.000000000002
+            },
+            "original_classification": "wrong",
+            "observable": true,
+            "pitch": "wrong",
+            "compliance": "correct",
+            "strict_success": false,
+            "signed_error_ms": null,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-6",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-104",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-left",
+              "synthetic-mixed-n005",
+              "tap-s-b03-synth-mixed-e1-h1-index-6"
+            ]
+          },
+          {
+            "note_id": "n006",
+            "event_id": null,
+            "expected_hand": "right",
+            "observed_hand": null,
+            "window": {
+              "start_ms": 15750.0,
+              "end_ms": 16250.000000000002
+            },
+            "original_classification": "missed",
+            "observable": true,
+            "pitch": "missed",
+            "compliance": "not_applicable",
+            "strict_success": false,
+            "signed_error_ms": null,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-right"
+            ]
+          },
+          {
+            "note_id": "n007",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-7",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 16750.0,
+              "end_ms": 17250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": false,
+            "pitch": null,
+            "compliance": "unmeasured",
+            "strict_success": null,
+            "signed_error_ms": null,
+            "reasons": [
+              "HAND_NOT_OBSERVABLE",
+              "HAND_TRACKING_LOST"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-7",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-145",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-left",
+              "synthetic-mixed-n007",
+              "tap-s-b03-synth-mixed-e1-h1-index-7"
+            ]
+          },
+          {
+            "note_id": "n008",
+            "event_id": null,
+            "expected_hand": "right",
+            "observed_hand": null,
+            "window": {
+              "start_ms": 17750.0,
+              "end_ms": 18250.000000000004
+            },
+            "original_classification": "unknown",
+            "observable": false,
+            "pitch": null,
+            "compliance": "unmeasured",
+            "strict_success": null,
+            "signed_error_ms": null,
+            "reasons": [
+              "ALIGNMENT_UNKNOWN",
+              "INSUFFICIENT_OBSERVATION_COVERAGE",
+              "TARGET_NOT_EVALUABLE",
+              "TRACKING_GAP",
+              "UNKNOWN_INTERVAL"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-right"
+            ]
+          },
+          {
+            "note_id": "n009",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-8",
+            "expected_hand": "left",
+            "observed_hand": "left",
+            "window": {
+              "start_ms": 18750.0,
+              "end_ms": 19250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "correct",
+            "strict_success": true,
+            "signed_error_ms": 45.0,
+            "reasons": [],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-8",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-186",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-left",
+              "synthetic-mixed-n009",
+              "tap-s-b03-synth-mixed-e1-h1-index-8"
+            ]
+          },
+          {
+            "note_id": "n010",
+            "event_id": "evt-s-b03-synth-mixed-e1-h1-index-10",
+            "expected_hand": "right",
+            "observed_hand": null,
+            "window": {
+              "start_ms": 20750.0,
+              "end_ms": 21250.000000000004
+            },
+            "original_classification": "matched",
+            "observable": true,
+            "pitch": "matched",
+            "compliance": "unmeasured",
+            "strict_success": null,
+            "signed_error_ms": -30.0,
+            "reasons": [
+              "HAND_IDENTITY_UNCERTAIN",
+              "OBSERVED_HAND_UNAVAILABLE"
+            ],
+            "evidence_refs": [
+              "coverage-a-b03-synth-mixed",
+              "evt-s-b03-synth-mixed-e1-h1-index-10",
+              "geometry-1",
+              "obs-s-b03-synth-mixed-226",
+              "quality-a-b03-synth-mixed",
+              "synthetic-mixed-n010",
+              "synthetic-mixed-right",
+              "tap-s-b03-synth-mixed-e1-h1-index-10"
+            ]
+          }
+        ],
+        "unassigned_note_count": 0,
+        "left": {
+          "expected_note_count": 5,
+          "observable_note_count": 4,
+          "evaluable_note_count": 4,
+          "excluded_note_count": 1,
+          "matched_note_count": 3,
+          "wrong_note_count": 1,
+          "missed_note_count": 0,
+          "pitch_accuracy_ratio": 0.75,
+          "timing_sample_count": 3,
+          "timing_mae_ms": 68.33333333333333,
+          "timing_bias_ms": 68.33333333333333,
+          "input_count": 4,
+          "identified_count": 4,
+          "correct_hand_count": 3,
+          "wrong_hand_count": 1,
+          "hand_compliance_ratio": 0.75,
+          "hand_identification_coverage_ratio": 1.0,
+          "strict_sample_count": 4,
+          "strict_success_count": 2,
+          "strict_hand_accuracy_ratio": 0.5,
+          "observation_coverage_ratio": 0.8,
+          "evaluation_coverage_ratio": 0.8,
+          "denominators": {
+            "pitch_accuracy_ratio": 4,
+            "wrong_note_count": 4,
+            "missed_note_count": 4,
+            "timing_mae_ms": 3,
+            "timing_bias_ms": 3,
+            "hand_compliance_ratio": 4,
+            "hand_identification_coverage_ratio": 4,
+            "strict_hand_accuracy_ratio": 4,
+            "observation_coverage_ratio": 5,
+            "evaluation_coverage_ratio": 5
+          },
+          "exclusions": {
+            "pitch_accuracy_ratio": {
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "wrong_note_count": {
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "missed_note_count": {
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "timing_mae_ms": {
+              "n005": [
+                "PITCH_NOT_MATCHED"
+              ],
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "timing_bias_ms": {
+              "n005": [
+                "PITCH_NOT_MATCHED"
+              ],
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "hand_compliance_ratio": {
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "hand_identification_coverage_ratio": {
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "strict_hand_accuracy_ratio": {
+              "n007": [
+                "HAND_NOT_OBSERVABLE",
+                "HAND_TRACKING_LOST"
+              ]
+            },
+            "observation_coverage_ratio": {},
+            "evaluation_coverage_ratio": {}
+          },
+          "reasons": [
+            "HAND_NOT_OBSERVABLE",
+            "HAND_TRACKING_LOST",
+            "WRONG_HAND"
+          ]
+        },
+        "right": {
+          "expected_note_count": 5,
+          "observable_note_count": 4,
+          "evaluable_note_count": 4,
+          "excluded_note_count": 1,
+          "matched_note_count": 3,
+          "wrong_note_count": 0,
+          "missed_note_count": 1,
+          "pitch_accuracy_ratio": 0.75,
+          "timing_sample_count": 3,
+          "timing_mae_ms": 43.333333333333336,
+          "timing_bias_ms": -43.333333333333336,
+          "input_count": 3,
+          "identified_count": 2,
+          "correct_hand_count": 2,
+          "wrong_hand_count": 0,
+          "hand_compliance_ratio": 1.0,
+          "hand_identification_coverage_ratio": 0.6666666666666666,
+          "strict_sample_count": 3,
+          "strict_success_count": 2,
+          "strict_hand_accuracy_ratio": 0.6666666666666666,
+          "observation_coverage_ratio": 0.8,
+          "evaluation_coverage_ratio": 0.8,
+          "denominators": {
+            "pitch_accuracy_ratio": 4,
+            "wrong_note_count": 4,
+            "missed_note_count": 4,
+            "timing_mae_ms": 3,
+            "timing_bias_ms": 3,
+            "hand_compliance_ratio": 2,
+            "hand_identification_coverage_ratio": 3,
+            "strict_hand_accuracy_ratio": 3,
+            "observation_coverage_ratio": 5,
+            "evaluation_coverage_ratio": 5
+          },
+          "exclusions": {
+            "pitch_accuracy_ratio": {
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ]
+            },
+            "wrong_note_count": {
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ]
+            },
+            "missed_note_count": {
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ]
+            },
+            "timing_mae_ms": {
+              "n006": [
+                "PITCH_NOT_MATCHED"
+              ],
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ]
+            },
+            "timing_bias_ms": {
+              "n006": [
+                "PITCH_NOT_MATCHED"
+              ],
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ]
+            },
+            "hand_compliance_ratio": {
+              "n006": [
+                "NO_INPUT"
+              ],
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ],
+              "n010": [
+                "HAND_IDENTITY_UNCERTAIN",
+                "OBSERVED_HAND_UNAVAILABLE"
+              ]
+            },
+            "hand_identification_coverage_ratio": {
+              "n006": [
+                "NO_INPUT"
+              ],
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ]
+            },
+            "strict_hand_accuracy_ratio": {
+              "n008": [
+                "ALIGNMENT_UNKNOWN",
+                "INSUFFICIENT_OBSERVATION_COVERAGE",
+                "TARGET_NOT_EVALUABLE",
+                "TRACKING_GAP",
+                "UNKNOWN_INTERVAL"
+              ],
+              "n010": [
+                "HAND_IDENTITY_UNCERTAIN",
+                "OBSERVED_HAND_UNAVAILABLE"
+              ]
+            },
+            "observation_coverage_ratio": {},
+            "evaluation_coverage_ratio": {}
+          },
+          "reasons": [
+            "ALIGNMENT_UNKNOWN",
+            "HAND_IDENTITY_UNCERTAIN",
+            "INSUFFICIENT_OBSERVATION_COVERAGE",
+            "OBSERVED_HAND_UNAVAILABLE",
+            "TARGET_NOT_EVALUABLE",
+            "TRACKING_GAP",
+            "UNKNOWN_INTERVAL"
+          ]
+        }
+      }
+    }
+  }
+}

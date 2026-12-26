@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Callable, Literal, TYPE_CHECKING
 
-from pydantic import model_validator
+from pydantic import model_serializer, model_validator
 
 from .execution import (
     ExecutionState,
@@ -35,6 +35,9 @@ from .comparison import (
 )
 
 from .intervention import (
+    CriterionEvaluation,
+    check_predeclared_criteria,
+    compute_supported_deltas,
     InterventionComparison,
     InterventionContext,
     InterventionEvidence,
@@ -44,6 +47,7 @@ from .intervention import (
 )
 
 from .storage import StorageConflictError
+from .evaluation_links import EvaluationComparison, EvaluationSources, compare_evaluations
 
 if TYPE_CHECKING:
     from .comparison_storage import ComparisonStore
@@ -131,7 +135,23 @@ class ReassessmentEvent(FrozenContract):
     automatic_action_allowed: Literal[False]
 
 
+class TargetReview(FrozenContract):
+    """Retain the submitted declaration for B-07 replay, even without a delta."""
+    review: PredeclaredReview
+    intervention: InterventionEvidence
+    evaluation: CriterionEvaluation
+
+
 class B06Result(FrozenContract):
+    evaluation_comparison: EvaluationComparison | None = None
+    target_review: TargetReview | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_optional_extension(self, handler):
+        record = handler(self)
+        if self.evaluation_comparison is None:
+            record.pop("evaluation_comparison", None)
+        return record
 
     comparison_id: Text
 
@@ -151,6 +171,21 @@ class B06Result(FrozenContract):
         comparison = self.intervention_comparison
 
         event = self.reassessment_event
+        extra = self.evaluation_comparison
+        if extra and (extra.before_snapshot_ref != report.before_snapshot_ref
+                      or extra.after_snapshot_ref != report.after_snapshot_ref
+                      or extra.session_id != report.session_id):
+            raise ValueError("EVALUATION_COMPARISON_SCOPE_MISMATCH")
+        if self.target_review is not None:
+            target = self.target_review
+            if (target.review.target_range is None
+                    or target.review.intervention_id != event.intervention_ref
+                    or target.intervention.intervention_id != event.intervention_ref
+                    or target.review.baseline_snapshot_ref != report.before_snapshot_ref
+                    or target.evaluation.review_ref != target.review.review_id
+                    or target.evaluation.intervention_ref != event.intervention_ref
+                    or (comparison and comparison.criterion_evaluation != target.evaluation)):
+                raise ValueError("TARGET_REVIEW_MISMATCH")
 
         if event.comparison_ref != self.comparison_id:
             raise ValueError(
@@ -294,6 +329,7 @@ def build_reassessment_event(
     comparison: InterventionComparison | None,
     *,
     state_version: int,
+    target_review: TargetReview | None = None,
 ) -> ReassessmentEvent:
 
     reasons = set(report.caveats)
@@ -325,6 +361,9 @@ def build_reassessment_event(
         })
 
     if comparison is None:
+        if target_review is not None:
+            reasons.update(target_review.evaluation.reason_codes)
+            evidence_refs.update(target_review.evaluation.evidence_refs)
 
         if report.comparison_scope != "not_comparable":
 
@@ -429,6 +468,7 @@ def run_b06(
     store: PracticeStore,
     read_execution_state: ExecutionStateReader,
     comparison_store: ComparisonStore | None = None,
+    *, evaluation_sources: EvaluationSources | None = None,
 ) -> NodeResult[B06Result]:
     """
     Load immutable practice records, execute S-16
@@ -719,6 +759,7 @@ def run_b06(
                 InterventionContext(
                     session_id=context.session_id
                 ),
+                after_alignment=after_alignment,
             )
 
             for name, diagnostic in (
@@ -761,6 +802,16 @@ def run_b06(
                 count=len(comparison.metric_deltas),
             )
 
+        target_review = None
+        if request.review is not None and request.review.target_range is not None:
+            # The comparison may be deferred while the independent target is observable.
+            evaluation = (comparison.criterion_evaluation if comparison else
+                          check_predeclared_criteria(
+                              compute_supported_deltas(report), request.review,
+                              request.intervention, before, after, after_alignment=after_alignment,
+                              metric_support=report.metric_support))
+            target_review = TargetReview(review=request.review, intervention=request.intervention,
+                                         evaluation=evaluation)
         current_step = "after_evaluation"
 
         _check_execution_state(
@@ -787,9 +838,13 @@ def run_b06(
             comparison,
 
             state_version=after.state_version,
+            target_review=target_review,
         )
 
         result = B06Result(
+            evaluation_comparison=(compare_evaluations(evaluation_sources, store, report, before, after)
+                                   if evaluation_sources is not None else None),
+            target_review=target_review,
 
             comparison_id=request.comparison_id,
 
