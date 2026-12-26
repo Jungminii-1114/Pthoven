@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from octave import Octave, key_at, catalog, LAYOUT
+from pthoven_vision import session_report
 
 
 def hand(x=0.25, lift=0.0, side="right", offset=0):
@@ -65,6 +66,9 @@ class TestOctave(unittest.TestCase):
         score = self.exercise()
         self.assertEqual(score["counts"]["matched"], 8)
         self.assertTrue(score["coach"]["report"]["rendered_sections"])
+        _, _, session, attempt = score["coach"]["detail_url"].split("/")
+        data = session_report.load(self.s.coach.root.parent, session, attempt)
+        self.assertEqual(data["title"], catalog()["octave-up-v2"]["title_ko"])
         self.assertFalse(score["contact_verified"])
 
     def test_wrong(self):

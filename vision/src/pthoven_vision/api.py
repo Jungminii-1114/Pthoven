@@ -11,11 +11,12 @@ import threading
 
 from fastapi import FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .contracts import (AckRequest, AttemptRequest, B01Error, CaptureRequest, DeviceRequest, EpochRequest, FrameRequest,
                         GeometryRequest, StartRequest, failure, result)
+from . import session_report
 from .session import B01
 from .tracker import TrackerManager, decode_image
 
@@ -231,6 +232,11 @@ def create_app(engine=None, tracker=None, extra_routes=None):
     root = Path(__file__).resolve().parents[2] / "web"
     if not root.is_dir():
         root = Path(sys.prefix) / "share/pthoven-vision/web"
+
+    @app.get("/report/{session_id}/{attempt_id}", response_class=HTMLResponse)
+    def practice_report(session_id: str, attempt_id: str):
+        return session_report.render(session_report.load(engine.records, session_id, attempt_id), root)
+
     if extra_routes:
         extra_routes(app, engine.records)
     app.mount("/", StaticFiles(directory=root, html=True), name="web")

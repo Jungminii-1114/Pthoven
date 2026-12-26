@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>멜로리아 시티 상세 연주 분석</title>
+<style>
+:root{--ink:#211f48;--soft:#5b5a78;--sky:#e8f4fa;--grass:#dfe8bb;--line:#d9dbe6;--blue:#2c6fa6;--orange:#c2571a;--plum:#8a4f9e;--gray:#8b8ca0;--sand:#fbf0dc}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+.sample{padding:8px 20px;background:var(--ink);color:#fff;font-size:14px;text-align:center}
+.city{background:linear-gradient(var(--sky) 0 calc(100% - 72px),var(--grass) calc(100% - 72px));padding-top:30px}
+.soft,.note{color:var(--soft)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.22;letter-spacing:-.02em;text-wrap:balance;margin:2px 0 8px}
+.town{margin-top:22px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,150px));justify-content:space-around;align-items:end}
+.town li{text-align:center}
+.pic{height:clamp(120px,18vw,185px);display:flex;align-items:end;justify-content:center;padding:0 5px}
+.pic img{max-width:100%;max-height:100%;display:block;transition:filter .4s}
+.tag{padding:9px 0 12px;font-size:15px;line-height:1.35;height:72px}.tag b{display:block;font-size:17px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:8px;overflow-x:auto}
+.tabs{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;flex:none}
+.tabs button{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;padding:0 16px;height:44px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px;padding:28px 0 34px}
+.stats dt{color:var(--soft);font-size:15px}.stats dd{font-size:clamp(24px,3.4vw,33px);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.stats p{color:var(--soft);font-size:14px;line-height:1.45}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+h3{font-size:18px;margin:28px 0 4px}
+.note{font-size:15px;max-width:46em}
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin-top:20px}
+.finds b{display:block;font-size:19px;line-height:1.4;margin-bottom:4px}
+.scroll{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{padding:9px 10px 9px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{color:var(--soft);font-size:14px;white-space:nowrap}tbody th{font-weight:600;white-space:nowrap}
+.num{white-space:nowrap}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink);font-family:inherit}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:12px 0 4px}.key svg{width:18px;height:18px;display:inline-block;vertical-align:-3px;margin-right:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.heat td,.heat th{border:0;padding:2px;text-align:center}.heat tbody th{text-align:left;padding-right:10px}
+.heat span{display:block;border-radius:5px;padding:9px 2px;line-height:1.2;min-width:52px}
+.heat tr.on th{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.meter{display:block;height:10px;background:var(--line);border-radius:0 4px 4px 0;min-width:90px}.meter i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0}
+.marks{display:flex;gap:5px}.marks svg{width:24px;height:24px}
+.coach{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:start;margin-top:18px}.coach>img{width:100%;position:sticky;top:80px}
+.coach li{background:var(--sand);border-radius:16px;padding:15px 20px;margin-bottom:12px}
+.steps{margin-top:18px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:counter(s);font-size:28px;font-weight:700;line-height:1.2}
+.steps b{font-size:19px}.goal{font-weight:600}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:9px 0}
+.limits li{padding-left:16px;position:relative;margin-top:6px;color:var(--soft);font-size:15px;max-width:52em}.limits li:before{content:"";position:absolute;left:0;top:.75em;width:6px;height:2px;background:var(--gray)}
+#tip{position:fixed;z-index:9;background:var(--ink);color:#fff;border-radius:8px;padding:7px 11px;font-size:14px;line-height:1.45;pointer-events:none;max-width:240px;white-space:pre-line}
+@media(max-width:680px){
+ .many{grid-template-columns:repeat(4,1fr)}.many li:nth-child(-n+4){margin-bottom:16px}.many li:nth-child(-n+4) .tag{background:var(--grass)}
+ .bar .soft{display:none}.tabs button{padding:0 11px;font-size:15px}
+ .stats{grid-template-columns:1fr 1fr}.finds,.two{grid-template-columns:1fr}
+ .coach{grid-template-columns:1fr}.coach>img{width:104px;position:static}
+ .roll,.line{min-width:640px}
+ .scroll:before{content:"옆으로 밀어서 더 볼 수 있어요";position:sticky;left:0;display:block;width:max-content;color:var(--soft);font-size:14px}section{padding:32px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.paper{display:none}
+@page{size:A4;margin:12mm 0}
+@page:first{margin-top:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{font-size:14px}h1{font-size:32px}h2{font-size:22px}.finds{gap:14px 30px;margin-top:12px}.finds b{font-size:16px}
+ .bar,.screen,summary,#roll,#rolltitle{display:none}.paper{display:block}
+ .wrap{padding:0 14mm}.scroll{overflow:visible}.scroll:before{display:none!important}
+ .city{padding-top:16px}section{padding:20px 0}.stats{padding:18px 0 22px}
+ table{font-size:13px}th,td{padding-top:6px;padding-bottom:6px}
+ .town{grid-template-columns:repeat(var(--n),minmax(0,150px))}.town li:nth-child(n){margin-bottom:0}
+ .roll,.line{min-width:0}.coach>img{position:static}
+ #all th,#all td{padding-top:2px;padding-bottom:2px}#mix{break-before:avoid}
+ h2,h3,.note,.key{break-after:avoid}p,tr,svg,.finds li,.coach,.steps li,.stats,.sheet{break-inside:avoid}
+ .note:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<p class="sample" id="sample" hidden>예시 레포트 · 연주 입력은 합성 데이터이며 실제 연주 기록이 아닙니다</p>
+<header class="city"><div class="wrap">
+  <p class="soft" id="song"></p><h1 id="title"></h1><p id="lead"></p>
+  <ol class="town" id="town"></ol>
+</div></header>
+<nav class="bar" aria-label="연습 선택"><div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="볼 연습"></div><span class="soft">고른 연습의 건물, 연주 기록, 박자 그래프가 바뀝니다</span></div></nav>
+<main class="wrap">
+  <dl class="stats" id="stats"></dl>
+  <section><h2>이번 연습에서 알게 된 점</h2><p class="note" id="basis"></p><ul class="finds" id="finds"></ul></section>
+  <section><h2>연습이 어떻게 흘러갔나요?</h2><p class="note">템포가 서로 다른 연습은 난이도도 다릅니다. 숫자를 볼 때 템포를 함께 보세요.</p>
+    <div class="scroll"><table id="flow"></table></div></section>
+  <section><h2 class="paper">연주 기록</h2><h2 id="rolltitle"></h2><p class="note">흐린 막대가 악보의 음이고 표시는 실제로 잡힌 입력입니다.<span class="screen"> 표시를 누르거나 가리키면 자세한 값이 나옵니다.</span></p>
+    <div class="key" id="legend"></div><div class="scroll" id="roll"></div><div class="paper" id="others"></div></section>
+  <section><h2>어느 마디가 어려웠나요?</h2><p class="note">칸의 숫자는 판정된 음 중 맞춘 음입니다. 색이 진할수록 많이 맞췄습니다.</p><div class="scroll"><table class="heat" id="heat"></table></div>
+    <h3>두 번 이상 막힌 음</h3><div class="scroll"><table id="spots"></table></div><p class="note" id="mix" style="margin-top:12px"></p></section>
+  <section><h2>건반과 손가락별 분석</h2><p class="note">점 하나가 맞춘 음 하나입니다. 세로선은 그 건반의 평균입니다.</p>
+    <div class="scroll"><table id="keys"></table></div>
+    <h3>어떤 움직임이 어려웠나요?</h3><p class="note">바로 앞 음에서 이 음으로 손이 옮겨 간 방향으로 나눴습니다.</p><div class="scroll"><table id="moves"></table></div></section>
+  <section><h2 id="timetitle"></h2><p class="note" id="timenote"></p><div class="scroll" id="line"></div>
+    <h3>차이가 몇 초인 음이 많았나요?</h3><p class="note" id="histnote"></p><div id="hist"></div></section>
+  <section><h2>코치와 주고받은 기록</h2><div class="coach"><img alt="바소" src="data:image/png;base64,__BASSO__"><ol id="coach"></ol></div></section>
+  <section><h2>다음 연습 계획</h2><p class="note">이번 기록에서 막힌 자리와 템포로 정한 제안입니다.</p><ol class="steps" id="plan"></ol></section>
+  <section><h2>판정하지 못한 음</h2><p id="unknown"></p>
+    <h3>이 레포트를 읽을 때</h3><ul class="limits">
+      <li>카메라에 보인 손 움직임으로 판정했습니다. 손가락이 실제로 닿았는지는 확인하지 않았습니다.</li>
+      <li>카메라 한 장면의 간격은 약 0.03초입니다. 그보다 작은 박자 차이는 의미를 두지 마세요.</li>
+      <li>한 번의 연습 기록입니다. 실력 변화나 원인을 증명하지는 않습니다.</li>
+      <li>음의 길이, 세기, 화음은 측정하지 않습니다.</li></ul>
+    <details style="margin-top:18px"><summary id="alltitle"></summary><div class="scroll"><table id="all"></table></div></details></section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent), A=D.attempts, $=id=>document.getElementById(id);
+const art=['__B1__','__B2__','__B3__','__B4__','__B5__','__B6__','__B7__','__B8__'];
+const NAME={C:'도',D:'레',E:'미',F:'파',G:'솔',A:'라',B:'시'}, STATE={matched:'맞음',wrong:'다른 음',missed:'놓침',unknown:'판정 불가',extra:'추가 입력'};
+const COLOR={matched:'#2c6fa6',wrong:'#c2571a',missed:'#8a4f9e',unknown:'#8b8ca0',extra:'#c2571a'}, FINGER={thumb:'엄지',index:'검지',middle:'중지',ring:'약지',pinky:'소지'};
+// Song and key names come from data, so escape everything that reaches innerHTML.
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=k=>(k.slice(-1)>4?'높은 ':'')+NAME[k[0]], pct=r=>r==null?'없음':Math.round(r*100)+'%', sec=v=>(Math.abs(v)/1000).toFixed(2)+'초';
+const lag=v=>v==null?'없음':Math.abs(v)<5?'정확':sec(v)+(v<0?' 빠름':' 늦음');
+const html=(id,s)=>$(id).innerHTML=s, row=(c,t='td')=>'<tr>'+c.map((x,i)=>i?`<${t}${t==='th'?' scope="col"':''}>${x}</${t}>`:`<th scope="${t==='th'?'col':'row'}">${x}</th>`).join('')+'</tr>';
+const table=(id,head,rows)=>html(id,`<thead>${row(head,'th')}</thead><tbody>${rows.map(r=>row(r)).join('')}</tbody>`);
+// Shape carries the state as well as color.
+function mark(s,x,y,r=8){
+  const c=COLOR[s];
+  if(s==='matched')return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+  if(s==='missed')return `<circle cx="${x}" cy="${y}" r="${r-1}" fill="#fff" stroke="${c}" stroke-width="3"/>`;
+  if(s==='wrong')return `<path d="M${x-r+2} ${y-r+2}L${x+r-2} ${y+r-2}M${x+r-2} ${y-r+2}L${x-r+2} ${y+r-2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+  if(s==='extra')return `<path d="M${x} ${y-r}L${x+r} ${y+r-2}H${x-r}Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+  return `<rect x="${x-r+1}" y="${y-r+1}" width="${2*r-2}" height="${2*r-2}" rx="3" fill="#fff" stroke="${c}" stroke-width="2" stroke-dasharray="3 3"/>`;
+}
+const icon=s=>`<svg viewBox="0 0 24 24" role="img" aria-label="${STATE[s]}">${mark(s,12,12)}</svg>`;
+const hit=(x,y,t,w=30,h=34)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="transparent" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}"/>`;
+const about=n=>`${n.i+1}번째 음 · ${n.measure+1}마디 ${nm(n.key)}\n${STATE[n.state]}`+(n.state==='wrong'?` (${nm(n.heard)}로 잡힘)`:'')+(n.error!=null?`\n${lag(n.error)}`:'')+(n.finger?` · ${FINGER[n.finger]}`:'');
+
+function roll(a){
+  const keys=[...new Set(A.flatMap(x=>x.notes.map(n=>n.key).concat(x.notes.map(n=>n.heard).filter(Boolean),x.extras.map(e=>e.key))))].sort((p,q)=>'CDEFGAB'.indexOf(q[0])-'CDEFGAB'.indexOf(p[0])+7*(q.slice(-1)-p.slice(-1)));
+  // Two lines of music, half of the measures each.
+  const half=Math.ceil(D.measure_count/2), first=m=>a.notes.find(n=>n.measure===m).beat, end=a.notes.at(-1).beat+a.notes.at(-1).length;
+  return [0,half].map(m0=>{
+    const m1=Math.min(D.measure_count,m0+half), b0=first(m0), b1=m1<D.measure_count?first(m1):end;
+    const x=b=>56+(b-b0)/(b1-b0)*930, y=k=>44+keys.indexOf(k)*34, H=44+keys.length*34;
+    const inside=n=>n.measure>=m0&&n.measure<m1; let s='';
+    for(let m=m0;m<m1;m++)s+=`<line x1="${x(first(m))-10}" x2="${x(first(m))-10}" y1="24" y2="${H-12}" stroke="#d9dbe6"/><text x="${x(first(m))-2}" y="16" font-size="14">${m+1}마디</text>`;
+    keys.forEach(k=>s+=`<text x="6" y="${y(k)+5}" font-size="16" font-weight="600">${nm(k)}</text><line x1="40" x2="996" y1="${y(k)+17}" y2="${y(k)+17}" stroke="#eef0f5"/>`);
+    a.notes.filter(inside).forEach(n=>s+=`<rect x="${x(n.beat)-10}" y="${y(n.key)-11}" width="${x(n.beat+n.length)-x(n.beat)-5}" height="22" rx="5" fill="${n.state==='unknown'?'#eef0f5':'#d3e5f1'}"/>`);
+    a.extras.filter(e=>e.played>=b0-.4&&e.played<b1-.4).forEach(e=>s+=mark('extra',x(e.played),y(e.key))+hit(x(e.played),y(e.key),`추가 입력 · ${nm(e.key)}\n악보에 없는 입력`));
+    a.notes.filter(inside).forEach(n=>{const X=x(n.played??n.beat),Y=y(n.heard??n.key);
+      if(n.state==='wrong')s+=`<line x1="${x(n.beat)}" y1="${y(n.key)}" x2="${X}" y2="${Y}" stroke="${COLOR.wrong}" stroke-width="2" stroke-dasharray="3 3"/>`;
+      s+=mark(n.state,X,Y)+hit(X,Y,about(n))});
+    return `<svg class="roll" viewBox="0 0 1000 ${H}" style="margin-top:10px">${s}</svg>`;
+  }).join('');
+}
+function line(a){
+  const L=250,W=1000,H=250,n=a.notes.length,x=i=>70+i/(n-1)*905,y=v=>118-Math.max(-L,Math.min(L,v))/L*100;
+  let s=`<rect x="56" y="${y(150)}" width="934" height="${y(-150)-y(150)}" fill="#e8f4fa"/>`;
+  [[200,'0.2초 늦음'],[0,'기준'],[-200,'0.2초 빠름']].forEach(([v,t])=>s+=`<line x1="56" x2="990" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#d9dbe6':'#211f48'}" stroke-width="${v?1:1.5}"/><text x="0" y="${y(v)-5}" font-size="13">${t}</text>`);
+  let path='',pen=false;
+  a.notes.forEach((q,i)=>{if(q.error==null){pen=false;return}path+=(pen?'L':'M')+x(i)+' '+y(q.error);pen=true});
+  s+=`<path d="${path}" fill="none" stroke="${COLOR.matched}" stroke-width="2"/>`;
+  a.notes.forEach((q,i)=>{const Y=q.error==null?232:y(q.error);s+=mark(q.state,x(i),Y,7)+hit(x(i),Y,about(q))
+    if(!i||a.notes[i-1].measure!==q.measure)s+=`<text x="${x(i)-6}" y="14" font-size="13">${q.measure+1}마디</text>`});
+  return `<svg class="line" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+function hist(a){
+  const v=a.notes.map(n=>n.error).filter(e=>e!=null), edge=[-250,-150,-100,-50,0,50,100,150,250.01];
+  const name=['0.15초 넘게 빠름','0.10~0.15초 빠름','0.05~0.10초 빠름','0.05초 이내 빠름','0.05초 이내 늦음','0.05~0.10초 늦음','0.10~0.15초 늦음','0.15초 넘게 늦음'];
+  const c=name.map((_,i)=>v.filter(e=>e>=edge[i]&&e<edge[i+1]).length), max=Math.max(...c,1);
+  return `<table><tbody>${name.map((t,i)=>`<tr><th scope="row" style="font-weight:400;width:170px">${t}</th><td style="width:60px" class="num">${c[i]}개</td><td><span class="meter" style="background:none"><i style="width:${c[i]/max*100}%"></i></span></td></tr>`).join('')}</tbody></table>`;
+}
+function show(i){
+  const a=A[i];
+  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('town').style.setProperty('--n',Math.min(8,D.measure_count));$('town').classList.toggle('many',D.measure_count>4);
+  html('town',a.measures.map((m,k)=>`<li><div class="pic"><img alt="" src="data:image/png;base64,${art[k%art.length]}" style="filter:grayscale(${m.ratio==null?1:1-m.ratio})"></div><div class="tag"><b>${k+1}마디</b>${m.judged}음 중 ${m.matched}</div></li>`).join(''));
+  const st=(t,v,p)=>`<div><dt>${t}</dt><dd>${v}</dd><p>${p}</p></div>`;
+  html('stats',st('맞춘 음',`${a.matched} / ${a.judged}`,`다른 음 ${a.wrong}, 놓침 ${a.missed}, 추가 입력 ${a.extra}`)
+    +st('평균 박자 차이',a.abs==null?'없음':sec(a.abs),a.bias==null?'':`전체로는 ${lag(a.bias)}`)
+    +st('박자가 흩어진 정도',a.spread==null?'없음':sec(a.spread),'작을수록 간격이 고릅니다')
+    +st('이어서 맞춘 최고 기록',a.streak+'음',a.unknown?`판정 불가 ${a.unknown}음에서 끊어 셌습니다`:`전체 ${a.total}음 중`));
+  $('rolltitle').textContent=`${i+1}차 연주 기록 (${a.bpm} BPM)`; html('roll',roll(a));
+  $('timetitle').textContent=`${i+1}차 연습의 박자`;
+  $('timenote').textContent=(a.drift==null?'':`처음부터 끝까지 기준보다 ${sec(a.drift)}만큼 ${a.drift<0?'앞으로 당겨졌습니다':'뒤로 밀렸습니다'}. `)+'선이 위에 있으면 늦고 아래에 있으면 빠릅니다. 맨 아랫줄은 박자를 잴 수 없던 음입니다.';
+  html('line',line(a)); html('hist',hist(a)); $('histnote').textContent=`${i+1}차에서 맞춘 ${a.timed}개 음입니다.`;
+  [...$('heat').querySelectorAll('tbody tr')].forEach((r,k)=>r.classList.toggle('on',k===i));
+  table('all',['순서','마디','악보','결과','잡힌 음','박자','손가락'],a.notes.map(n=>[n.i+1,n.measure+1,nm(n.key),STATE[n.state],n.heard?nm(n.heard):'없음',n.error==null?'없음':lag(n.error),n.finger?FINGER[n.finger]:'없음']));
+  $('alltitle').textContent=`${i+1}차 연습의 모든 음 보기`;
+}
+const T=D.total, last=A.at(-1), firstTry=A[0];
+$('song').textContent=`Meloria City · ${D.title}`;
+$('sample').hidden=!D.sample;
+$('title').textContent=last.judged?`${A.length>1?A.length+'번 연습해 마지막에 ':''}${last.judged}개 음 중 ${last.matched}개를 맞췄어요`:'이번에는 판정할 수 있는 음이 없었어요';
+$('lead').textContent='건물 하나가 한 마디입니다. 그 마디의 음을 많이 맞출수록 색이 돌아옵니다.';
+$('basis').textContent=`${A.length}번의 연습, 음 ${T.total}개를 분석했습니다. 판정된 ${T.judged}개 중 ${T.matched}개를 맞췄고, 연주 시간은 모두 ${Math.floor(D.seconds/60)}분 ${Math.round(D.seconds%60)}초입니다.`;
+html('finds',D.findings.map(f=>`<li><b>${esc(f.title)}</b>${esc(f.text)}</li>`).join('')||'<li>아직 짚어 줄 만큼 기록이 쌓이지 않았어요. 같은 곡을 한 번 더 연습하면 비교할 수 있어요.</li>');
+table('flow',['연습','템포','맞춘 비율','','다른 음','놓침','추가','판정 불가','평균 박자 차이','흩어진 정도','최고 연속'],A.map((a,i)=>[`${i+1}차`,`<span class="num">${a.bpm} BPM</span>`,pct(a.ratio),`<span class="meter"><i style="width:${(a.ratio||0)*100}%"></i></span>`,a.wrong,a.missed,a.extra,a.unknown,a.abs==null?'없음':sec(a.abs),a.spread==null?'없음':sec(a.spread),a.streak+'음']));
+html('legend',Object.keys(STATE).map(s=>`<span>${icon(s)}${STATE[s]}</span>`).join(''));
+const shade=r=>r==null?['#fff','#5b5a78']:r===1?['#2c6fa6','#fff']:r>=.75?['#8fbbd9','#211f48']:r>=.5?['#c6dcec','#211f48']:['#edf3f8','#211f48'];
+html('heat',`<thead><tr><th scope="col"></th>${A[0].measures.map((_,k)=>`<th scope="col">${k+1}마디</th>`).join('')}</tr></thead><tbody>${A.map((a,i)=>`<tr><th scope="row">${i+1}차 · ${a.bpm}</th>${a.measures.map(m=>{const[c,t]=shade(m.ratio);return `<td><span style="background:${c};color:${t}${m.ratio==null?';outline:1px dashed #8b8ca0':''}">${m.ratio==null?'불가':`${m.matched}/${m.judged}`}</span></td>`}).join('')}</tr>`).join('')}</tbody>`);
+if(!D.spots.length)html('spots','<tbody><tr><td>두 번 이상 막힌 음이 없습니다.</td></tr></tbody>');else table('spots',['음','앞 음에서','막힌 횟수',`1차부터 ${A.length}차까지`,'대신 잡힌 음'],D.spots.map(s=>[`${s.measure+1}마디 ${s.name} (${s.i+1}번째)`,s.before?`${s.before} → ${s.name}, ${s.move}`:s.i?'함께 치는 음':'첫 음',`${s.judged}번 중 ${s.failed}번`,`<span class="marks">${s.history.map(icon).join('')}</span>`,s.heard.join(', ')||'없음']));
+$('mix').textContent=D.mixups.length?'다른 음으로 잡힌 경우: '+D.mixups.map(m=>`${m.key} 자리에서 ${m.heard} ${m.count}번`).join(', ')+'.':'';
+const strip=k=>{const x=v=>110+Math.max(-200,Math.min(200,v))/2;return `<svg viewBox="0 0 220 34" style="width:220px" role="img" aria-label="${k.name} 평균 ${lag(k.bias)}"><line x1="110" x2="110" y1="0" y2="34" stroke="#8b8ca0"/><line x1="5" x2="215" y1="17" y2="17" stroke="#eef0f5"/>${k.errors.map(e=>`<circle cx="${x(e)}" cy="17" r="5" fill="#2c6fa6" fill-opacity=".45"/>`).join('')}<line x1="${x(k.bias)}" x2="${x(k.bias)}" y1="3" y2="31" stroke="#211f48" stroke-width="3"/></svg>`};
+table('keys',['건반','친 손가락','맞춘 음','비율','빠름 · 기준 · 늦음','평균','흩어진 정도'],D.keys.map(k=>[k.name,k.fingers.join(', ')||'없음',`<span class="num">${k.matched} / ${k.judged}</span>`,pct(k.ratio),k.timed?strip(k):'없음',`<span class="num">${lag(k.bias)}</span>`,k.spread==null?'없음':sec(k.spread)]));
+table('moves',['움직임','맞춘 음','비율','','평균 박자'],[...D.moves,...D.rests].map(m=>[m.label,`<span class="num">${m.matched} / ${m.judged}</span>`,pct(m.ratio)+(m.judged<5?' (참고용)':''),`<span class="meter"><i style="width:${(m.ratio||0)*100}%"></i></span>`,`<span class="num">${lag(m.bias)}</span>`]));
+if(!D.coach.length)$('coach').closest('section').remove();
+else html('coach',D.coach.map(c=>{
+  const i=c.attempt-1;
+  const r=c.deltas.matched_note_ratio,t=c.deltas.timing_mae_ms;
+  let s=`<b>${i+1}차 · ${c.bpm} BPM</b><p>“${esc(c.message||'이번에는 조언을 만들지 못했습니다.')}”</p>`;
+  if(c.proposed)s+=`<p>제안: ${c.proposed} BPM. ${c.linked?`${i+2}차에 적용했습니다.`:c.next?`적용하지 않고 ${c.next} BPM으로 연습했습니다.`:'아직 적용하지 않았습니다.'}</p>`;
+  else if(c.next&&c.next!==c.bpm)s+=`<p>${i+2}차 템포는 직접 ${c.next} BPM으로 골랐습니다.</p>`;
+  if(r)s+=`<p class="note">템포를 바꾸기 전과 비교: 양쪽에서 판정된 ${r[2]}음의 맞춘 비율 ${pct(r[0])} → ${pct(r[1])}`+(t?`, 양쪽에서 맞춘 ${t[2]}음의 박자 차이 ${sec(t[0])} → ${sec(t[1])}`:'')+'</p>';
+  return `<li>${s}</li>`}).join(''));
+html('plan',D.plan.map(p=>`<li><div><b>${esc(p.title)}</b><p>${esc(p.text)}</p><p class="goal">목표: ${esc(p.goal)}</p></div></li>`).join(''));
+const lost=A.flatMap((a,i)=>a.notes.filter(n=>n.state==='unknown').map(n=>`${i+1}차 ${n.measure+1}마디 ${nm(n.key)}(${n.i+1}번째)`));
+$('unknown').textContent=lost.length?`${lost.join(', ')}. 카메라가 손을 놓쳐 판정하지 않았습니다. 틀린 음으로 세지 않았고 모든 비율에서 뺐습니다.`:'카메라가 놓친 음이 없었습니다.';
+A.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${i+1}차 · ${a.bpm}`;b.setAttribute('aria-label',`${i+1}차 연습, ${a.bpm} BPM`);b.onclick=()=>show(i);$('tabs').append(b)});
+show(A.length-1);
+// Paper has no buttons, so print every attempt.
+html('others',A.map((a,i)=>`<div class="sheet"><h3>${i+1}차 연주 기록 (${a.bpm} BPM)</h3>${roll(a)}</div>`).join(''));
+addEventListener('beforeprint',()=>{show(A.length-1);document.querySelector('details').open=true});
+const tip=$('tip');
+function point(e){const n=e.target.closest?.('[data-tip]');tip.hidden=!n;if(!n)return;tip.textContent=n.dataset.tip;const r=n.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.x+r.width/2-w/2))+'px';tip.style.top=(r.y-h-6<8?r.bottom+6:r.y-h-6)+'px'}
+['pointerover','click','focusin'].forEach(t=>document.addEventListener(t,point));addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+</script>
+</body>
+</html>

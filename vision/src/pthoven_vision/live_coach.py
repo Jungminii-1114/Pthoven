@@ -2,6 +2,7 @@
 
 from contextlib import closing
 from functools import partial
+import json
 import logging
 import time
 from uuid import uuid4
@@ -306,7 +307,29 @@ class Coach:
         except Exception:
             log.exception("B-04/B-05")
             out["errors"].append("코칭 보류 · 템포를 직접 선택하세요.")
+        out["detail_url"] = f"/report/{c.session_id}/{c.attempt_id}"
+        try:
+            self.remember(c.attempt_id, out)
+        except Exception:
+            log.exception("coach log")
         return out
+
+    def remember(self, attempt_id, out):
+        """Keep what the player was told. The practice record holds the score only."""
+        command, after = out.get("command"), out.get("comparison")
+        compared = (after or {}).get("intervention_comparison") or {}
+        line = dict(
+            attempt_id=attempt_id,
+            message=out.get("message"),
+            proposed_bpm=command["ticket"]["change_set"][0]["arguments"]["bpm"] if command else None,
+            deltas={
+                d["metric_name"]: [d["before_value"], d["after_value"], d["after_sample_count"]]
+                for d in compared.get("metric_deltas", ())
+                if d["before_value"] is not None and d["after_value"] is not None
+            },
+        )
+        with (self.root / "coach.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(line, ensure_ascii=False) + "\n")
 
     def plan(self, source, comparison, choice=None):
         self.end = source.end_ms
