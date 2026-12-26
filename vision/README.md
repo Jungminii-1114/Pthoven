@@ -119,7 +119,7 @@ python3.10 -m venv .venv
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
-node --check web/app.js
+node --check tests/fixtures/legacy-b01/app.js
 node --test tests/test_web.mjs tests/test_practice.mjs tests/test_practice_command.mjs
 ```
 

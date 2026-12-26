@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pthoven · Palm Motion</title>
+<title>Pthoven · Ver 1 · Palm Motion</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1115;color:#eff3f5;font:15px/1.55 system-ui,sans-serif;word-break:keep-all}
 #stage,video,#overlay{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
@@ -65,8 +65,8 @@ input[type=checkbox]{accent-color:#83ebcb;vertical-align:middle}
 </style></head>
 <body>
 <div id="stage"><video muted playsinline autoplay></video><canvas id="overlay"></canvas></div>
-<header><small>PTHOVEN</small> Palm Motion</header>
-<aside><a id="songs" hidden href="/">연습곡 가이드 ↗</a><details open><summary>입력 설정</summary>
+<header><small>PTHOVEN · VER 1</small> Palm Motion</header>
+<aside><a id="songs" hidden>Ver 2 · 오른손 ↗</a><details open><summary>입력 설정</summary>
 <section>카메라
 <select id="device" aria-label="카메라 장치"><option value="">기본 카메라</option></select>
 <div class="row"><button id="connect" class="primary">연결</button><button id="refresh">다시 찾기</button><button id="stop">종료</button></div>
@@ -75,13 +75,13 @@ input[type=checkbox]{accent-color:#83ebcb;vertical-align:middle}
 <div id="engine" hidden role="group" aria-label="판정 모델">
 <button id="legacy" aria-pressed="true">Palm Motion</button>
 <button id="sequence" aria-pressed="false">검지·중지 시계열</button></div>
-<section>추적 대상<label id="multiBox" hidden><input type="checkbox" id="multi"> 여러 손가락</label>
+<section>추적 대상<label id="multiBox" hidden><input type="checkbox" id="multi"> 양손 · 여러 손가락</label>
 <div class="row"><select id="hand" aria-label="손"><option value="Right">오른손</option><option value="Left">왼손</option></select>
 <select id="finger" aria-label="손가락"><option value="thumb">엄지</option><option value="index" selected>검지</option><option value="middle">중지</option><option value="ring">약지</option><option value="pinky">소지</option></select></div>
 <div id="pairSteps" class="row" hidden>
 <button data-step="index">① 검지</button><button data-step="middle">② 중지</button><button data-step="both">③ 함께</button>
 </div>
-<div id="profiles"></div><p id="tracking">카메라 연결 대기</p></section>
+<p id="handHelp" hidden></p><div id="profiles"></div><p id="tracking">카메라 연결 대기</p></section>
 <section><button id="learn" class="primary" disabled>1　시범으로 학습 · 6.5초</button>
 <div id="drill" hidden><div class="row"><label><input id="guided" type="checkbox"> 코치 연습</label><select aria-label="연습 템포" id="tempo"></select></div>
 <p>노란 칸이 민트색으로 바뀔 때 손가락을 내리세요. 6박 중 두 번은 함께 쳐요.</p></div>
