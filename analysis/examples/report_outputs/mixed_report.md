@@ -1,0 +1,49 @@
+# 연습 분석 보고서 · Mixed
+
+합성 자료 · 개발용 출력 예제
+
+검증 결과 `verified`
+
+## 연습 분석 요약
+
+- 원본 근거와 일치하는 분석 내용을 정리한 보고서입니다. 합성 자료가 포함되어 있으며 실제 연주 성능을 입증하지 않습니다.
+
+## 관측된 연습 결과
+
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능 음표 수: 9개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 제외 음표 수: 1개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 일치 음표 수: 7개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 잘못된 음표 수: 1개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 누락 음표 수: 1개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 추가 가상 입력 수: 1개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 관측 불가 음표 수: 1개. 관측 불가는 실제 연주 누락과 구분됩니다.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 평가 가능한 음표의 일치율: 77.78%. 평가 가능 음표 9개 기준입니다. 해당 지표의 제외 음표 수: 1개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 타이밍 평균 절대 오차: 49.29ms. 유효 타이밍 표본 7개 기준입니다. 해당 지표의 제외 음표 수: 3개.
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 유효 타이밍 표본 수: 7개.
+
+## 관측 및 평가의 제한 사항
+
+- [합성 자료 / 시도 a-b03-synth-mixed / 스냅샷 synthetic_contract_fixture:a-b03-synth-mixed:snapshot] 음 길이 평균 절대 오차: 산출 불가. 누름 및 해제 시점이 정의되지 않았습니다.
+- 현재 분석만으로 실제 연주 능력의 향상을 입증할 수 없습니다.
+- 카메라 기반 잠정 가상 입력을 분석한 결과입니다.
+- 관측된 변화가 코칭에 의해 발생했다고 단정할 수 없습니다.
+- 현재 근거로 보고할 수 있는 비교 수치가 없습니다.
+- 확인할 수 있는 개입 전후 비교 근거가 없습니다.
+- 산출 불가 지표는 0으로 대체하지 않았습니다.
+- 일부 음표가 관측 품질 문제로 평가에서 제외되었습니다.
+- 원본 명령 적용 확인 기록을 조회하지 못했습니다. 실제 조치의 적용 여부를 독립적으로 확인할 수 없습니다.
+- 실제 손가락의 물리적 접촉 여부는 확인되지 않았습니다.
+- 합성 자료가 포함된 분석 결과이며, 실제 연주 성능을 입증하는 자료가 아닙니다.
+- 현재 근거로 산출할 수 없는 지표가 있습니다.
+
+## 실제 적용된 조치
+
+- 독립적으로 확인된 실제 조치 근거가 없습니다.
+
+## 개입 전후 비교
+
+- 검증된 비교 수치가 없습니다.
+
+## 다음 연습 안내
+
+- 검증된 다음 연습 추천 근거가 없습니다.
