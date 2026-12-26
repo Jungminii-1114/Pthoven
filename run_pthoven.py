@@ -11,7 +11,9 @@ sys.path[:0] = [str(ROOT / p) for p in ("vision/src", "analysis/src", "demo_test
 ]
 
 import uvicorn
+from pthoven_vision import live_coach
 from pthoven_vision.api import create_app
+from pthoven_vision.gemini import Gemini
 from coach_lab import add_routes
 
 
@@ -22,6 +24,10 @@ def app():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8780)
+    parser.add_argument("--gemini", action="store_true", help="send practice scores to Gemini for coaching")
     args = parser.parse_args()
+    if args.gemini:
+        live_coach.gemini = Gemini.from_env()
+        print(f"코치 · {live_coach.gemini.model}", flush=True)
     print(f"Pthoven · http://127.0.0.1:{args.port}/motion-lab.html?mode=pair", flush=True)
     uvicorn.run(app(), host="127.0.0.1", port=args.port, access_log=False)

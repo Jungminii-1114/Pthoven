@@ -1,6 +1,7 @@
 """Local coordinator from a persisted DH score through SE's tool loop and back."""
 
 from contextlib import closing
+from functools import partial
 import logging
 import time
 from uuid import uuid4
@@ -14,6 +15,7 @@ from pthoven_analysis.storage import PracticeStore
 from .analysis_adapter import adapt_analysis_input
 from .coaching import CoachRuntime, ToolRegistry, dump, run_b04
 from .coaching_contracts import ActionPolicy, LiveControlState, RunPolicy
+from .gemini import GeminiError
 from .practice_commands import CommandJournal, CommandContext, run_b05, reconcile_intervention
 from .reassessment import ReviewInbox, receive_reassessment
 from .snapshot_store import JsonlSnapshotStore
@@ -22,10 +24,25 @@ from .tools import SnapshotTools
 log = logging.getLogger(__name__)
 TEMPOS = (50, 60, 66, 72)
 TTL = 90000
+TIMING_MS = 150
+gemini = None  # run_pthoven.py --gemini sets this. None keeps every result on this machine.
 
 
-def local_policy(payload, **_):
-    """Offline model adapter. Ask for actual segment evidence before proposing a change."""
+def tempo_moves(bpm, reviewed):
+    """The tempo each move leads to. Never speed up again right after a change."""
+    moves = dict(
+        keep=bpm,
+        slower=max((b for b in TEMPOS if bpm - 10 <= b < bpm), default=None),
+        faster=None if reviewed else min((b for b in TEMPOS if bpm < b <= bpm + 10), default=None),
+    )
+    return {k: v for k, v in moves.items() if v is not None}
+
+
+def local_policy(payload, choice=None, **_):
+    """Model adapter. Ask for actual segment evidence before proposing a change.
+
+    choice is Gemini's answer from Coach.choose. Without it the local rules decide.
+    """
     s = payload["context"]["snapshot"]
     cfg = s["actual_config"]
     results = payload["tool_results"]
@@ -50,17 +67,20 @@ def local_policy(payload, **_):
     target = bpm
     unknown = s["observation_status"] == "hold_required" or m["unknown_note_count"] > 0
     reviewed = any(e["kind"] == "reassessment_event" for e in payload["context"]["evidence"])
-    if unknown:
+    moves = tempo_moves(bpm, reviewed)
+    if choice:
+        target, reason = choice["bpm"], choice["message"]
+    elif unknown:
         reason = "판정이 어려운 구간이 있어요. 손 전체가 보이게 하고 같은 속도로 다시 해보세요."
     elif m["wrong_note_count"] + m["missed_note_count"] + m["extra_note_count"]:
-        target = max((b for b in TEMPOS if bpm - 10 <= b < bpm), default=bpm)
+        target = moves.get("slower", bpm)
         reason = "놓친 음이나 다른 입력이 있었어요. 한 음씩 제자리로 돌아오는 데 집중해 보세요."
-    elif m["timing_mae_ms"] is not None and m["timing_mae_ms"] > 150:
+    elif m["timing_mae_ms"] is not None and m["timing_mae_ms"] > TIMING_MS:
         reason = "음은 맞았지만 박자와 차이가 있었어요. 같은 속도로 타이밍을 맞춰 보세요."
     elif reviewed:
         reason = "이번에는 기대 음을 모두 찾았어요. 바꾼 템포에서 한 번 더 연습해 보세요."
     else:
-        target = min((b for b in TEMPOS if bpm < b <= bpm + 10), default=bpm)
+        target = moves.get("faster", bpm)
         reason = "기대 음을 모두 찾았어요. 다음에도 일정한 간격을 유지해 보세요."
     if target != bpm and len(results) == 1:
         return dict(
@@ -74,7 +94,7 @@ def local_policy(payload, **_):
     ]
     ref = segment["evidence_ref"]
     return dict(
-        tokens_used=0,
+        tokens_used=choice["tokens"] if choice else 0,
         plan=dict(
             decision_id="plan-" + s["attempt_id"],
             snapshot_ref=s["snapshot_id"],
@@ -237,7 +257,35 @@ class Coach:
         c.actual_config.config_version = record["actual_versions"]["config_version"]
         self.pending = None
 
-    def finish(self, attempt):
+    def choose(self, attempt, score):
+        """Ask Gemini. Call without the session lock: waiting under it stalls the camera watchdog."""
+        # Unknown notes are not mistakes. The local rule already asks for a better view of the hand.
+        if gemini is None or score["counts"]["unknown"]:
+            return None
+        reviewed = bool(attempt.get("applied"))
+        moves = tempo_moves(score["bpm"], reviewed)
+        # Send the judgment, not the ms: given -35 ms, Gemini called a clean attempt too fast.
+        ms = score["mean_signed_error_ms"]
+        timing = None if ms is None else "on_time" if abs(ms) <= TIMING_MS else "early" if ms < 0 else "late"
+        facts = dict(
+            bpm=score["bpm"],
+            counts=score["counts"],
+            timing=timing,
+            mistakes=[
+                dict(position=i, **{k: n[k] for k in ("expected_key", "observed_key", "classification")})
+                for i, n in enumerate(score["notes"], 1)
+                if n["classification"] != "matched"
+            ],
+            after_tempo_change=reviewed,
+        )
+        try:
+            move, message, tokens = gemini(facts, moves)
+        except GeminiError as exc:
+            log.warning("Gemini, using local rules: %s", exc)
+            return dict(failed=True)
+        return dict(bpm=moves[move], message=message, tokens=tokens, model=gemini.model)
+
+    def finish(self, attempt, choice=None):
         c = attempt["context"]
         s = self.store.get_snapshot("snapshot:" + c.attempt_id, session_id=c.session_id)
         self.pending = None
@@ -254,13 +302,13 @@ class Coach:
             log.exception("B-07")
             out["errors"].append("보고서 생성 보류")
         try:
-            out.update(self.plan(s, out.get("comparison")))
+            out.update(self.plan(s, out.get("comparison"), choice))
         except Exception:
             log.exception("B-04/B-05")
             out["errors"].append("코칭 보류 · 템포를 직접 선택하세요.")
         return out
 
-    def plan(self, source, comparison):
+    def plan(self, source, comparison, choice=None):
         self.end = source.end_ms
         raw = source.model_dump(mode="json")
         data = adapt_analysis_input(
@@ -286,6 +334,13 @@ class Coach:
             user_resume_requested=False,
             finish_authorized=False,
         )
+        profile = {"model_id": "local-policy", "revision": "v1"}
+        if choice and choice.get("failed"):
+            profile["fallback_from"] = gemini.model
+        elif choice and s.observation_status != "hold_required":
+            profile = {"model_id": choice["model"], "revision": "v1"}
+        if profile["model_id"] == "local-policy":
+            choice = None
         tools = SnapshotTools(self.reader, lambda: live).tools()
         self.ctx = ctx = CoachRuntime(
             snapshot=s,
@@ -293,8 +348,8 @@ class Coach:
             evidence=data.evidence,
             history=[],
             registry=ToolRegistry.with_stage_tools(tools),
-            model=local_policy,
-            model_profile={"model_id": "local-policy", "revision": "v1"},
+            model=partial(local_policy, choice=choice),
+            model_profile=profile,
             current_state=lambda: live,
             quality_hold=lambda: setattr(live, "calibration_valid", False),
             run_policy=RunPolicy(
@@ -303,7 +358,7 @@ class Coach:
                 max_runs=1,
                 max_model_calls=3,
                 max_tool_calls=4,
-                max_tokens=1000,
+                max_tokens=10000,
                 max_context_bytes=250000,
                 max_tool_result_bytes=50000,
                 total_time_ms=5000,

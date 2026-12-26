@@ -5,9 +5,12 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from fastapi import FastAPI
 from coach_lab import PATTERN, LEAD, add_routes
+from pthoven_vision import live_coach
+from pthoven_vision.gemini import GeminiError
 from test_pair_sequence import hand
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -88,6 +91,46 @@ class LiveDrillTests(unittest.TestCase):
         self.assertNotIn("comparison", retry["coach"])
         self.assertFalse(retry["coach"]["errors"])
         self.assertIn("command", retry["coach"])
+
+    def drill(self, reply, pattern=PATTERN, **kw):
+        calls = []
+
+        def gemini(facts, moves):
+            calls.append((facts, moves))
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        gemini.model = "gemini-test"
+        with patch.object(live_coach, "gemini", gemini):
+            self.send(action="pair_begin", step="test", guided=True, bpm=60)
+            coach = self.frames(pattern, 60, LEAD, **kw)["score"]["coach"]
+        self.assertFalse(coach["errors"])
+        return coach, calls
+
+    def test_gemini_choice_is_proposed(self):
+        # The local rules would speed up after a clean run, so slower can only come from Gemini.
+        coach, calls = self.drill(("slower", "천천히 한 번 더 해보세요.", 900))
+        self.assertEqual(coach["message"], "천천히 한 번 더 해보세요.")
+        self.assertEqual(coach["profile"]["model_id"], "gemini-test")
+        self.assertEqual(coach["command"]["ticket"]["change_set"][0]["arguments"]["bpm"], 50)
+        facts, moves = calls[0]
+        self.assertEqual(moves, dict(keep=60, slower=50, faster=66))
+        self.assertEqual(facts["timing"], "on_time")
+        self.assertNotIn("attempt-", json.dumps(facts))
+
+    def test_gemini_failure_uses_local_rules(self):
+        with self.assertLogs("pthoven_vision.live_coach", "WARNING"):
+            coach, _ = self.drill(GeminiError("HTTP 429"))
+        self.assertEqual(coach["profile"]["model_id"], "local-policy")
+        self.assertEqual(coach["profile"]["fallback_from"], "gemini-test")
+        self.assertEqual(coach["command"]["ticket"]["change_set"][0]["arguments"]["bpm"], 66)
+
+    def test_unknown_notes_are_not_sent_to_gemini(self):
+        coach, calls = self.drill(("slower", "x", 1), [], lost=True)
+        self.assertEqual(calls, [])
+        self.assertEqual(coach["profile"]["model_id"], "local-policy")
+        self.assertNotIn("command", coach)
 
     def test_missing_hand(self):
         self.send(action="pair_begin", step="test", guided=True, bpm=60)

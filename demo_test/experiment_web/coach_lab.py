@@ -138,7 +138,7 @@ class Drill:
     def finish(self):
         score = scoring.score_attempt(self, self.attempt, self.scored + 1, self.coach.root.parent)
         self.scored += 1
-        score["coach"] = self.coach.finish(self.attempt)
+        score["coach"] = self.coach.finish(self.attempt, self.coach.choose(self.attempt, score))
         return score
 
 

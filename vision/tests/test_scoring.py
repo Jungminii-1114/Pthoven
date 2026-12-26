@@ -1,11 +1,14 @@
 """연습 시도 API: 화면 가이드 시작부터 B-03 점수까지. 합성 손으로 논리만 확인한다."""
 from pathlib import Path
 import tempfile
+import threading
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 import test_b02
+from pthoven_vision import live_coach
 from pthoven_vision.api import PREFIX, create_app
 from pthoven_vision.scoring import SONGS, load_chart
 from test_b03_handoff import CYCLE
@@ -58,6 +61,27 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(len((self.records / f"{self.f.sid}.jsonl").read_text().splitlines()), 1)
         exported = self.post("/exports").json()["data"]["attempts"]
         self.assertEqual((len(exported), exported[0]["score"]), (1, score))
+
+    def test_waiting_for_gemini_does_not_block_camera_frames(self):
+        aid = self.open().json()["data"]["attempt"]["attempt_id"]
+        self.play()
+        free = []
+
+        def gemini(facts, moves):
+            def frame():
+                free.append(self.f.s.lock.acquire(timeout=1))
+                if free[0]:
+                    self.f.s.lock.release()
+            thread = threading.Thread(target=frame)
+            thread.start()
+            thread.join()
+            return "keep", "같은 속도로 한 번 더 해보세요.", 10
+
+        gemini.model = "gemini-test"
+        with patch.object(live_coach, "gemini", gemini):
+            coach = self.post(f"/attempts/{aid}/score").json()["data"]["score"]["coach"]
+        self.assertEqual(free, [True])
+        self.assertEqual(coach["profile"]["model_id"], "gemini-test")
 
     def test_attempts_scored_out_of_order_are_both_saved(self):
         first = self.open().json()["data"]["attempt"]["attempt_id"]
