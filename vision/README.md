@@ -189,3 +189,5 @@ node --test vision/tests/test_practice_command.mjs
 macOS의 제한된 실행 환경에서는 CPU 추론을 선택해도 MediaPipe 전처리 그래픽 서비스가 필요할 수 있다. 그래픽 서비스 접근이 차단되면 준비 오류를 반환하고 프리뷰는 유지한다. 모델은 별도 프로세스에서 실행하므로 네이티브 SDK 실패가 서버를 종료시키지 않는다. 일반 로그인 세션의 터미널에서 위 서버 명령으로 실행한다.
 
 `PTHOVEN_MODEL_PATH`로 모델 경로를 지정할 수 있지만 고정 SHA256 검사는 유지한다. 모델 파일·가상환경·원본 관절 기록은 Git에서 제외한다.
+
+연습 후 상세 분석 레포트: [docs/2026-12-26-detailed-report.md](docs/2026-12-26-detailed-report.md)

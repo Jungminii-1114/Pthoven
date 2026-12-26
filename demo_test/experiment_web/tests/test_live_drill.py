@@ -8,8 +8,10 @@ import unittest
 from unittest.mock import patch
 
 from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from coach_lab import PATTERN, LEAD, add_routes
-from pthoven_vision import live_coach
+from pthoven_vision import live_coach, session_report
+from pthoven_vision.api import create_app
 from pthoven_vision.gemini import GeminiError
 from test_pair_sequence import hand
 
@@ -20,6 +22,7 @@ class LiveDrillTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
+        self.folder = folder.name
         app = FastAPI()
         add_routes(app, Path(folder.name))
         self.motion = next(r.endpoint for r in app.routes if r.path == "/motion")
@@ -51,6 +54,13 @@ class LiveDrillTests(unittest.TestCase):
                 return out
         self.fail("Test timed out")
 
+    def test_drill_is_the_first_screen(self):
+        client = TestClient(create_app(extra_routes=add_routes))
+        page = client.get("/")
+        self.assertEqual(str(page.url), "http://testserver/motion-lab.html?mode=pair")
+        self.assertIn('href="/index.html"', page.text)
+        self.assertIn("연습곡 가이드", client.get("/index.html").text)
+
     def test_tempo_reassessment(self):
         self.send(action="pair_begin", step="test", guided=True, bpm=60)
         score = self.frames(PATTERN, 60, LEAD)["score"]
@@ -80,6 +90,10 @@ class LiveDrillTests(unittest.TestCase):
         self.assertFalse(score["coach"]["errors"])
         self.assertIn("reassessment_event", score["coach"]["comparison"])
         self.assertEqual(score["coach"]["action"], "keep_current")
+        _, _, session, attempt = score["coach"]["detail_url"].split("/")
+        data = session_report.load(self.folder, session, attempt)
+        self.assertEqual([a["bpm"] for a in data["attempts"]], [60, 66])
+        self.assertTrue(data["coach"][0]["linked"])
 
     def test_chord_missing_one_pad(self):
         self.send(action="pair_begin", step="test", guided=True, bpm=60)

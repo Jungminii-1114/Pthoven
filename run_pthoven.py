@@ -29,5 +29,5 @@ if __name__ == "__main__":
     if args.gemini:
         live_coach.gemini = Gemini.from_env()
         print(f"코치 · {live_coach.gemini.model}", flush=True)
-    print(f"Pthoven · http://127.0.0.1:{args.port}/motion-lab.html?mode=pair", flush=True)
+    print(f"Pthoven · http://127.0.0.1:{args.port}/", flush=True)
     uvicorn.run(app(), host="127.0.0.1", port=args.port, access_log=False)

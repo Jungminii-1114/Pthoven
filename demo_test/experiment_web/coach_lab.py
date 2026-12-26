@@ -5,7 +5,7 @@ from threading import Lock
 from uuid import uuid4
 
 import cv2
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pthoven_vision import scoring
 from pthoven_vision.live_coach import Coach, TEMPOS
 from motion_lab import dispatch
@@ -153,6 +153,11 @@ def add_routes(app, records):
 
     for name in ("motion-lab.html", "motion-lab.mjs", "camera-session.mjs", "tap-live-diagnostics.mjs"):
         app.add_api_route("/" + name, asset(name), methods=["GET"], name=name)
+
+    @app.get("/", include_in_schema=False)
+    def home():
+        """The drill is the main screen. The song guide stays at /index.html."""
+        return RedirectResponse("/motion-lab.html?mode=pair")
 
     @app.get("/api/health")
     def health():
