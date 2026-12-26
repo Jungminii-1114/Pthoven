@@ -22,7 +22,7 @@ from .tracker import TrackerManager, decode_image
 PREFIX = "/api/vision/v1"
 
 
-def create_app(engine=None, tracker=None):
+def create_app(engine=None, tracker=None, extra_routes=None):
     engine, tracker = engine or B01(), tracker or TrackerManager()
     cache = {}
     mutation_lock = threading.RLock()
@@ -231,6 +231,8 @@ def create_app(engine=None, tracker=None):
     root = Path(__file__).resolve().parents[2] / "web"
     if not root.is_dir():
         root = Path(sys.prefix) / "share/pthoven-vision/web"
+    if extra_routes:
+        extra_routes(app, engine.records)
     app.mount("/", StaticFiles(directory=root, html=True), name="web")
     return app
 

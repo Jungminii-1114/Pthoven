@@ -72,6 +72,16 @@ class CommandJournal:
                     return copy.deepcopy(record.actual_values)
             return None
 
+    def retire_unclaimed(self, session_id):
+        """A new attempt has started without the reserved ID. Preserve uncertainty.
+
+        Only the live coordinator owns attempt IDs. A skipped offer must neither
+        block future proposals nor be interpreted as an acknowledged change.
+        """
+        with self.lock, self.db:
+            self.db.execute("UPDATE commands SET lifecycle='unresolved' "
+                            "WHERE session_id=? AND lifecycle='queued'", (session_id,))
+
     def pending_tickets(self):
         with self.lock:
             return [CommandTicket.model_validate_json(row[0]) for row in self.db.execute(

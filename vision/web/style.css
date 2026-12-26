@@ -7,3 +7,9 @@
 .practice-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.practice-card select{width:100%}.practice-card .quality-status{margin:10px 0}.practice-credit{margin-top:10px;font-size:10px;overflow-wrap:anywhere}
 .practice-score{margin:8px 0 12px;padding-left:28px;font-size:13px;line-height:1.7}.practice-score .missed,.practice-score .wrong{color:#b3261e}.practice-score .unknown{color:#6b7280}
 .rest-gap,#rest-gap{color:#a0522d;font-size:12px;height:auto}#rest-gap.good{color:#2f7d4f}
+
+#coach{margin:14px 0;padding:16px;background:#edf8f3;border:1px solid #b5d8cc;border-radius:16px;font-size:14px}
+#coach summary{cursor:pointer;font-weight:bold;margin:12px 0}
+#coach p{margin:8px 0;line-height:1.55;overflow-wrap:anywhere}
+#lab-link{color:#226658;font-weight:700}
+@media(max-width:720px){#lab-link{font-size:11px}.app-header{gap:9px}}

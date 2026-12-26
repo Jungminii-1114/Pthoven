@@ -81,6 +81,7 @@ class AttemptRequest(EpochRequest):
     song_id: Text
     bpm: Annotated[FiniteFloat, Field(ge=30, le=90, strict=True)]
     guide_t0_ms: Number
+    coach_ack: dict | None = None
 
 
 class B01Error(Exception):

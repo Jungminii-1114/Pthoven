@@ -989,6 +989,11 @@
   function setupPractice() {
     const lib = globalThis.PthovenPractice;
     if (!lib) return;
+    if (globalThis.PthovenCoach) {
+      practice.coach = globalThis.PthovenCoach($("coach"), $("practice-bpm"), () => performance.now());
+      $("practice-song").addEventListener("change", practice.coach.clear);
+      fetch("/api/health").then(r=>r.ok && r.json()).then(data=>{ if(data?.drill) $("lab-link").hidden=false; }).catch(()=>{});
+    }
     practice.guide = lib.createGuide({ canvas: $("practice-overlay"), keyboard: $("keyboard-guide"), onChange: (snap) => { renderPractice(snap); if (snap.state === "finished") void scorePractice(); } });
     void loadSongs();
   }
@@ -1023,19 +1028,24 @@
     try {
       const chart = await loadChart($("practice-song").value);
       practice.attempt = null;
+      const coachAck = practice.coach?.take();
       practice.guide.start(chart, Number($("practice-bpm").value));
       const running = state.session?.lifecycle_phase === "running";
-      if (running) await openAttempt(practice.guide.run);
+      if (running) await openAttempt(practice.guide.run, coachAck);
+      if (practice.attempt?.error) {
+        notice("채점 연결 보류 · " + practice.attempt.error, "warn");
+        return;
+      }
       notice(running ? "가이드를 시작했습니다. 타일이 건반 윗변에 닿을 때 그 건반 위에서 손가락을 들었다 내리세요." : "가이드만 시작했습니다. 입력을 함께 기록하려면 7번 입력 점검을 먼저 시작하세요.", "good");
     } catch (error) { failure(error, "가이드를 시작하지 못했습니다. "); }
     finally { practice.loading = false; renderPractice(); }
   }
 
-  async function openAttempt(run) {
+  async function openAttempt(run, coachAck) {
     const attempt = practice.attempt = { ctx: context(), id: null, score: null, error: null };
     try {
       const result = await request(`${sessionPath()}/attempts`, { method: "POST", body: { command_epoch: attempt.ctx.epoch,
-        clock_id: clockId, song_id: run.chart.id, bpm: run.bpm, guide_t0_ms: run.t0 } });
+        clock_id: clockId, song_id: run.chart.id, bpm: run.bpm, guide_t0_ms: run.t0, coach_ack: coachAck } });
       attempt.id = result.data.attempt.attempt_id;
     } catch (error) { attempt.error = error.message; } // 채점을 못 해도 가이드와 입력은 계속한다.
   }
@@ -1048,6 +1058,8 @@
       if (!current(attempt.ctx)) throw new Error("연습 도중 입력이 중단되었습니다.");
       const result = await request(`${sessionPath()}/attempts/${attempt.id}/score`, { method: "POST", body: { command_epoch: attempt.ctx.epoch } });
       attempt.score = result.data.score; attempt.error = null;
+      if (practice.attempt === attempt && current(attempt.ctx) && $("practice-song").value === attempt.score.song_id)
+        practice.coach?.show(attempt.score);
     } catch (error) { attempt.error = error.message; }
     if (attempt === practice.attempt) renderPractice();
   }
@@ -1069,6 +1081,7 @@
     const song = practice.songs.find((item) => item.id === $("practice-song").value);
     $("practice-start").disabled = practice.loading || !song;
     $("practice-start").textContent = running ? "처음부터 다시" : "가이드 시작";
+    $("practice-bpm").disabled = $("practice-song").disabled = running || practice.loading;
     $("practice-stop").disabled = !running;
     $("practice-export").disabled = snap.state === "idle";
     status("practice-status", { idle: "곡 선택", running: "재생 중", finished: "완주", stopped: "정지" }[snap.state] || snap.state, running ? "good" : "");

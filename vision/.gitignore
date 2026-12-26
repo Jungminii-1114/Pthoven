@@ -19,3 +19,6 @@ examples/outputs/b04_b05_mixed/*
 !examples/outputs/b04_b05_mixed/README.md
 !examples/outputs/b04_b05_mixed.zip
 .DS_Store
+
+# Local worktrees may reuse a virtualenv via a symlink.
+/.venv

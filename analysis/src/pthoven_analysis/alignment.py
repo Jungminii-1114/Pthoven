@@ -488,6 +488,17 @@ def align_virtual_events(
             if item.evaluation_window.contains(event.t_ms)
         ]
 
+        # Opt-in for two-pad exercises only. Both pads can fire on a single
+        # frame. Keep repeated candidates on one pad ambiguous. Never move
+        # timestamps or turn an unseen target into a correct note.
+        if policy_version == "paired-keys-window250.v1" and (
+            len({event.virtual_key for event in matches}) > 1
+            or any(other.target.note_index != index
+                   and other.target.expected_onset_ms == item.target.expected_onset_ms
+                   for other in targets)
+        ):
+            matches = [event for event in matches if event.virtual_key == item.target.virtual_key]
+
         candidates[index] = matches
 
         for event in matches:

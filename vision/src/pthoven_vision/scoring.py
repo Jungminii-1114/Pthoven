@@ -26,8 +26,9 @@ def load_chart(song_id):
     return json.loads((SONGS / song["file"]).read_text(encoding="utf-8"))
 
 
-def open_attempt(run, *, song_id, bpm, guide_t0_ms):
-    notes, quarter_ms = load_chart(song_id)["notes"], 60000 / bpm
+def open_attempt(run, *, song_id, bpm, guide_t0_ms, chart=None):
+    chart = chart or load_chart(song_id)
+    notes, quarter_ms = chart["notes"], 60000 / bpm
     last = notes[-1]
     end = guide_t0_ms + max((last["onset_quarter"] + last["duration_quarter"]) * quarter_ms,
                             last["onset_quarter"] * quarter_ms + WINDOW_MS)
@@ -38,12 +39,12 @@ def open_attempt(run, *, song_id, bpm, guide_t0_ms):
         geometry_version=run.geometry_version, command_epoch=run.epoch,
         actual_config=dict(bpm=float(bpm), start_index=0, end_index=len(notes) - 1, hint_level=0,
                            config_version=run.config_version))
-    return {"context": context, "guide_t0_ms": float(guide_t0_ms), "score": None}
+    return {"chart": chart, "context": context, "guide_t0_ms": float(guide_t0_ms), "score": None}
 
 
 def score_attempt(run, attempt, state_version, records=RECORDS):
     context, t0 = attempt["context"], attempt["guide_t0_ms"]
-    chart, quarter_ms = load_chart(context.exercise_ref), 60000 / context.actual_config.bpm
+    chart, quarter_ms = attempt["chart"], 60000 / context.actual_config.bpm
     inputs = convert_input_run(run.export(), context)
     onsets = [t0 + note["onset_quarter"] * quarter_ms for note in chart["notes"]]
     request = B03Request(
@@ -59,10 +60,11 @@ def score_attempt(run, attempt, state_version, records=RECORDS):
             evaluation_windows={i: dict(start_ms=max(context.start_ms, onset - WINDOW_MS),
                                         end_ms=min(context.end_ms, math.nextafter(onset + WINDOW_MS, math.inf)))
                                 for i, onset in enumerate(onsets)},
-            alignment_policy_version=POLICY,
+            alignment_policy_version=chart.get("alignment_policy", POLICY),
             timing_policy=TimingPolicy(policy_version="raw-t-ms.v1", time_field="t_ms", offset_policy="none", offset_ms=0.0)),
         snapshot_id=f"snapshot:{context.attempt_id}", state_version=state_version,
-        actual_config_ref=f"config:{context.attempt_id}", previous_snapshot_ref=None, intervention_refs=[])
+        actual_config_ref=f"config:{context.attempt_id}", previous_snapshot_ref=attempt["applied"][1].snapshot_id if attempt.get("applied") else None,
+        intervention_refs=[attempt["applied"][0]["intervention_id"]] if attempt.get("applied") else [])
     records.mkdir(parents=True, exist_ok=True)
     outcome = run_b03(request, context, PracticeStore(records / f"{context.session_id}.jsonl"))
     if outcome.data is None:

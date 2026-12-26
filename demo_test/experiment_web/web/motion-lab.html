@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pthoven · Palm Motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1115;color:#eff3f5;font:15px/1.55 system-ui,sans-serif;word-break:keep-all}
+#stage,video,#overlay{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+#stage{background:radial-gradient(ellipse at 38% 48%,#22343c,transparent 62%)}
+header,aside,#cue{position:fixed;background:#101b21f2;border:1px solid #ffffff21;box-shadow:0 12px 48px #0003;border-radius:20px;padding:20px}
+header{top:22px;left:22px;font-weight:700;padding:12px 18px;display:flex;align-items:center;gap:13px}
+b,small{color:#83ebcb}small{font-weight:700;letter-spacing:2px}
+aside{top:22px;right:22px;width:min(342px,calc(100% - 44px));max-height:calc(100dvh - 44px);overflow:auto}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+section{border-top:1px solid #ffffff1c;margin-top:16px;padding-top:14px}
+button,select{font:inherit;padding:9px 11px;background:#26363e;color:inherit;border:1px solid #ffffff26;border-radius:10px;cursor:pointer;min-width:0;max-width:100%}
+button:hover:enabled{border-color:#83ebcb}button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],.primary{background:#86e7c9;color:#09221e;font-weight:700}
+.row{display:flex;gap:7px;margin-top:8px}.row>*{flex:1}
+#device,#learn,#test{width:100%;margin-top:9px}
+p{font-size:14px;color:#b9cbd1;margin:8px 0 0}
+#cue{left:clamp(22px,4vw,78px);bottom:5vh;width:min(490px,calc(100vw - 424px));padding:22px;pointer-events:none}
+h1{margin:6px 0;font-size:clamp(20px,2.3vw,32px);line-height:1.3}
+#count{font:700 38px/1.2 system-ui;color:#83ebcb}
+#bar{height:4px;background:#384950;border-radius:5px;overflow:hidden;margin-top:16px}
+#progress{height:100%;width:0;background:#83ebcb}#detail{min-height:44px;font-variant-numeric:tabular-nums}
+@media(max-width:820px){header{display:none}#cue{left:12px;bottom:12px;width:calc(100% - 24px);padding:12px}aside{top:12px;right:12px;max-height:calc(100dvh - 194px)}}
+#multiBox{float:right;font-size:14px;color:#83ebcb;cursor:pointer}
+input[type=checkbox]{accent-color:#83ebcb;vertical-align:middle}
+#profiles,#breakdown{display:flex;gap:6px;flex-wrap:wrap}
+#profiles button,#breakdown span{font-size:13px;background:#1d3436;border:1px solid #567773;color:#bff6df;padding:4px 8px;margin-top:8px;border-radius:8px}
+#profiles button:hover{border-color:#edc179}
+#breakdown span{font-variant-numeric:tabular-nums}
+#breakdown span.hit{background:#83ebcb;color:#09221e}
+#breakdown span.low{color:#ffce72}
+@media(max-width:820px){aside:has(#multi:checked){max-height:calc(100dvh - 290px)}}
+#exportBox{pointer-events:auto;border-top:1px solid #ffffff24;padding-top:10px;margin-top:12px}
+#exportBox p{margin:0 0 6px;font-size:13px}
+#exportBox input{min-width:0;flex:1 1 145px;background:#10181c;border:1px solid #51666c;padding:9px;border-radius:9px;color:white;font:inherit;font-size:13px}
+#exportBox .row{flex-wrap:wrap}
+#exportBox button{flex:0 0 auto;font-size:14px}
+#cue:has(#exportBox:not([hidden])){max-height:85dvh;overflow:auto;pointer-events:auto}
+#engine{display:flex;background:#0c151a;border-radius:12px;padding:4px;margin-top:12px;gap:3px}
+#engine[hidden],#multiBox[hidden],#finger[hidden],#pairSteps[hidden]{display:none}
+#engine button,#pairSteps button{flex:1;font-size:13px;padding:8px 4px}
+#engine button:not([aria-pressed=true]){border-color:transparent;background:transparent}
+#pairSteps button.done:not([aria-pressed=true]){color:#85e9cc;border-color:#407168}
+#pairSteps button[aria-pressed=true]{background:#ffcf80}
+#pairSteps button:disabled{opacity:.75}
+#pairSteps{gap:5px}
+#coach{margin-top:12px;padding:14px;background:#192c31;border-radius:14px;border:1px solid #345055}
+#songs{float:right;position:relative;z-index:1;font-size:13px;padding:3px 0}
+#coach strong,#songs{color:#86e7c9}#coach summary{font-size:14px;margin:12px 0}#coach p{overflow-wrap:anywhere}
+#coach button{margin-top:10px;font-size:14px}#drill{border:1px solid #496465;border-radius:12px;padding:10px;margin-top:10px}
+#drill select{font-size:13px;padding:5px}#drill label{font-weight:700}#beats{display:flex;gap:5px;margin-top:12px}
+#beats span{flex:1;font-weight:700;text-align:center;background:#21363f;border-radius:9px;padding:8px 0;color:#91a5b0;font-size:14px}
+#beats span.next{background:#ffce72;color:#1a2124}#beats span.hit{background:#86e7c9;color:#09221e}
+#beats:empty{display:none}
+@media(max-width:820px){
+  aside{width:calc(100% - 24px);padding:14px;max-height:calc(100dvh - 244px)}
+  aside:has(~ #cue #exportBox:not([hidden])){max-height:32dvh}
+  #cue:has(#exportBox:not([hidden])){max-height:calc(68dvh - 32px)}
+  #cue #count{font-size:24px}
+  #cue #detail{min-height:0}
+  #cue #beats span{font-size:12px}
+}
+</style></head>
+<body>
+<div id="stage"><video muted playsinline autoplay></video><canvas id="overlay"></canvas></div>
+<header><small>PTHOVEN</small> Palm Motion</header>
+<aside><a id="songs" hidden href="/">연습곡 가이드 ↗</a><details open><summary>입력 설정</summary>
+<section>카메라
+<select id="device" aria-label="카메라 장치"><option value="">기본 카메라</option></select>
+<div class="row"><button id="connect" class="primary">연결</button><button id="refresh">다시 찾기</button><button id="stop">종료</button></div>
+<div class="row"><button id="mirror" aria-pressed="false">좌우 반전</button><button id="flip" aria-pressed="false">상하 반전</button></div>
+<p id="camera">iPhone이 목록에 없으면 먼저 카메라를 연결한 뒤 다시 찾아보세요.</p></section>
+<div id="engine" hidden role="group" aria-label="판정 모델">
+<button id="legacy" aria-pressed="true">Palm Motion</button>
+<button id="sequence" aria-pressed="false">검지·중지 시계열</button></div>
+<section>추적 대상<label id="multiBox" hidden><input type="checkbox" id="multi"> 여러 손가락</label>
+<div class="row"><select id="hand" aria-label="손"><option value="Right">오른손</option><option value="Left">왼손</option></select>
+<select id="finger" aria-label="손가락"><option value="thumb">엄지</option><option value="index" selected>검지</option><option value="middle">중지</option><option value="ring">약지</option><option value="pinky">소지</option></select></div>
+<div id="pairSteps" class="row" hidden>
+<button data-step="index">① 검지</button><button data-step="middle">② 중지</button><button data-step="both">③ 함께</button>
+</div>
+<div id="profiles"></div><p id="tracking">카메라 연결 대기</p></section>
+<section><button id="learn" class="primary" disabled>1　시범으로 학습 · 6.5초</button>
+<div id="drill" hidden><div class="row"><label><input id="guided" type="checkbox"> 코치 연습</label><select aria-label="연습 템포" id="tempo"></select></div>
+<p>노란 칸이 민트색으로 바뀔 때 손가락을 내리세요. 6박 중 두 번은 함께 쳐요.</p></div>
+<button id="test" disabled>2　타건 테스트 · 10초</button>
+<p id="hint">노란 원이 목표 손끝에 있는지 확인하세요. 시범과 테스트 모두 처음에는 손을 내려놓고 안내를 기다리세요.</p>
+<p id="saveHelp">테스트 후 손 좌표와 판정 결과를 JSON으로 저장할 수 있어요. 영상은 포함하지 않아요. 카메라를 바꾸거나 종료하면 학습값이 지워져요.</p></section>
+</details></aside>
+<div id="cue"><small id="mode">PALM MOTION　/　01</small><h1 id="title">카메라를 연결하세요</h1>
+<div><span id="count">0</span>　타건 후보</div>
+<div id="beats"></div><div id="breakdown"></div><p id="detail">책상 위에 손 전체가 보이도록 위에서 비춰 주세요. 실제 접촉 여부는 확인할 수 없어요.</p>
+<div id="bar"><div id="progress"></div></div>
+<div id="coach" hidden aria-live="polite"></div>
+<div id="exportBox" hidden>
+<p id="fileInfo"></p>
+<div class="row"><input id="actual" maxlength="180" placeholder="선택 · 검지와 중지 함께 10회" aria-label="실제 동작 및 횟수 메모"><button id="download" class="primary">진단 JSON 저장</button></div>
+</div></div>
+<script type="module" src="/motion-lab.mjs"></script>
+</body></html>

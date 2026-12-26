@@ -5,6 +5,8 @@ for freshness; it is never substituted for an observation timestamp.
 """
 from __future__ import annotations
 
+from .live_coach import Coach
+
 from collections import deque
 from dataclasses import dataclass, field
 import copy
@@ -132,7 +134,7 @@ class Session:
 
     def context(self):
         return {"schema_version": "b01.v1", "session_id": self.session_id,
-                **self.request.model_dump(), "lifecycle_phase": self.phase, "config_version": 1,
+                **self.request.model_dump(), "lifecycle_phase": self.phase, "config_version": self.run.config_version if self.run else 1,
                 "command_epoch": self.epoch, "geometry_version": self.geometry_version,
                 "calibration_version": self.calibration_version, "device_state": copy.deepcopy(self.device),
                 "baseline_ref": self.baseline_ref, "calibrated_fingers": list(self.templates),
@@ -641,7 +643,11 @@ class B01:
             if s.last_t_ms is not None and data.guide_t0_ms <= s.last_t_ms:
                 raise B01Error("ATTEMPT_IN_PAST", "이미 지난 시각에서 연습을 시작할 수 없습니다.", 422)
             attempt = scoring.open_attempt(s.run, song_id=data.song_id, bpm=data.bpm, guide_t0_ms=data.guide_t0_ms)
+            if not hasattr(s.run, "coach"):
+                s.run.coach = Coach(self.records, sid)
+            s.run.coach.apply(data.coach_ack, attempt)
             context = attempt["context"]
+            s.run.config_version = context.actual_config.config_version
             s.attempts[context.attempt_id] = attempt
             return result({"attempt": context.model_dump(mode="json")}, "attempt_started")
 
@@ -660,6 +666,8 @@ class B01:
                     raise B01Error("ATTEMPT_NOT_FINISHED", "연습이 아직 끝나지 않았습니다.")
                 attempt["score"] = scoring.score_attempt(s.run, attempt, s.scored + 1, self.records)
                 s.scored += 1
+                if aid == next(reversed(s.attempts)):
+                    attempt["score"]["coach"] = s.run.coach.finish(attempt)
             return result({"score": copy.deepcopy(attempt["score"])}, "attempt_scored")
 
     def close(self, sid, epoch):
