@@ -62,6 +62,7 @@ input[type=checkbox]{accent-color:#83ebcb;vertical-align:middle}
   #cue #detail{min-height:0}
   #cue #beats span{font-size:12px}
 }
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.8s}}
 </style></head>
 <body>
 <div id="stage"><video muted playsinline autoplay></video><canvas id="overlay"></canvas></div>

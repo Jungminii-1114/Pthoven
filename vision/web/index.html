@@ -3,20 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pthoven · Ver 1</title>
-  <style>body{background:#0c151a;color:white;font:16px/1.7 system-ui;margin:10vw}a{color:#86e7c9}</style>
+  <title>Pthoven · Meloria City</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;overflow:hidden;background:#fff;color:#111;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+    #city{position:fixed;left:0;bottom:0;width:100%;height:100%}
+    main{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:20dvh;text-align:center}
+    h1{margin:0;font-weight:300;font-size:clamp(14px,2vw,36px);letter-spacing:.48em;text-indent:.48em}
+    h1 img{display:block;width:min(49vw,88dvh);margin-top:.4em}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 40px;margin-top:4.5dvh}
+    a,button{min-height:44px;padding:8px 22px;border:1.5px solid #c9306c;border-radius:16px;background:#fff;color:#c9306c;font-family:inherit;font-size:clamp(14px,1.25vw,22px);font-weight:600;line-height:1.3;letter-spacing:.2em;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    a:hover,nav button:hover{background:#c9306c;color:#fff}
+    :focus-visible{outline:3px solid #1c1c4c;outline-offset:3px}
+    [hidden]{display:none!important}
+    #about{position:fixed;top:24px;right:24px;border-color:#444;color:#222;font-weight:400}
+    #status{margin:20px;max-width:34em;padding:0 12px;background:#fffd}
+    dialog{max-width:min(480px,90vw);padding:28px 32px;border:0;border-radius:20px;box-shadow:0 12px 60px #1c1c4c40}
+    dialog::backdrop{background:#fffc}
+    dialog h2{margin:0 0 8px;color:#1c1c4c}
+    dialog ol{padding-left:1.3em}
+    @media(orientation:portrait){#city{height:62%}h1 img{width:84vw}nav{flex-direction:column}}
+    @media(prefers-reduced-motion:no-preference){
+      @view-transition{navigation:auto}
+      ::view-transition-old(root),::view-transition-new(root){animation-duration:.8s}
+      #city{animation:soft 2.6s ease-out both}
+      h1{animation:soft 1.8s .7s ease-out both}
+      nav,#about{animation:soft 1.4s 1.5s ease-out both}
+      @keyframes soft{from{opacity:0;transform:translateY(14px)}}
+    }
+  </style>
 </head>
 <body>
-  <h1>Pthoven · Palm Motion</h1>
-  <p id="status">양손 연습실을 여는 중…</p>
-  <a id="v1" href="/motion-lab.html?mode=multi">Ver 1 · 양손</a>
+  <img id="city" src="title/city.svg" alt="">
+  <main>
+    <h1>WELCOME TO <img src="title/logo.svg" alt="Meloria City"></h1>
+    <nav>
+      <a id="start" href="/prologue.html">START GAME</a>
+      <button data-open="how">HOW TO PLAY</button>
+    </nav>
+    <p id="status" role="status"></p>
+  </main>
+  <button id="about" data-open="info">ABOUT</button>
+  <dialog id="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">게임 방법</h2>
+    <ol>
+      <li>카메라가 책상을 위에서 내려다보게 두고 연결해요.</li>
+      <li>손 전체가 화면에 보이게 책상 위에 올려요.</li>
+      <li>연습할 손가락을 고르고 6.5초 동안 시범을 보여 주세요.</li>
+      <li>타건 테스트를 눌러 10초 동안 연주해요.</li>
+    </ol>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">프토벤</h2>
+    <p>카메라로 손가락 움직임을 보고 피아노 연습을 돕는 가상 피아노 코치예요. 음악으로 살아가는 마을, 멜로리아 시티에서 연주를 시작해 보세요.</p>
+    <p>카메라 영상으로 추정한 결과라서 손가락이 실제로 닿았는지는 확인할 수 없어요.</p>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
   <script>
-    fetch('/api/health').then(r=>r.json()).then(data=>{
-      if (!data.multi) throw Error();
-      location.replace(document.getElementById('v1').href);
-    }).catch(()=>{
-      document.getElementById('v1').hidden=true;
-      document.getElementById('status').textContent='통합 서버에서 연습실을 열어 주세요. 프로젝트 루트에서 python run_pthoven.py 를 실행하세요.';
+    for (const button of document.querySelectorAll('[data-open]'))
+      button.onclick = () => document.getElementById(button.dataset.open).showModal();
+    // The Palm Motion page exists only on the integrated server.
+    fetch('/api/health').then(r=>r.json()).then(data=>{ if (!data.multi) throw Error(); }).catch(()=>{
+      document.getElementById('start').hidden=true;
+      document.getElementById('status').textContent='통합 서버에서 게임을 열어 주세요. 프로젝트 루트에서 python run_pthoven.py 를 실행하세요.';
     });
   </script>
 </body>

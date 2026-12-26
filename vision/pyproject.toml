@@ -19,4 +19,5 @@ pthoven-b01 = "pthoven_vision.api:main"
 where = ["src"]
 
 [tool.setuptools.data-files]
-"share/pthoven-vision/web" = ["web/index.html", "web/practice.js", "web/practice-command.js", "web/live-coach.js"]
+"share/pthoven-vision/web" = ["web/index.html", "web/prologue.html", "web/prologue-3d.mjs", "web/practice.js", "web/practice-command.js", "web/live-coach.js"]
+"share/pthoven-vision/web/title" = ["web/title/city.svg", "web/title/logo.svg", "web/title/town.svg"]
