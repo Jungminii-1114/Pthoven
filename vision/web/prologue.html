@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pthoven · 멜로리아 시티 이야기</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100dvh;overflow:hidden;cursor:pointer;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+    #town{position:fixed;inset:0;background:linear-gradient(#e8f4f8 60%,#dee8ba 60%);transition:filter 2.5s}
+    svg{position:absolute;left:0;bottom:0;width:100%;height:auto}
+    canvas{position:absolute;inset:0;width:100%;height:100%}
+    .three svg{visibility:hidden;transition:visibility 0s 1s}
+    .b{transform-origin:0 572px;transition:transform 1.8s cubic-bezier(.5,0,.2,1)}
+    #glow{opacity:0;transition:opacity 1.5s}
+    [data-scene="1"] .b,[data-scene="2"] .b{transform:translate(var(--x)) scale(.522)}
+    [data-scene="1"] #glow{opacity:1;transition-delay:.8s}
+    [data-scene="3"] #town{filter:grayscale(1) brightness(.87)}
+    #caption{position:fixed;left:0;right:0;bottom:7%;min-height:9.2%;display:flex;align-items:center;justify-content:center;gap:16px 40px;padding:12px 24px;background:#1a1c10a8;color:#fff;text-align:center}
+    #line{margin:0;font-size:clamp(17px,1.65vw,32px);font-weight:600}
+    #line span{display:block}
+    a,button{min-height:44px;padding:8px 22px;border:1.5px solid #c9306c;border-radius:16px;background:#fff;color:#c9306c;font:inherit;font-weight:600;letter-spacing:.08em;white-space:nowrap;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+    a:hover,button:hover{background:#c9306c;color:#fff}
+    a{position:fixed;top:24px;border-color:#444;color:#222;font-weight:400}
+    #skip{right:24px}
+    #view{left:24px}
+    :focus-visible{outline:3px solid #1c1c4c;outline-offset:3px}
+    @media(orientation:portrait){svg{bottom:26%}#caption{flex-direction:column;bottom:5%}#line span{display:inline}}
+    @media(prefers-reduced-motion:no-preference){
+      @view-transition{navigation:auto}
+      ::view-transition-old(root),::view-transition-new(root){animation-duration:.8s}
+      [data-scene="0"] .b{animation:beat .6s calc(1s + var(--i)*.08s) 6 ease-in-out}
+      #line,canvas{animation:soft .8s ease-out both}
+      @keyframes beat{50%{scale:1 1.045}}
+      @keyframes soft{from{opacity:0}}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body data-scene="0">
+  <div id="town" aria-hidden="true">
+    <svg viewBox="0 0 1366 768">
+      <radialGradient id="light"><stop stop-color="#fff" stop-opacity=".88"/><stop offset=".3" stop-color="#fff" stop-opacity=".76"/><stop offset=".6" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <use href="title/town.svg#sky"/><use href="title/town.svg#ground"/>
+      <use class="b" href="title/town.svg#b1" style="--x:10.2px;--i:0"/>
+      <use class="b" href="title/town.svg#b2" style="--x:22.1px;--i:1"/>
+      <use class="b" href="title/town.svg#b3" style="--x:29.9px;--i:2"/>
+      <use class="b" href="title/town.svg#b4" style="--x:38.4px;--i:3"/>
+      <use class="b" href="title/town.svg#b5" style="--x:616.2px;--i:4"/>
+      <use class="b" href="title/town.svg#b6" style="--x:626.6px;--i:5"/>
+      <use class="b" href="title/town.svg#b7" style="--x:635px;--i:6"/>
+      <use class="b" href="title/town.svg#b8" style="--x:647.8px;--i:7"/>
+      <circle id="glow" cx="683" cy="440" r="274" fill="url(#light)"/>
+    </svg>
+  </div>
+  <a id="view" href="?view=3d">3D로 보기</a>
+  <a id="skip" href="/motion-lab.html?mode=multi">건너뛰기</a>
+  <div id="caption"><div aria-live="polite"><p id="line"></p></div><button id="next"></button></div>
+  <script>
+    const scenes = [
+      ['어서 와! 여기는 음악으로 살아가는 마을, 멜로리아 시티야.', '멜로리아에서는 음악이 울려 퍼질 때마다 건물들이 움직이고, 마을에 아름다운 색이 피어나.'],
+      ['마을의 중심에는 특별한 피아노가 있어.', '이 피아노에서 흘러나오는 음악은 멜로리아 전체를 움직이게 하는 에너지원이야.'],
+      ['그런데 큰일이야! 피아노를 연주할 수 있는 연주자가 더 이상 남아 있지 않아.', '피아노가 멈추면서 마을도 조금씩 생기를 잃어가고 있어.'],
+      ['이대로라면 멜로리아는 모든 색과 음악을 잃게 될 거야.', '우리의 새로운 연주자가 되어주지 않을래? 네가 연주하는 음표 하나하나가 마을을 다시 살아나게 할 수 있어!'],
+    ];
+    const $ = id => document.getElementById(id);
+    function show(n) {
+      document.body.dataset.scene = n;
+      const line = $('line').cloneNode();
+      line.append(...scenes[n].flatMap(text => [Object.assign(document.createElement('span'), {textContent: text}), ' ']));
+      $('line').replaceWith(line);
+      $('next').textContent = n === scenes.length - 1 ? '연주 시작' : '다음';
+    }
+    function go(step) {
+      const n = +document.body.dataset.scene + step;
+      if (n >= scenes.length) location.href = $('skip').href;
+      else if (n >= 0) show(n);
+    }
+    document.onclick = e => { if (!e.target.closest('a')) go(1); };
+    document.onkeydown = e => {
+      if (e.key === 'ArrowRight' || (e.target === document.body && (e.key === 'Enter' || e.key === ' '))) go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    show(0);
+    if (new URLSearchParams(location.search).get('view') === '3d') {
+      Object.assign($('view'), {href: '?view=2d', textContent: '2D로 보기'});
+      // The flat town stays visible when WebGL or the CDN is unavailable.
+      import('./prologue-3d.mjs').then(() => document.body.classList.add('three')).catch(console.error);
+    }
+  </script>
+</body>
+</html>
