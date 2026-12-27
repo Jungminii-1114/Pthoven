@@ -99,3 +99,153 @@ export class CameraSession {
     }finally{clearTimeout(timer);}
   }
 }
+
+// Camera coordinates are normalized BEFORE the preview is flipped or letterboxed.
+function cameraPoint(x,y,{mx,my,rotate}){
+  if (mx) x=1-x;
+  if (my) y=1-y;
+  return rotate?{x:y,y:1-x}:{x,y};
+}
+
+export function palmPoint(points, view={}) {
+  if (!points?.length) return null;
+  let x=0,y=0;
+  for (const i of [0,5,9,13,17]) {
+    const p=points[i];
+    const u=p?.x??p?.[0], v=p?.y??p?.[1];
+    if (!(u>=0 && u<=1 && v>=0 && v<=1)) return null;
+    x+=u/5; y+=v/5;
+  }
+  return cameraPoint(x,y,view);
+}
+
+export function previewPoint(video,event,view){
+  const r=video.getBoundingClientRect();
+  const [w,h]=view.rotate?[video.videoHeight,video.videoWidth]:[video.videoWidth,video.videoHeight];
+  const scale=Math.min(r.width/w,r.height/h);
+  const x=.5+(event.clientX-r.left-r.width/2)/(w*scale);
+  const y=.5+(event.clientY-r.top-r.height/2)/(h*scale);
+  if (!(x>=0 && x<=1 && y>=0 && y<=1)) return null;
+  return cameraPoint(x,y,view);
+}
+
+export class HandFocus {
+  constructor(track, notify, supported={}) {
+    this.track=track;
+    this.notify=notify;
+    this.next=0;
+    this.busy=false;
+    this.manual=false;
+    let caps={},settings={};
+    try {caps=track.getCapabilities?.()||{}; settings=track.getSettings?.()||{};} catch {}
+    const modes=caps.focusMode||[];
+    const available=typeof track.applyConstraints==='function';
+    this.auto=['continuous','single-shot'].find(m=>modes.includes(m));
+    // Browser-wide support alone does not establish hardware support.
+    this.point=available && (caps.pointsOfInterest??('pointsOfInterest' in settings || supported.pointsOfInterest===true))
+      && (!!this.auto || !modes.length);
+    const d=caps.focusDistance;
+    this.range=available && modes.includes('manual') && d?.max>d?.min ? d : null;
+    this.initial=settings.focusDistance??d?.min;
+    this.help=this.point?'손 초점 대기 · 흐리면 영상 속 손등을 눌러 주세요.'
+      :this.range?'위치 지정 미지원 · 아래에서 초점 거리를 조절하세요.'
+      :'기기 기본 초점 · 브라우저에서 손 위치를 지정할 수 없어요. 거치대가 렌즈에 보이지 않게 조정해 주세요.';
+    this.notify(this.help);
+  }
+  observe(point, now=performance.now()){
+    if (!this.point || this.manual || this.busy) return;
+    if (!point) {
+      if (this.last && now-this.last>700) this.target=null;
+      this.sample=null;
+      return;
+    }
+    this.last=now;
+    const distance=p=>Math.hypot(p.x-point.x,p.y-point.y);
+    if (!this.sample || distance(this.sample)>.06) {
+      this.sample=point; this.since=now;
+      return;
+    }
+    if (now<this.next || now-this.since<160 || (this.target && distance(this.target)<.10)) return;
+    return this.aim(point,now);
+  }
+  aim(point,now=performance.now(),click=false){
+    if (!this.point || !point || this.manual || this.busy) return;
+    this.target=point;
+    this.next=now+(click?3000:1200);
+    const options={pointsOfInterest:[point]};
+    if (this.auto) options.focusMode=this.auto;
+    return this.apply(options,click?'선택 위치':'손등');
+  }
+  async apply(options,label){
+    if (this.track.readyState==='ended') return;
+    if (this.busy) {
+      if (!options.pointsOfInterest) this.pending=options;
+      return;
+    }
+    this.busy=true;
+    try {
+      const prior=this.track.getConstraints?.()||{};
+      await this.track.applyConstraints({...prior,advanced:[...(prior.advanced||[]).filter(c=>
+        !('pointsOfInterest' in c || 'focusMode' in c || 'focusDistance' in c)),options]});
+      const state=this.track.getSettings?.()||{};
+      const requested=options.pointsOfInterest?.[0], actual=state.pointsOfInterest?.[0];
+      if (requested) {
+        const verified=actual && Math.hypot(actual.x-requested.x,actual.y-requested.y)<.04;
+        this.notify(label+(verified?' · 초점 위치 설정됨':' · 초점 요청 전송, 기기 적용 미확인'));
+      } else if (options.focusMode==='manual') {
+        this.manual=true; // Don't let auto requests race a user-selected distance.
+        const locked=state.focusMode==='manual' && Number.isFinite(state.focusDistance)
+          && Math.abs(state.focusDistance-options.focusDistance)<=Math.max(.001,(this.range.step||0)/2);
+        this.notify(locked?'수동 초점 거리 고정됨':'수동 초점 적용 미확인 · 영상에서 확인하세요.');
+      } else {
+        this.manual=false; this.target=null; this.next=0;
+        this.notify(this.help);
+      }
+    } catch {
+      if (options.pointsOfInterest) this.point=false;
+      this.notify('초점 변경을 거부한 카메라예요. 기존 영상으로 계속 진행합니다.');
+    } finally {
+      this.busy=false;
+      const next=this.pending;
+      this.pending=null;
+      if(next) await this.apply(next);
+    }
+  }
+}
+
+export function bindHandFocus(video,stage,flips) {
+  const box=document.getElementById('focusBox');
+  const msg=document.getElementById('focusStatus');
+  const slider=document.getElementById('focusDistance');
+  const reset=document.getElementById('focusAuto');
+  let control;
+  stage.addEventListener('click',event=>{
+    if (control?.point && !control.manual)
+      control.aim(previewPoint(video,event,flips()),performance.now(),true);
+  });
+  slider.onchange=()=>control?.apply({focusMode:'manual',focusDistance:+slider.value});
+  reset.onclick=()=>{if(control?.auto) control.apply({focusMode:control.auto});};
+  return {
+    stream(stream){
+      const track=stream?.getVideoTracks()[0];
+      if (control?.track===track) return;
+      control=null;
+      box.hidden=!track;
+      if (!track) return;
+      const focus=new HandFocus(track,text=>{
+        if (video.srcObject===stream) msg.textContent=text;
+      },navigator.mediaDevices?.getSupportedConstraints?.()||{});
+      control=focus;
+      slider.parentElement.hidden=!focus.range;
+      reset.hidden=!focus.range || !focus.auto;
+      if (focus.range && !focus.auto) msg.textContent+=' 자동 복귀는 카메라를 다시 연결하세요.';
+      if (focus.range) {
+        const {min,max,step}=focus.range;
+        Object.assign(slider,{min,max,step:step||'any',value:focus.initial});
+      }
+    },
+    observe(points,view){
+      if (control?.point) control.observe(palmPoint(points,view));
+    }
+  };
+}

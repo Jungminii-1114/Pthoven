@@ -47,7 +47,10 @@ input[type=checkbox]{accent-color:#83ebcb;vertical-align:middle}
 #pairSteps button:disabled{opacity:.75}
 #pairSteps{gap:5px}
 #coach{margin-top:12px;padding:14px;background:#192c31;border-radius:14px;border:1px solid #345055}
-#songs{float:right;position:relative;z-index:1;font-size:13px;padding:3px 0}
+#songs:not([hidden]){display:flex;gap:3px;padding:4px;margin-bottom:14px;border-radius:12px;background:#081317}
+#songs a{flex:1;text-align:center;font-size:12px;text-decoration:none;color:#c6d4df;padding:8px 0;border-radius:9px;white-space:nowrap}
+#songs a[aria-current]{color:#09221e;background:#86e7c9;font-weight:700}
+#songs a:hover{outline:1px solid #86e7c9}
 #coach strong,#songs{color:#86e7c9}#coach summary{font-size:14px;margin:12px 0}#coach p{overflow-wrap:anywhere}
 #coach button{margin-top:10px;font-size:14px}#drill{border:1px solid #496465;border-radius:12px;padding:10px;margin-top:10px}
 #drill select{font-size:13px;padding:5px}#drill label{font-weight:700}#beats{display:flex;gap:5px;margin-top:12px}
@@ -67,11 +70,17 @@ input[type=checkbox]{accent-color:#83ebcb;vertical-align:middle}
 <body>
 <div id="stage"><video muted playsinline autoplay></video><canvas id="overlay"></canvas></div>
 <header><small>PTHOVEN · VER 1</small> Palm Motion</header>
-<aside><a id="songs" hidden>Ver 2 · 오른손 ↗</a><details open><summary>입력 설정</summary>
+<aside><nav id="songs" aria-label="연습 버전" hidden></nav><details open><summary>입력 설정</summary>
 <section>카메라
 <select id="device" aria-label="카메라 장치"><option value="">기본 카메라</option></select>
 <div class="row"><button id="connect" class="primary">연결</button><button id="refresh">다시 찾기</button><button id="stop">종료</button></div>
 <div class="row"><button id="mirror" aria-pressed="false">좌우 반전</button><button id="flip" aria-pressed="false">상하 반전</button></div>
+<div id="focusBox" hidden>
+  <p id="focusStatus"></p>
+  <div hidden><label>수동 초점 거리 <input type="range" id="focusDistance"></label>
+    <button type="button" id="focusAuto" hidden>자동 초점 복귀</button>
+  </div>
+</div>
 <p id="camera">iPhone이 목록에 없으면 먼저 카메라를 연결한 뒤 다시 찾아보세요.</p></section>
 <div id="engine" hidden role="group" aria-label="판정 모델">
 <button id="legacy" aria-pressed="true">Palm Motion</button>

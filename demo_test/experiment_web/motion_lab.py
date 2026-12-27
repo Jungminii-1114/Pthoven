@@ -46,7 +46,8 @@ def observation(sample, issue):
 
 
 class Run:
-    def __init__(self, hand, finger):
+    def __init__(self, hand, finger, *, compact_thumb=False):
+        self.compact_thumb = compact_thumb and finger == "thumb"
         if hand not in ("Right", "Left") or finger not in FINGERS:
             raise ValueError("손과 손가락을 다시 선택하세요.")
         self.key = (hand, finger)
@@ -70,7 +71,7 @@ class Run:
         self.observed_at = None
         self.updated = time.monotonic()
 
-    def frame(self, data, gray=None, *, defer_event=False):
+    def frame(self, data, gray=None, *, defer_event=False, continuous=False):
         t = float(data["time"])
         if not math.isfinite(t) or (self.last is not None and t <= self.last):
             raise ValueError("프레임 시각이 올바르지 않아요.")
@@ -108,7 +109,7 @@ class Run:
             self.taps.append(sample)
             if elapsed < 6500:
                 return dict(state="learn", count=0, remaining=6500 - elapsed)
-            self.profile = Profile.fit(self.rest, self.taps)
+            self.profile = Profile.fit(self.rest, self.taps, compact_thumb=self.compact_thumb)
             self.response = TipResponse.learn(self.key[1], self.profile, self.taps)
             self.demo_info = dict(
                 rest_frames=len(self.rest),
@@ -121,7 +122,7 @@ class Run:
             return dict(state="trained", count=0, threshold=self.profile.threshold)
         if self.detector is None:
             self.detector = Detector(self.profile, self.rest)
-        if elapsed >= 10850:
+        if not continuous and elapsed >= 10850:
             return dict(
                 state="done",
                 count=len(self.events),
@@ -191,19 +192,22 @@ class MultiTest:
             self.members[key] = member
         self.isolation = Isolation(self.members)
 
-    def frame(self, data):
+    def frame(self, data, *, gray=None, continuous=False):
         self.updated = time.monotonic()
         hands = data.get("hands", {})
         if not isinstance(hands, dict):
             raise ValueError("양손 좌표 형식을 확인하세요.")
-        gray = decode_image(data["image"]) if data.get("image") else None
+        if gray is None and data.get("image"):
+            gray = decode_image(data["image"])
         results = {}
         for key, run in self.members.items():
             hand = hands.get(run.key[0])
             payload = {"time": data["time"]}
             if hand:
                 payload.update(points=hand["points"], world=hand["world"])
-            results[key] = run.frame(payload, gray if hand else None, defer_event=True)
+            results[key] = run.frame(
+                payload, gray if hand else None, defer_event=True, continuous=continuous
+            )
         states = {r["state"] for r in results.values()}
         # Begin together even if the two hands first enter on different frames.
         if "missing" in states:
@@ -221,7 +225,8 @@ class MultiTest:
                 peer = self.isolation.follower(key, run.detector.start, trace=result["isolation"])
                 if peer is None:
                     run.detector.fired = t
-                    run.events.append(round(t - run.first - 850))
+                    if not continuous:
+                        run.events.append(round(t - run.first - 850))
                 else:
                     result.update(event=False, blocked_by=peer)
             if phase == "done":
@@ -231,7 +236,7 @@ class MultiTest:
             state=phase,
             members=results,
             count=sum(r["count"] for r in results.values()),
-            remaining=next(iter(results.values())).get("remaining", 0),
+            remaining=None if continuous else next(iter(results.values())).get("remaining", 0),
             contact_verified=False,
         )
 

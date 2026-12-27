@@ -1,4 +1,4 @@
-import {CameraSession, cameraError} from './camera-session.mjs';
+import {CameraSession, cameraError, bindHandFocus} from './camera-session.mjs';
 import {selectHandInput} from './tap-live-diagnostics.mjs';
 
 const $ = id => document.getElementById(id);
@@ -54,8 +54,8 @@ fetch('/api/health').then(r=>r.json()).then(async data=>{
     await import('/live-coach.js');
     drill=data.drill;
     coach=globalThis.PthovenCoach($('coach'),$('tempo'),()=>video.currentTime*1000);
-    $('songs').href='/v2.html';
-    $('songs').hidden=false;
+    const {versions}=await import('/versions.mjs');
+    versions($('songs'),1);
     $('tempo').replaceChildren(...drill.tempos.map(n=>new Option(n+' BPM',n)));
     $('tempo').value='60';
     $('guided').checked=true;
@@ -348,6 +348,9 @@ function reset(){
   message('시범을 준비하세요','노란 원이 목표 손끝에 있는지 확인한 뒤 시범으로 학습을 눌러 주세요.');
   buttons();
 }
+const handFocus=bindHandFocus(video,$('stage'),()=>({
+  mx:$('mirror').ariaPressed==='true',my:$('flip').ariaPressed==='true'
+}));
 const camera=new CameraSession(navigator.mediaDevices,({phase,error})=>{
   if(phase==='ended' || error) {
     $('camera').textContent=cameraError(error);
@@ -377,7 +380,7 @@ async function connect(){
   try{
     const stream=await camera.connect($('device').value);
     if(!stream || id!==epoch) return;
-    video.srcObject=stream;
+    video.srcObject=stream; handFocus.stream(stream);
     await video.play();
     await refresh();
     model ??= await load();
@@ -389,7 +392,7 @@ async function connect(){
   } finally{ buttons(); }
 }
 function stop(){
-  camera.stop();video.srcObject=null;reset();
+  camera.stop();handFocus.stream(null);video.srcObject=null;reset();
   pen.clearRect(0,0,overlay.width,overlay.height);
   $('camera').textContent='연결 종료';$('tracking').textContent='대기 중';
   message('카메라를 연결하세요','손과 책상이 함께 보이도록 준비하세요.');
@@ -563,6 +566,9 @@ async function frame(stamp, mediaTime){
       const {points,world}=selectHandInput(result,side);
       if(points && world)hands[side]={points,world};
     }
+    // Never aim between hands, where the mount may be visible.
+    const preferred=hands[$('hand').value];
+    handFocus.observe((preferred || (many() && (hands.Right||hands.Left)))?.points);
     if(pair.enabled)return await pairFrame(hands,mediaTime*1000,id);
     const selected=hands[$('hand').value];
     const seen=Boolean(selected);

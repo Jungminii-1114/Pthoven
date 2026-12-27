@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pthoven · 오른손 연습실</title>
-<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="v2.css?palm=1">
 <script src="practice-command.js" defer></script>
 <script src="live-coach.js" defer></script>
-<script type="module" src="v2.js"></script>
+<script type="module" src="v2.js?palm=2"></script>
 </head>
 <body>
 <header>
-  <div class="brand"><i aria-hidden="true">▮▏▮</i> Pthoven <small>VER 2</small></div>
-  <a href="/motion-lab.html?mode=multi">Ver 1 · 양손 ↗</a>
+  <div class="brand"><i aria-hidden="true">▮▏▮</i> Pthoven <small id="version">VER 2</small></div>
+  <nav id="versions" aria-label="연습 버전"></nav>
   <button id="settings" aria-controls="panel" aria-expanded="false">입력 설정 ☰</button>
 </header>
 <main>
@@ -21,18 +21,50 @@
     <div id="keys"></div><div id="tips"></div>
   </div>
   <div id="intro">
-    <span>RIGHT HAND &nbsp; / &nbsp; 01</span>
+    <span id="eyebrow">RIGHT HAND &nbsp; / &nbsp; 01</span>
     <h1>오른손 한 옥타브</h1>
-    <p>카메라에 오른손을 보여주고 건반 위에 가볍게 놓아 주세요.</p>
+    <p id="instruction">카메라에 오른손을 보여주고 건반 위에 가볍게 놓아 주세요.</p>
   </div>
+  <section id="calibration" hidden aria-label="오른손 보정">
+    <div class="calMeta"><b>오른손 보정</b><span id="calCount">0 / 5</span></div>
+    <strong id="calTitle" aria-live="polite"></strong>
+    <div id="calSteps"><span>엄지</span><span>검지</span><span>중지</span><span>약지</span><span>소지</span></div>
+    <progress id="restProgress" max="1" value="0"></progress>
+    <div id="calHint"></div>
+  </section>
   <div id="guide" hidden><strong id="now"></strong><div id="queue"></div><div id="beat"></div></div>
   <aside id="panel" hidden>
     <b>입력 설정</b>
+    <label>보정 방식<select id="method">
+      <option value="palm">Palm Motion · 손가락별 반복 학습</option>
+      <option value="quick">빠른 보정 · 손가락별 1회</option>
+    </select></label>
+    <small id="methodHint">오른손만 사용해요. 각 손가락을 약 6초 동안 평소처럼 여러 번 두드려 주세요.</small>
     <label>카메라<select id="device"></select></label>
     <div><button id="refresh">다시 찾기</button> <button id="switch">연결 / 전환</button></div>
-    <label>건반 높이<input type="range" id="top" min="12" max="57" value="54"></label>
+    <div id="focusBox" hidden>
+  <p id="focusStatus"></p>
+  <label><input type="checkbox" id="inspect"> 손 선명도 확인</label>
+  <div id="inspection" hidden>
+    <canvas id="detail" width="480" height="240"></canvas>
+    <small id="inspectHint">손등 확대 · 원본 카메라 영상</small>
+  </div>
+  <div hidden><label>수동 초점 거리 <input type="range" id="focusDistance"></label>
+    <button type="button" id="focusAuto" hidden>자동 초점 복귀</button>
+  </div>
+</div>
+    <div id="horizontalOptions">
+      <label>건반 높이<input type="range" id="top" min="12" max="57" value="54"></label>
+    </div>
+    <div id="verticalOptions" hidden>
+      <label>건반 너비 <output id="widthText"></output><input type="range" id="width" min="18" max="44" value="27"></label>
+      <label>오른쪽 여백 <output id="insetText"></output><input type="range" id="inset" min="0" max="45" value="4"></label>
+      <button id="centerKeys" type="button">건반을 영상 중앙으로</button>
+      <label><input type="checkbox" id="rotate"> 영상 시계방향 90° 회전</label>
+    </div>
     <label><input type="checkbox" id="mx"> 좌우 반전</label>
     <label><input type="checkbox" id="my"> 상하 반전</label>
+    <button id="recalibrate" hidden>처음부터 다시 보정</button>
     <button id="close">카메라 끄기</button>
   </aside>
   <article id="report" hidden></article>

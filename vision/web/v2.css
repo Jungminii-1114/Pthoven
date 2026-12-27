@@ -40,3 +40,77 @@ footer select{margin-left:8px;color:white;max-width:32vw}
 #play,article button{background:var(--mint);color:#08251f;font-weight:700;padding:12px 24px}
 @media(max-width:760px){header,footer{padding:8px;gap:5px}button,select,a,#play{font-size:12px;padding:8px}.brand{font-size:17px;gap:6px}#status{flex-basis:100%}footer label{font-size:0}#credit{font-size:9px}#intro p{font-size:13px}.key small{font-size:9px}}
 #beat{height:4px;background:var(--mint);border-radius:4px;transform-origin:left;margin:6px 0;min-width:160px}#guide.onbeat{box-shadow:0 0 0 3px var(--mint)}
+
+/* One octave, two orientations. Labels stay upright in both views. */
+#versions{display:flex;gap:3px;border-radius:14px;background:#050c16;padding:4px;border:1px solid var(--edge)}
+#versions a{padding:8px 14px;line-height:1.4;border-radius:10px;font-size:14px;white-space:nowrap}
+#versions a[aria-current]{background:var(--mint);color:#09221e;font-weight:700}
+#versions a:hover{outline:1px solid var(--mint)}
+#verticalOptions output{float:right;color:var(--mint);font-variant-numeric:tabular-nums}
+.vertical #panel{left:2%;right:auto}
+.vertical #stage{container-type:size}
+.vertical #intro,.vertical #guide{left:6%;top:50%;transform:translateY(-50%);text-align:left;width:47%;text-wrap:balance}
+.vertical #intro h1{font-size:clamp(25px,4vw,58px);line-height:1.22;margin:14px 0;letter-spacing:-.05em}
+.vertical #intro p{line-height:1.8;max-width:355px;word-break:keep-all}
+.vertical #guide{width:fit-content;max-width:46%;padding:14px 20px}
+.vertical #now{font-variant-numeric:tabular-nums}
+.vertical #beat{min-width:0}
+.vertical #keys{filter:drop-shadow(-5px 6px 12px #0003)}
+.vertical .key{flex-direction:row;align-items:center;justify-content:flex-end;gap:9px;padding:0 6% 0 0;font-size:clamp(14px,2.9cqh,25px);font-weight:650;border-radius:5px 10px 10px 5px;box-shadow:inset -5px 0 #0002}
+.vertical .key:not(.black):not(.hit):not(.target){background:linear-gradient(270deg,#f8fcff,#bccfdf)}
+.vertical .live .key:not(.black):not(.hit):not(.target){background:linear-gradient(270deg,#d9edff73,#e0f4ff36);border-color:#fffa}
+.vertical .key.black{padding:0 5% 0 0;box-shadow:inset -4px 0 #ffffff13,4px 2px 6px #0003}
+.vertical .key small{font-weight:500;letter-spacing:.03em}
+.vertical .key.target{box-shadow:inset -5px 0 #23a381}
+.vertical .key.hit{box-shadow:inset -5px 0 #f6aa42}
+@container (max-width: 900px){
+  .vertical .key:not(.black){flex-direction:column;align-items:flex-end;justify-content:center;gap:0;line-height:1.32;font-size:clamp(12px,2.4cqw,19px)}
+  .vertical .key small{font-size:clamp(10px,1.7cqw,13px)}
+}
+@container (max-width: 560px){
+  .vertical .key:not(.black) small{display:none}
+  .vertical .key:not(.black){font-size:11px;max-inline-size:100%;word-break:keep-all}
+  .vertical .key.black small{font-size:9px}
+}
+@media(max-width:900px){
+  #versions a{padding:8px;font-size:13px}
+  header .brand small{display:none}
+  footer #status{flex-basis:100%;font-size:14px}
+  footer #play{margin-left:auto}
+}
+@media(max-width:630px){
+  header{flex-wrap:wrap}
+  #versions{order:3;width:100%}
+  #versions a{flex:1;text-align:center;font-size:12px;padding:6px 0}
+  .vertical #intro,.vertical #guide{left:4%;max-width:49%}
+  .vertical #guide{padding:10px}
+  .vertical #now{font-size:18px}
+  .vertical #queue{font-size:12px;letter-spacing:1px}
+  .vertical #intro span{font-size:9px;letter-spacing:1px}
+}
+
+/* The dots are tracked in the original camera image, not tied to any key. */
+#calibration{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:min(380px,94%);background:#081423ed;border:1px solid #ffffff32;border-radius:18px;box-shadow:0 8px 24px #08142329;padding:16px 18px;pointer-events:none}
+.vertical #calibration{left:2%;transform:none;width:min(340px,45%)}
+.calMeta,#calSteps{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.calMeta{color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums}
+#calTitle{display:block;font-size:clamp(16px,2vw,23px);letter-spacing:-.04em;margin:6px 0 10px;word-break:keep-all}
+#calSteps span{font-size:13px;flex:1;padding:6px 0;border-radius:8px;background:#203246;color:#cfdeeb;text-align:center}
+#calSteps .passed{background:#13483f;color:#8df4d4}
+#calSteps .current{background:#ffd485;color:#152333;font-weight:700}
+#restProgress{accent-color:var(--mint);width:100%;height:7px}
+#calHint,#focusStatus,#inspectHint{font-size:13px;color:#c5d1e4;word-break:keep-all}
+#calHint{margin-top:8px}
+#detail{display:block;border-radius:10px;width:100%;background:#091221}
+#tips.resting i{transition:left 90ms linear,top 90ms linear}
+#tips i.prompt{border:3px solid #ffe9aa;box-shadow:0 0 0 7px #ffc34b8c;background:#ffc34b}
+.calibrating #tips i:not(.prompt){opacity:.5}
+.calibrating #keys{opacity:.18}
+#recalibrate{margin-bottom:8px;color:var(--mint)}
+main:has(#panel:not([hidden])) #calibration{visibility:hidden}
+main:has(#inspect:checked):has(#panel:not([hidden])) #keys{opacity:.08}
+@media(max-width:650px){
+  .vertical #calibration{width:min(72%,300px);padding:10px 12px}
+  #calSteps span{font-size:11px}
+  #calHint{font-size:12px}
+}
